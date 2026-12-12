@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Administrasi Tabungan Siswa</title>
+<style>
+*{box-sizing:border-box}body{font-family:Arial,Helvetica,sans-serif;margin:0;background:#f4f6f8;color:#17202a}
+header{background:#14532d;color:#fff;padding:18px 22px}header h1{margin:0;font-size:22px}header p{margin:4px 0 0;opacity:.9;font-size:13px}
+main{max-width:1180px;margin:auto;padding:16px}section{background:#fff;border:1px solid #d9e0e7;border-radius:10px;padding:16px;margin:0 0 16px}
+h2{margin:0 0 12px;font-size:17px}.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px}
+.card{background:#ecfdf5;border:1px solid #a7d7bb;border-radius:8px;padding:12px}.card b{font-size:20px;display:block}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}label{font-size:12px;font-weight:bold;display:block}
+input,select,textarea{width:100%;padding:8px;margin-top:4px;border:1px solid #aeb9c4;border-radius:6px;font:inherit}
+button{background:#166534;color:#fff;border:0;border-radius:6px;padding:9px 13px;cursor:pointer;font-weight:bold;margin:4px 4px 4px 0}
+button.alt{background:#475569}button.warn{background:#b91c1c}table{width:100%;border-collapse:collapse;font-size:13px;margin-top:10px}
+th,td{border:1px solid #cbd5e1;padding:6px 8px;text-align:left}th{background:#e8f3ec}.num{text-align:right;font-variant-numeric:tabular-nums}
+.msg{min-height:20px;font-weight:bold}.err{color:#b91c1c}.ok{color:#166534}.hint{font-size:12px;color:#475569}
+#printArea{display:none}
+@page{size:8.5in 14in;margin:14mm 12mm}
+@page land{size:14in 8.5in;margin:12mm 10mm}
+@media print{body{background:#fff}header,main{display:none!important}#printArea{display:block;font-family:Arial,sans-serif;color:#000}
+#printArea.land{page:land}.doc h1{font-size:16pt;text-align:center;margin:2px}.doc h2{font-size:13pt;text-align:center;margin:2px}
+.doc .kop{text-align:center;border-bottom:3px double #000;padding-bottom:8px}.doc table{font-size:10.5pt}.doc th{background:#eee!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.doc thead{display:table-header-group}.doc tr{break-inside:avoid}.sig{display:flex;justify-content:space-between;margin-top:28px;break-inside:avoid}
+.sig div{width:42%;text-align:center}.sig .space{height:64px}.total td{font-weight:bold;background:#f1f5f9}}
+</style></head><body>
+<header><h1>Administrasi Tabungan Siswa</h1><p>Tabungan sukarela — uang titipan siswa, bukan pendapatan sekolah. Data tersimpan lokal di browser ini.</p></header>
+<main>
+<section><h2>Ringkasan</h2><div class="cards" id="cards"></div><p class="hint" id="src"></p></section>
+
+<section><h2>Profil Sekolah</h2><div class="grid" id="profileForm"></div>
+<button onclick="saveProfile()">Simpan Profil</button></section>
+
+<section><h2>Data Siswa</h2>
+<div class="grid">
+<label>NIS<input id="sNis"></label><label>Nama siswa<input id="sNama"></label>
+<label>Kelas<input id="sKelas" placeholder="3A"></label><label>Wali kelas<input id="sWali"></label>
+</div><button onclick="addStudent()">Tambah Siswa</button>
+<p class="hint">Import CSV siswa (header: <code>nis,nama,kelas,wali_kelas</code>; pemisah koma/titik-koma):</p>
+<input type="file" id="csvFile" accept=".csv,text/csv"><textarea id="csvText" rows="3" placeholder="nis,nama,kelas,wali_kelas&#10;1009,Intan,3A,Bu Sari"></textarea>
+<button class="alt" onclick="importCsv()">Import CSV</button>
+<div id="students"></div></section>
+
+<section><h2>Transaksi Setor / Tarik</h2><div class="grid">
+<label>Siswa<select id="tSiswa"></select></label><label>Tanggal<input type="date" id="tTanggal"></label>
+<label>Jenis<select id="tJenis"><option value="setor">Setor</option><option value="tarik">Tarik</option></select></label>
+<label>Nominal (Rp)<input type="number" id="tNominal" min="1" step="1" placeholder="10000"></label>
+<label>Keterangan<input id="tKet" placeholder="Setoran mingguan"></label></div>
+<button onclick="addTx()">Simpan Transaksi</button><p class="msg" id="msg"></p>
+<label>Filter kelas<select id="fKelas" onchange="render()"><option value="">Semua kelas</option></select></label>
+<div id="txs"></div></section>
+
+<section><h2>Rekap per Kelas &amp; Cetak F4</h2><div id="rekap"></div>
+<div class="grid"><label>Siswa untuk kartu/buku<select id="pSiswa"></select></label>
+<label>Kelas untuk rekap/BA<select id="pKelas"></select></label></div>
+<button onclick="printKartu()">Cetak Kartu/Buku Siswa (F4)</button>
+<button onclick="printRekap()">Cetak Rekap Kelas (F4 landscape)</button>
+<button onclick="printBA()">Cetak BA Serah Terima Akhir Tahun (F4)</button></section>
+
+<section><h2>Cadangan Data</h2>
+<button class="alt" onclick="exportJson()">Unduh Backup JSON</button>
+<label>Restore JSON<input type="file" id="jsonFile" accept=".json,application/json"></label>
+<button class="warn" onclick="resetDemo()">Kembali ke Data Contoh</button>
+<p class="hint">localStorage hanya di browser/perangkat ini — unduh backup berkala. Hapus cache browser dapat menghapus data.</p></section>
+</main><div id="printArea"></div>
+
+<script>
+'use strict';
+var LS='tabunganSiswa.v1.';
+function seed(){return{
+ profile:{sekolah:'SDN Contoh 01 Sukamaju',npsn:'20100001',alamat:'Jl. Pendidikan No. 1, Sukamaju',tahunAjaran:'2026/2027',kepsek:'Drs. Kepala Sekolah, M.Pd.',nipKepsek:'197001012000011001',bendahara:'Bendahara Tabungan, S.Pd.',kota:'Sukamaju'},
+ students:[
+  {id:'S1',nis:'1001',nama:'Aisyah',kelas:'3A',wali:'Bu Sari'},{id:'S2',nis:'1002',nama:'Bima',kelas:'3A',wali:'Bu Sari'},
+  {id:'S3',nis:'1003',nama:'Citra',kelas:'3A',wali:'Bu Sari'},{id:'S4',nis:'1004',nama:'Dimas',kelas:'3B',wali:'Pak Andi'},
+  {id:'S5',nis:'1005',nama:'Eka',kelas:'3B',wali:'Pak Andi'},{id:'S6',nis:'1006',nama:'Fajar',kelas:'4A',wali:'Bu Rina'},
+  {id:'S7',nis:'1007',nama:'Gita',kelas:'4A',wali:'Bu Rina'},{id:'S8',nis:'1008',nama:'Hadi',kelas:'4A',wali:'Bu Rina'}],
+ txs:[
+  {id:'T1',siswaId:'S1',tanggal:'2026-07-15',jenis:'setor',nominal:20000,ket:'Setoran awal'},
+  {id:'T2',siswaId:'S1',tanggal:'2026-07-22',jenis:'setor',nominal:10000,ket:'Setoran mingguan'},
+  {id:'T3',siswaId:'S1',tanggal:'2026-08-05',jenis:'tarik',nominal:5000,ket:'Penarikan'},
+  {id:'T4',siswaId:'S2',tanggal:'2026-07-15',jenis:'setor',nominal:10000,ket:'Setoran awal'},
+  {id:'T5',siswaId:'S2',tanggal:'2026-07-22',jenis:'setor',nominal:5000,ket:'Setoran mingguan'},
+  {id:'T6',siswaId:'S3',tanggal:'2026-07-15',jenis:'setor',nominal:50000,ket:'Setoran awal'},
+  {id:'T7',siswaId:'S3',tanggal:'2026-08-05',jenis:'tarik',nominal:20000,ket:'Penarikan'},
+  {id:'T8',siswaId:'S3',tanggal:'2026-08-12',jenis:'setor',nominal:10000,ket:'Setoran mingguan'},
+  {id:'T9',siswaId:'S4',tanggal:'2026-07-15',jenis:'setor',nominal:15000,ket:'Setoran awal'},
+  {id:'T10',siswaId:'S4',tanggal:'2026-07-22',jenis:'setor',nominal:15000,ket:'Setoran mingguan'},
+  {id:'T11',siswaId:'S5',tanggal:'2026-07-15',jenis:'setor',nominal:5000,ket:'Setoran awal'},
+  {id:'T12',siswaId:'S6',tanggal:'2026-07-15',jenis:'setor',nominal:100000,ket:'Setoran awal'},
+  {id:'T13',siswaId:'S6',tanggal:'2026-08-05',jenis:'tarik',nominal:30000,ket:'Penarikan'},
+  {id:'T14',siswaId:'S7',tanggal:'2026-07-15',jenis:'setor',nominal:25000,ket:'Setoran awal'},
+  {id:'T15',siswaId:'S7',tanggal:'2026-07-22',jenis:'setor',nominal:25000,ket:'Setoran mingguan'},
+  {id:'T16',siswaId:'S7',tanggal:'2026-08-05',jenis:'tarik',nominal:10000,ket:'Penarikan'},
+  {id:'T17',siswaId:'S8',tanggal:'2026-07-15',jenis:'setor',nominal:2000,ket:'Setoran awal'}]};}
+function saldoSiswa(txs,id){var s=0;txs.forEach(function(t){if(t.siswaId===id)s+=t.jenis==='setor'?t.nominal:-t.nominal;});return s;}
+function totals(state){var setor=0,tarik=0;state.txs.forEach(function(t){if(t.jenis==='setor')setor+=t.nominal;else tarik+=t.nominal;});
+ return{setor:setor,tarik:tarik,saldo:setor-tarik,siswa:state.students.length,tx:state.txs.length};}
+function rekapKelas(state){var m={};state.students.forEach(function(s){if(!m[s.kelas])m[s.kelas]={kelas:s.kelas,siswa:0,setor:0,tarik:0,saldo:0};
+ m[s.kelas].siswa++;m[s.kelas].saldo+=saldoSiswa(state.txs,s.id);});
+ state.txs.forEach(function(t){var st=state.students.filter(function(s){return s.id===t.siswaId;})[0];if(!st)return;
+  if(t.jenis==='setor')m[st.kelas].setor+=t.nominal;else m[st.kelas].tarik+=t.nominal;});
+ return Object.keys(m).sort().map(function(k){return m[k];});}
+function validateTx(state,siswaId,jenis,nominal){
+ if(!state.students.some(function(s){return s.id===siswaId;}))return{ok:false,error:'Siswa tidak ditemukan.'};
+ if(jenis!=='setor'&&jenis!=='tarik')return{ok:false,error:'Jenis harus setor/tarik.'};
+ if(!Number.isInteger(nominal)||nominal<=0)return{ok:false,error:'Nominal harus bilangan bulat lebih dari 0.'};
+ if(jenis==='tarik'&&nominal>saldoSiswa(state.txs,siswaId))return{ok:false,error:'Penarikan ditolak: melebihi saldo Rp'+fmt(saldoSiswa(state.txs,siswaId))+'.'};
+ return{ok:true};}
+function parseCsvSiswa(text){var lines=text.trim().split(/\r?\n/).filter(function(l){return l.trim();});if(!lines.length)return[];
+ var sep=lines[0].indexOf(';')>=0?';':',';var head=lines[0].toLowerCase().split(sep).map(function(x){return x.trim();});
+ var start=(head.indexOf('nama')>=0)?1:0,out=[];
+ for(var i=start;i<lines.length;i++){var c=lines[i].split(sep).map(function(x){return x.trim();});
+  var r=start?{nis:c[head.indexOf('nis')]||'',nama:c[head.indexOf('nama')]||'',kelas:c[head.indexOf('kelas')]||'',wali:c[Math.max(head.indexOf('wali_kelas'),head.indexOf('wali'))]||''}
+             :{nis:c[0]||'',nama:c[1]||'',kelas:c[2]||'',wali:c[3]||''};
+  if(r.nama&&r.kelas)out.push(r);}return out;}
+function fmt(n){return Number(n||0).toLocaleString('id-ID');}
+function rp(n){return 'Rp'+fmt(n);}
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+var api={seed:seed,saldoSiswa:saldoSiswa,totals:totals,rekapKelas:rekapKelas,validateTx:validateTx,parseCsvSiswa:parseCsvSiswa,fmt:fmt};
+if(typeof module!=='undefined'&&module.exports)module.exports=api;
+if(typeof document!=='undefined'){
+var state;try{state=JSON.parse(localStorage.getItem(LS+'data'))||seed();}catch(e){state=seed();}
+var $=function(id){return document.getElementById(id);};
+function save(){localStorage.setItem(LS+'data',JSON.stringify(state));}
+function msg(t,ok){$('msg').textContent=t;$('msg').className='msg '+(ok?'ok':'err');}
+var PF=[['sekolah','Nama sekolah'],['npsn','NPSN'],['alamat','Alamat'],['tahunAjaran','Tahun ajaran'],['kepsek','Kepala sekolah'],['nipKepsek','NIP kepsek'],['bendahara','Bendahara tabungan'],['kota','Kota tanda tangan']];
+function renderProfile(){$('profileForm').innerHTML=PF.map(function(f){return '<label>'+f[1]+'<input id="pf_'+f[0]+'" value="'+esc(state.profile[f[0]])+'"></label>';}).join('');}
+window.saveProfile=function(){PF.forEach(function(f){state.profile[f[0]]=$('pf_'+f[0]).value.trim();});save();render();msg('Profil tersimpan.',true);};
+window.addStudent=function(){var nama=$('sNama').value.trim(),kelas=$('sKelas').value.trim();
+ if(!nama||!kelas)return msg('Nama dan kelas wajib diisi.',false);
+ if($('sNis').value.trim()&&state.students.some(function(s){return s.nis===$('sNis').value.trim();}))return msg('NIS sudah terdaftar.',false);
+ state.students.push({id:'S'+Date.now(),nis:$('sNis').value.trim(),nama:nama,kelas:kelas,wali:$('sWali').value.trim()});
+ save();render();msg('Siswa ditambah.',true);};
+window.importCsv=function(){var doImport=function(text){var rows=parseCsvSiswa(text),added=0,skip=0;
+ rows.forEach(function(r){if(r.nis&&state.students.some(function(s){return s.nis===r.nis;})){skip++;return;}
+  state.students.push({id:'S'+Date.now()+'_'+added,nis:r.nis,nama:r.nama,kelas:r.kelas,wali:r.wali});added++;});
+ save();render();msg('Import CSV: '+added+' siswa masuk, '+skip+' duplikat NIS dilewati.',added>0);};
+ var f=$('csvFile').files[0];if(f){var r=new FileReader();r.onload=function(){doImport(String(r.result));};r.readAsText(f);}
+ else doImport($('csvText').value);};
+window.addTx=function(){var nominal=Number($('tNominal').value),v=validateTx(state,$('tSiswa').value,$('tJenis').value,nominal);
+ if(!v.ok)return msg(v.error,false);if(!$('tTanggal').value)return msg('Tanggal wajib diisi.',false);
+ state.txs.push({id:'T'+Date.now(),siswaId:$('tSiswa').value,tanggal:$('tTanggal').value,jenis:$('tJenis').value,nominal:nominal,ket:$('tKet').value.trim()});
+ save();render();msg('Transaksi tersimpan. Saldo siswa kini '+rp(saldoSiswa(state.txs,$('tSiswa').value))+'.',true);};
+window.delTx=function(id){state.txs=state.txs.filter(function(t){return t.id!==id;});save();render();};
+window.resetDemo=function(){if(confirm('Ganti semua data dengan data contoh?')){state=seed();save();renderProfile();render();}};
+window.exportJson=function(){var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(state,null,2)],{type:'application/json'}));
+ a.download='backup-tabungan-siswa.json';a.click();URL.revokeObjectURL(a.href);};
+$('jsonFile').addEventListener('change',function(){var f=this.files[0];if(!f)return;var r=new FileReader();
+ r.onload=function(){try{var d=JSON.parse(String(r.result));if(!d.profile||!d.students||!d.txs)throw 0;state=d;save();renderProfile();render();msg('Backup dipulihkan.',true);}
+ catch(e){msg('File backup tidak valid.',false);}};r.readAsText(f);});
+function kelasList(){return Array.from(new Set(state.students.map(function(s){return s.kelas;}))).sort();}
+function studentName(id){var s=state.students.filter(function(x){return x.id===id;})[0];return s?s.nama+' ('+s.kelas+')':id;}
+window.render=function(){var t=totals(state);
+ $('cards').innerHTML=[['Total saldo titipan',rp(t.saldo)],['Total setoran',rp(t.setor)],['Total penarikan',rp(t.tarik)],['Siswa / transaksi',t.siswa+' / '+t.tx]]
+  .map(function(c){return '<div class="card">'+c[0]+'<b>'+c[1]+'</b></div>';}).join('');
+ $('src').textContent=state.profile.sekolah+' · Tahun ajaran '+state.profile.tahunAjaran;
+ var opts=state.students.map(function(s){return '<option value="'+s.id+'">'+esc(s.nama)+' — '+esc(s.kelas)+' — saldo '+rp(saldoSiswa(state.txs,s.id))+'</option>';}).join('');
+ var keep={t:$('tSiswa').value,p:$('pSiswa').value};$('tSiswa').innerHTML=opts;$('pSiswa').innerHTML=opts;
+ if(keep.t)$('tSiswa').value=keep.t;if(keep.p)$('pSiswa').value=keep.p;
+ var fk=$('fKelas').value;$('fKelas').innerHTML='<option value="">Semua kelas</option>'+kelasList().map(function(k){return '<option>'+esc(k)+'</option>';}).join('');$('fKelas').value=fk;
+ $('pKelas').innerHTML=kelasList().map(function(k){return '<option>'+esc(k)+'</option>';}).join('');
+ $('students').innerHTML='<table><tr><th>NIS</th><th>Nama</th><th>Kelas</th><th>Wali kelas</th><th class="num">Saldo</th></tr>'+
+  state.students.map(function(s){return '<tr><td>'+esc(s.nis)+'</td><td>'+esc(s.nama)+'</td><td>'+esc(s.kelas)+'</td><td>'+esc(s.wali)+'</td><td class="num">'+rp(saldoSiswa(state.txs,s.id))+'</td></tr>';}).join('')+'</table>';
+ var txs=state.txs.slice().sort(function(a,b){return a.tanggal<b.tanggal?-1:1;}).filter(function(x){
+  if(!fk)return true;var s=state.students.filter(function(y){return y.id===x.siswaId;})[0];return s&&s.kelas===fk;});
+ $('txs').innerHTML='<table><tr><th>Tanggal</th><th>Siswa</th><th>Jenis</th><th class="num">Nominal</th><th>Keterangan</th><th></th></tr>'+
+  txs.map(function(x){return '<tr><td>'+x.tanggal+'</td><td>'+esc(studentName(x.siswaId))+'</td><td>'+x.jenis+'</td><td class="num">'+rp(x.nominal)+'</td><td>'+esc(x.ket)+'</td><td><button class="warn" onclick="delTx(\''+x.id+'\')">Hapus</button></td></tr>';}).join('')+'</table>';
+ $('rekap').innerHTML='<table><tr><th>Kelas</th><th class="num">Siswa</th><th class="num">Setoran</th><th class="num">Penarikan</th><th class="num">Saldo</th></tr>'+
+  rekapKelas(state).map(function(r){return '<tr><td>'+esc(r.kelas)+'</td><td class="num">'+r.siswa+'</td><td class="num">'+rp(r.setor)+'</td><td class="num">'+rp(r.tarik)+'</td><td class="num"><b>'+rp(r.saldo)+'</b></td></tr>';}).join('')+
+  '<tr class="total"><td>Total sekolah</td><td class="num">'+t.siswa+'</td><td class="num">'+rp(t.setor)+'</td><td class="num">'+rp(t.tarik)+'</td><td class="num">'+rp(t.saldo)+'</td></tr></table>';};
+function kop(){var p=state.profile;return '<div class="kop"><h1>'+esc(p.sekolah)+'</h1><div>'+esc(p.alamat)+' · NPSN '+esc(p.npsn)+'</div></div>';}
+function sig(wali){var p=state.profile,d=new Date().toLocaleDateString('id-ID',{day:'numeric',month:'long',year:'numeric'});
+ return '<div class="sig"><div>Mengetahui,<br>Kepala Sekolah<div class="space"></div><b><u>'+esc(p.kepsek)+'</u></b><br>NIP. '+esc(p.nipKepsek)+'</div>'+
+ '<div>'+esc(p.kota)+', '+d+'<br>Wali Kelas<div class="space"></div><b><u>'+esc(wali||'……………………')+'</u></b></div></div>';}
+function doPrint(html,land){var a=$('printArea');a.className=land?'land':'';a.innerHTML='<div class="doc">'+html+'</div>';window.print();}
+window.printKartu=function(){var s=state.students.filter(function(x){return x.id===$('pSiswa').value;})[0];if(!s)return;
+ var run=0,rows=state.txs.filter(function(t){return t.siswaId===s.id;}).sort(function(a,b){return a.tanggal<b.tanggal?-1:1;}).map(function(t,i){
+  run+=t.jenis==='setor'?t.nominal:-t.nominal;
+  return '<tr><td>'+(i+1)+'</td><td>'+t.tanggal+'</td><td>'+esc(t.ket||t.jenis)+'</td><td class="num">'+(t.jenis==='setor'?fmt(t.nominal):'-')+'</td><td class="num">'+(t.jenis==='tarik'?fmt(t.nominal):'-')+'</td><td class="num">'+fmt(run)+'</td><td></td></tr>';}).join('');
+ doPrint(kop()+'<h2>KARTU / BUKU TABUNGAN SISWA</h2><p>Nama: <b>'+esc(s.nama)+'</b> · NIS: '+esc(s.nis)+' · Kelas: '+esc(s.kelas)+' · Wali kelas: '+esc(s.wali)+' · Tahun ajaran: '+esc(state.profile.tahunAjaran)+'</p>'+
+ '<table><thead><tr><th>No</th><th>Tanggal</th><th>Uraian</th><th class="num">Setoran (Rp)</th><th class="num">Penarikan (Rp)</th><th class="num">Saldo (Rp)</th><th>Paraf</th></tr></thead><tbody>'+rows+
+ '<tr class="total"><td colspan="5">Saldo akhir</td><td class="num">'+fmt(run)+'</td><td></td></tr></tbody></table>'+sig(s.wali),false);};
+window.printRekap=function(){var k=$('pKelas').value,rows=state.students.filter(function(s){return s.kelas===k;}),tot=0;
+ var body=rows.map(function(s,i){var b=saldoSiswa(state.txs,s.id);tot+=b;
+  var st=state.txs.filter(function(t){return t.siswaId===s.id&&t.jenis==='setor';}).reduce(function(a,t){return a+t.nominal;},0);
+  var tr=state.txs.filter(function(t){return t.siswaId===s.id&&t.jenis==='tarik';}).reduce(function(a,t){return a+t.nominal;},0);
+  return '<tr><td>'+(i+1)+'</td><td>'+esc(s.nis)+'</td><td>'+esc(s.nama)+'</td><td class="num">'+fmt(st)+'</td><td class="num">'+fmt(tr)+'</td><td class="num">'+fmt(b)+'</td><td></td></tr>';}).join('');
+ doPrint(kop()+'<h2>REKAP TABUNGAN SISWA KELAS '+esc(k)+'</h2><p>Tahun ajaran '+esc(state.profile.tahunAjaran)+' · Bendahara tabungan: '+esc(state.profile.bendahara)+'</p>'+
+ '<table><thead><tr><th>No</th><th>NIS</th><th>Nama siswa</th><th class="num">Total setoran (Rp)</th><th class="num">Total penarikan (Rp)</th><th class="num">Saldo (Rp)</th><th>Keterangan</th></tr></thead><tbody>'+body+
+ '<tr class="total"><td colspan="5">Total saldo kelas '+esc(k)+'</td><td class="num">'+fmt(tot)+'</td><td></td></tr></tbody></table>'+sig(rows[0]&&rows[0].wali),true);};
+window.printBA=function(){var k=$('pKelas').value,r=rekapKelas(state).filter(function(x){return x.kelas===k;})[0];if(!r)return;
+ var wali=(state.students.filter(function(s){return s.kelas===k;})[0]||{}).wali||'';
+ doPrint(kop()+'<h2>BERITA ACARA SERAH TERIMA TABUNGAN SISWA</h2><p>Pada akhir tahun ajaran '+esc(state.profile.tahunAjaran)+', saldo tabungan siswa kelas <b>'+esc(k)+'</b> ('+r.siswa+' siswa) sebesar <b>'+rp(r.saldo)+'</b> (total setoran '+rp(r.setor)+', total penarikan '+rp(r.tarik)+') diserahterimakan dari wali kelas kepada bendahara tabungan / orang tua siswa sesuai rekap terlampir. Uang tersebut adalah titipan siswa, bukan pendapatan sekolah.</p>'+sig(wali),false);};
+$('tTanggal').value=new Date().toISOString().slice(0,10);renderProfile();render();
+}
+</script></body></html>

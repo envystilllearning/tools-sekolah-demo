@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Absensi Guru &amp; Siswa — Daftar Hadir, Jurnal, Surat Izin</title>
+<style>
+*{box-sizing:border-box}body{font-family:Arial,Helvetica,sans-serif;margin:16px;color:#111;background:#f6f6f6}
+h1{font-size:20px;margin:4px 0}h2{font-size:16px;margin:4px 0 8px}
+.card{background:#fff;border:1px solid #ccc;border-radius:8px;padding:12px;margin:12px 0}
+label{font-size:12px;display:block;margin-top:6px;color:#333}
+input,select,textarea{padding:6px;width:100%;font:inherit;font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px}
+button{padding:8px 12px;cursor:pointer;margin:4px 4px 4px 0;font:inherit;font-size:13px}
+button.utama{background:#14532d;color:#fff;border:1px solid #14532d;border-radius:4px}
+table{border-collapse:collapse;background:#fff;font-size:12px}
+th,td{border:1px solid #999;padding:3px;text-align:center;vertical-align:middle}
+th{background:#eee}
+td.nama{text-align:left;min-width:160px}td.kiri{text-align:left}
+td.sel{cursor:pointer;width:24px;height:24px;font-weight:bold;user-select:none}
+.H{background:#d9ead3}.S{background:#fff2cc}.I{background:#cfe2f3}.A{background:#f4cccc}.DL{background:#e1d5e7;font-size:10px}
+td.minggu,th.minggu{background:#e8e8e8;color:#888}
+tr.alpaBanyak td{background:#fde8e8}
+.wrap{overflow-x:auto}.small{font-size:12px;color:#444}
+.warn{background:#fff7e0;border:1px solid #d9a400;border-radius:8px;padding:10px 12px;margin:12px 0;font-size:13px}
+.contoh{background:#fde8e8;border:1px solid #c0392b;border-radius:8px;padding:10px 12px;margin:12px 0;font-size:13px}
+nav a{margin-right:12px;font-size:13px}
+#printArea{display:none}
+@media print{
+ body{background:#fff;margin:0;font-size:11pt}
+ .noPrint{display:none!important}
+ #printArea{display:block}
+ @page land{size:330mm 215mm;margin:10mm}
+ @page port{size:215mm 330mm;margin:15mm 15mm 12mm 15mm}
+ .sheet-land{page:land}.sheet-port{page:port}
+ .sheet{page-break-after:always}.sheet:last-child{page-break-after:auto}
+ table{width:100%;table-layout:fixed;font-size:9pt;line-height:1.2}
+ th,td{padding:1px;word-wrap:break-word}
+ td.nama{min-width:0}
+ thead{display:table-header-group}
+ tr{page-break-inside:avoid}
+ td.sel{width:auto;height:auto;cursor:default}
+ .H,.S,.I,.A,.DL,td.minggu,th.minggu,tr.alpaBanyak td{background:#fff!important}
+ .kop{text-align:center;border-bottom:3px double #000;padding-bottom:4px;margin-bottom:5px}
+ .kop .sek{font-size:15pt;font-weight:bold;text-transform:uppercase}
+ .kop .sub{font-size:10pt}
+ h3.judul{text-align:center;margin:6px 0 2px;font-size:13pt;text-transform:uppercase}
+ .meta{font-size:10.5pt;margin:3px 0 5px}
+ .ttd{display:flex;justify-content:space-between;gap:24px;margin-top:10px;page-break-inside:avoid;font-size:10.5pt}
+ .ttd .blok{min-width:200px}
+ .ttd .ruang{height:42px}
+ .ket{font-size:9.5pt;margin-top:6px}
+ .surat{font-size:11.5pt;line-height:1.55;text-align:justify}
+ .surat table{font-size:11.5pt;width:auto;table-layout:auto}
+ .surat td{border:none;text-align:left;padding:2px 6px 2px 0;vertical-align:top}
+ .labelContoh{text-align:center;font-weight:bold;border:1px solid #000;padding:2px;margin-bottom:6px;font-size:10pt}
+}
+</style></head><body>
+<div class="noPrint">
+<h1>Absensi Guru &amp; Siswa</h1>
+<p class="small">Daftar hadir bulanan siswa (H/S/I/A) &amp; guru/pegawai (H/S/I/A/DL), rekap otomatis, jurnal kelas, dan generator surat izin/sakit. Satu file mandiri, nol CDN, jalan offline.</p>
+<div class="warn"><b>Data lokal:</b> semua data tersimpan hanya di browser perangkat ini (localStorage) dan tidak dikirim ke mana pun. Data anak adalah data pribadi spesifik (UU 27/2022 PDP) — jangan unggah file export ke layanan pihak ketiga tanpa persetujuan. localStorage hilang bila browser dibersihkan/ganti perangkat: <b>export backup JSON berkala</b> (bagian Backup di bawah) dan simpan file-nya dengan aman.</div>
+<div id="bannerContoh"></div>
+<nav>
+<a href="#profil">Profil</a><a href="#siswa">Siswa</a><a href="#guru">Guru/Pegawai</a><a href="#jurnal">Jurnal Kelas</a><a href="#surat">Surat Izin</a><a href="#backup">Backup &amp; Export</a>
+</nav>
+
+<div class="card" id="profil"><h2>Profil Sekolah</h2><div class="grid" id="profilForm"></div>
+<p class="small">Field kosong dicetak sebagai “…” — tidak dikarang. Profil ini dipakai di semua kop &amp; tanda tangan cetakan.</p></div>
+
+<div class="card"><h2>Periode</h2><div class="grid">
+<div><label>Bulan</label><select id="bulan"></select></div>
+<div><label>Tahun</label><input id="tahun" type="number"></div>
+<div><label>Tanggal untuk “Semua Hadir”</label><input id="tglBulk" type="number" min="1" max="31" value="1"></div>
+<div><label>Ambang peringatan alpa siswa (per bulan)</label><input id="ambangAlpa" type="number" min="1" max="31"></div>
+</div>
+<p class="small">Klik sel grid untuk mengisi status berputar. Kolom abu-abu = hari Minggu. Rekap &amp; % hadir dihitung dari hari yang terisi.</p></div>
+
+<div class="card" id="siswa"><h2>Absensi Siswa</h2>
+<div class="grid"><div><label>Nama siswa baru</label><input id="namaBaru"></div>
+<div><label>NIS (opsional)</label><input id="nisBaru"></div></div>
+<button id="btnTambahSiswa">Tambah Siswa</button>
+<label>Import CSV siswa — satu siswa per baris: <code>Nama;NIS</code> atau <code>Nama,NIS</code> (baris judul dilewati; nama bergelar pakai pemisah <code>;</code>)</label>
+<textarea id="csvSiswa" rows="3" placeholder="Andi Pratama;1001&#10;Bunga Lestari;1002"></textarea>
+<button id="btnImportSiswa">Import CSV Siswa (ganti daftar)</button>
+<span class="small" id="infoSiswa"></span>
+<div>
+<button class="utama" id="btnSemuaHadirSiswa">Semua Siswa Hadir (tanggal terpilih)</button>
+<button class="utama" id="btnCetakSiswa">Cetak F4 Landscape: Daftar Hadir + Rekap Siswa</button>
+<button id="btnCsvSiswa">Export CSV Rekap Siswa</button>
+</div>
+<h2>Grid Siswa</h2><div class="wrap" id="gridSiswa"></div>
+<h2 style="margin-top:14px">Rekap per Siswa</h2><div class="wrap" id="rekapSiswa"></div>
+<div id="peringatanAlpa" class="small"></div></div>
+
+<div class="card" id="guru"><h2>Absensi Guru &amp; Pegawai</h2>
+<p class="small">Status: H=Hadir, S=Sakit, I=Izin, A=Alpa, DL=Dinas Luar. Klik sel berputar kosong→H→S→I→A→DL→kosong.</p>
+<div class="grid"><div><label>Nama guru/pegawai baru</label><input id="namaGuruBaru"></div>
+<div><label>NIP (opsional)</label><input id="nipGuruBaru"></div>
+<div><label>Jabatan (opsional)</label><input id="jabatanGuruBaru" placeholder="Guru Kelas / Guru Mapel / TU"></div></div>
+<button id="btnTambahGuru">Tambah Guru/Pegawai</button>
+<label>Import CSV guru — satu orang per baris: <code>Nama;NIP;Jabatan</code> (pemisah <code>;</code> disarankan agar gelar berkoma aman; baris judul dilewati)</label>
+<textarea id="csvGuru" rows="3" placeholder="Siti Rahayu, S.Pd.;198001012005012001;Wali Kelas 5A&#10;Agus Wijaya, S.Pd.;198505052010011002;Guru Matematika"></textarea>
+<button id="btnImportGuru">Import CSV Guru (ganti daftar)</button>
+<span class="small" id="infoGuru"></span>
+<div>
+<button class="utama" id="btnSemuaHadirGuru">Semua Guru Hadir (tanggal terpilih)</button>
+<button class="utama" id="btnCetakGuru">Cetak F4 Landscape: Daftar Hadir + Rekap Guru</button>
+<button id="btnCsvGuru">Export CSV Rekap Guru</button>
+</div>
+<h2>Grid Guru/Pegawai</h2><div class="wrap" id="gridGuru"></div>
+<h2 style="margin-top:14px">Rekap per Guru/Pegawai</h2><div class="wrap" id="rekapGuru"></div></div>
+
+<div class="card" id="jurnal"><h2>Jurnal Kelas</h2>
+<div class="grid">
+<div><label>Tanggal</label><input id="jTanggal" type="date"></div>
+<div><label>Kelas</label><input id="jKelas"></div>
+<div><label>Jam ke-</label><input id="jJam" placeholder="1-2"></div>
+<div><label>Mata Pelajaran</label><input id="jMapel"></div>
+<div><label>Guru</label><input id="jGuru" list="daftarGuru"><datalist id="daftarGuru"></datalist></div>
+<div><label>Siswa tidak hadir (kosongkan = diisi otomatis dari absensi siswa tanggal itu)</label><input id="jTidakHadir"></div>
+</div>
+<label>Uraian kegiatan / materi</label><textarea id="jUraian" rows="2"></textarea>
+<label>Catatan</label><textarea id="jCatatan" rows="2"></textarea>
+<button class="utama" id="btnTambahJurnal">Tambah Entri Jurnal</button>
+<button id="btnCetakJurnal">Cetak Jurnal Bulanan F4 Landscape</button>
+<span class="small" id="infoJurnal"></span>
+<div class="wrap" id="tabelJurnal" style="margin-top:8px"></div></div>
+
+<div class="card" id="surat"><h2>Surat Izin / Keterangan Sakit Siswa</h2>
+<div class="grid">
+<div><label>Jenis surat</label><select id="sJenis">
+<option value="izin">Surat Izin Tidak Masuk Sekolah</option>
+<option value="sakit">Surat Keterangan Sakit</option></select></div>
+<div><label>Siswa</label><select id="sSiswa"></select></div>
+<div><label>Tanggal mulai tidak masuk</label><input id="sMulai" type="date"></div>
+<div><label>Tanggal selesai (sama bila 1 hari)</label><input id="sSelesai" type="date"></div>
+<div><label>Nama orang tua/wali</label><input id="sOrtu"></div>
+<div><label>Hubungan (ayah/ibu/wali)</label><input id="sHubungan" value="orang tua"></div>
+<div><label>Tanggal surat</label><input id="sTanggalSurat" type="date"></div>
+</div>
+<label>Alasan / keterangan sakit</label><textarea id="sAlasan" rows="2" placeholder="mis. demam dan flu; atau: keperluan keluarga di luar kota"></textarea>
+<div class="small" id="infoSurat"></div>
+<button class="utama" id="btnCetakSurat">Cetak Surat F4 Portrait</button></div>
+
+<div class="card" id="backup"><h2>Backup &amp; Restore</h2>
+<p class="small">Backup JSON memuat seluruh data (profil, siswa, guru, absensi semua bulan, jurnal). Restore mengganti seluruh data saat ini.</p>
+<button class="utama" id="btnBackup">Export Backup JSON</button>
+<label>Restore dari file backup JSON</label>
+<input id="fileRestore" type="file" accept=".json,application/json">
+<label>…atau tempel isi JSON backup di sini</label>
+<textarea id="jsonRestore" rows="3"></textarea>
+<button id="btnRestoreTeks">Restore dari Teks JSON</button>
+<span class="small" id="infoBackup"></span>
+<hr>
+<button id="btnKosong">Mulai Data Kosong (hapus contoh &amp; semua data)</button>
+<button id="btnReset">Reset ke Data Contoh</button></div>
+</div>
+<div id="printArea"></div>
+<script>
+"use strict";
+var BULAN=["Januari","Februari","Maret","April","Mei","Juni","Juli","Agustus","September","Oktober","November","Desember"];
+var HARI=["Minggu","Senin","Selasa","Rabu","Kamis","Jumat","Sabtu"];
+var Core={
+ STATUS_SISWA:["H","S","I","A"],
+ STATUS_GURU:["H","S","I","A","DL"],
+ cycle:function(v,list){var i=list.indexOf(v||"");return i<0?list[0]:(i+1<list.length?list[i+1]:"");},
+ daysInMonth:function(y,m){return new Date(y,m,0).getDate();},
+ isSunday:function(y,m,d){return new Date(y,m-1,d).getDay()===0;},
+ monthKey:function(y,m){return y+"-"+String(m).padStart(2,"0");},
+ recap:function(days,statuses){var r={terisi:0,persen:0};statuses.forEach(function(s){r[s]=0;});
+   Object.keys(days||{}).forEach(function(k){var v=days[k];if(statuses.indexOf(v)>=0){r[v]++;r.terisi++;}});
+   r.persen=r.terisi?Math.round(r.H/r.terisi*1000)/10:0;return r;},
+ recapAll:function(people,bulanData,statuses){var tot={terisi:0};statuses.forEach(function(s){tot[s]=0;});
+   var rows=people.map(function(p){var r=Core.recap((bulanData||{})[p.id]||{},statuses);
+     statuses.concat(["terisi"]).forEach(function(k){tot[k]+=r[k];});
+     var row={id:p.id,nama:p.nama,terisi:r.terisi,persen:r.persen};
+     statuses.forEach(function(s){row[s]=r[s];});return row;});
+   tot.persen=tot.terisi?Math.round(tot.H/tot.terisi*1000)/10:0;
+   return {rows:rows,total:tot};},
+ parseCsvLine:function(line,delim){var out=[],cur="",q=false;
+   for(var i=0;i<line.length;i++){var c=line[i];
+     if(q){if(c==='"'){if(line[i+1]==='"'){cur+='"';i++;}else q=false;}else cur+=c;}
+     else if(c==='"')q=true;
+     else if(c===delim){out.push(cur);cur="";}
+     else cur+=c;}
+   out.push(cur);return out.map(function(x){return x.trim();});},
+ parseCsvPeople:function(text,prefix,nKolom){
+   return String(text||"").split(/\r?\n/).map(function(l){return l.trim();}).filter(Boolean)
+   .filter(function(l){var t=l.toLowerCase();return !(t.indexOf("nama")===0&&(t.indexOf("nis")>=0||t.indexOf("nip")>=0||t==="nama"||t.indexOf("nama;")===0||t.indexOf("nama,")===0));})
+   .map(function(l,i){var delim=l.indexOf(";")>=0?";":",";
+     var p=Core.parseCsvLine(l,delim);
+     var o={id:prefix+Date.now()+"_"+i,nama:p[0]||""};
+     o.kode=p[1]||"";if(nKolom>2)o.kolom3=p[2]||"";
+     return o;})
+   .filter(function(p){return p.nama;});},
+ jurnalBulan:function(entries,y,m){var pre=Core.monthKey(y,m)+"-";
+   return (entries||[]).filter(function(e){return String(e.tanggal||"").indexOf(pre)===0;})
+   .slice().sort(function(a,b){return a.tanggal<b.tanggal?-1:a.tanggal>b.tanggal?1:
+     String(a.jam||"").localeCompare(String(b.jam||""));});},
+ tidakHadirPada:function(siswa,bulanData,day){
+   return siswa.filter(function(s){var v=((bulanData||{})[s.id]||{})[day];
+     return v==="S"||v==="I"||v==="A";})
+   .map(function(s){return s.nama+" ("+bulanData[s.id][day]+")";});},
+ fmtTanggal:function(iso){if(!iso)return "…";var p=String(iso).split("-");
+   if(p.length!==3)return String(iso);
+   return (+p[2])+" "+BULAN[(+p[1])-1]+" "+p[0];},
+ fmtHariTanggal:function(iso){if(!iso)return "…";var p=String(iso).split("-");
+   if(p.length!==3)return String(iso);
+   var d=new Date(+p[0],(+p[1])-1,+p[2]);
+   return HARI[d.getDay()]+", "+Core.fmtTanggal(iso);},
+ fmtRentang:function(mulai,selesai){
+   if(!mulai)return "…";
+   if(!selesai||selesai===mulai)return Core.fmtHariTanggal(mulai);
+   return Core.fmtHariTanggal(mulai)+" s.d. "+Core.fmtHariTanggal(selesai);},
+ validBackup:function(o){
+   return !!(o&&typeof o==="object"&&o.profil&&typeof o.profil==="object"&&
+     Array.isArray(o.siswa)&&Array.isArray(o.guru)&&
+     o.absensiSiswa&&typeof o.absensiSiswa==="object"&&
+     o.absensiGuru&&typeof o.absensiGuru==="object"&&Array.isArray(o.jurnal));}
+};
+if(typeof module!=="undefined"&&module.exports){module.exports=Core;}
+if(typeof document!=="undefined"&&document.getElementById){
+var KEY="absensi.v2.data",KEY_V1="absensi-siswa-v1";
+var PROFIL=[["sekolah","Nama Sekolah"],["npsn","NPSN"],["alamat","Alamat"],
+["kecamatan","Kecamatan"],["kabupaten","Kabupaten/Kota"],["provinsi","Provinsi"],
+["kelas","Kelas / Rombel"],["tahunAjaran","Tahun Ajaran"],
+["wali","Nama Wali Kelas"],["nipWali","NIP Wali Kelas"],
+["kepala","Nama Kepala Sekolah"],["nipKepala","NIP Kepala Sekolah"],
+["kota","Kota Tanda Tangan"]];
+function profilContoh(){return{sekolah:"SD Negeri Contoh 01",npsn:"20100001",
+ alamat:"Jl. Pendidikan No. 1",kecamatan:"Contoh",kabupaten:"Kota Contoh",provinsi:"Contoh",
+ kelas:"5A",tahunAjaran:"2026/2027",wali:"Siti Rahayu, S.Pd.",nipWali:"198001012005012001",
+ kepala:"Budi Santoso, M.Pd.",nipKepala:"197501012000121001",kota:"Kota Contoh"};}
+function contoh(){var now=new Date(),y=now.getFullYear(),m=now.getMonth()+1,k=Core.monthKey(y,m);
+ var siswa=[["Andi Pratama","1001"],["Bunga Lestari","1002"],["Citra Dewi","1003"],
+  ["Dimas Saputra","1004"],["Eka Putri","1005"],["Fajar Ramadhan","1006"]]
+  .map(function(x,i){return{id:"s"+(i+1),nama:x[0],nis:x[1]};});
+ var guru=[["Siti Rahayu, S.Pd.","198001012005012001","Wali Kelas 5A"],
+  ["Agus Wijaya, S.Pd.","198505052010011002","Guru Matematika"],
+  ["Dewi Anggraini, S.Pd.","199003032015032003","Guru Bahasa Indonesia"],
+  ["Rudi Hartono","198207072008011004","Tenaga Administrasi"]]
+  .map(function(x,i){return{id:"g"+(i+1),nama:x[0],nip:x[1],jabatan:x[2]};});
+ var absS={},absG={},dim=Math.min(Core.daysInMonth(y,m),12);
+ siswa.forEach(function(s,i){absS[s.id]={};
+   for(var d=1;d<=dim;d++){if(Core.isSunday(y,m,d))continue;
+     absS[s.id][d]="H";}});
+ if(absS.s2)absS.s2[3]="S";if(absS.s4)absS.s4[5]="I";
+ if(absS.s6){absS.s6[4]="A";absS.s6[6]="A";absS.s6[8]="A";}
+ guru.forEach(function(g){absG[g.id]={};
+   for(var d=1;d<=dim;d++){if(Core.isSunday(y,m,d))continue;absG[g.id][d]="H";}});
+ if(absG.g2)absG.g2[7]="DL";if(absG.g4)absG.g4[2]="S";
+ var tgl=function(d){return k+"-"+String(d).padStart(2,"0");};
+ var st={contoh:true,profil:profilContoh(),siswa:siswa,guru:guru,
+  absensiSiswa:{},absensiGuru:{},ambangAlpa:3,
+  jurnal:[{id:"j1",tanggal:tgl(2),kelas:"5A",jam:"1-2",mapel:"Matematika",
+    guru:"Agus Wijaya, S.Pd.",uraian:"Pecahan senilai: penjelasan, latihan soal, pembahasan.",
+    tidakHadir:"",catatan:"Siswa aktif bertanya."},
+   {id:"j2",tanggal:tgl(3),kelas:"5A",jam:"3-4",mapel:"Bahasa Indonesia",
+    guru:"Dewi Anggraini, S.Pd.",uraian:"Membaca teks narasi dan menulis ringkasan.",
+    tidakHadir:"Bunga Lestari (S)",catatan:"Tugas ringkasan dikumpulkan."}]};
+ st.absensiSiswa[k]=absS;st.absensiGuru[k]=absG;return st;}
+function kosong(){var p={};PROFIL.forEach(function(f){p[f[0]]="";});
+ return{contoh:false,profil:p,siswa:[],guru:[],absensiSiswa:{},absensiGuru:{},
+  jurnal:[],ambangAlpa:3};}
+function muat(){try{var raw=localStorage.getItem(KEY);
+  if(raw){var o=JSON.parse(raw);if(Core.validBackup(o))return o;}
+  var v1=localStorage.getItem(KEY_V1);
+  if(v1){var lama=JSON.parse(v1),st=kosong();
+    st.profil=Object.assign(st.profil,lama.profil||{});
+    if(!st.profil.kabupaten&&lama.profil&&lama.profil.kota)st.profil.kabupaten=lama.profil.kota;
+    st.siswa=lama.siswa||[];st.absensiSiswa=lama.absensi||{};return st;}
+ }catch(e){}
+ return contoh();}
+var state=muat();
+var now=new Date(),cur={y:now.getFullYear(),m:now.getMonth()+1};
+function save(){try{localStorage.setItem(KEY,JSON.stringify(state));}catch(e){
+  alert("Gagal menyimpan ke localStorage: "+e.message+" — export backup JSON sekarang.");}}
+function mkey(){return Core.monthKey(cur.y,cur.m);}
+function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){
+ return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
+function atauTitik(s){return s?esc(s):"…";}
+function $(id){return document.getElementById(id);}
+function unduh(nama,isi,tipe){var a=document.createElement("a");
+ a.href=URL.createObjectURL(new Blob([isi],{type:tipe}));a.download=nama;a.click();
+ setTimeout(function(){URL.revokeObjectURL(a.href);},500);}
+
+/* ---------- profil & periode ---------- */
+var pf=$("profilForm");
+PROFIL.forEach(function(f){var d=document.createElement("div");
+ d.innerHTML="<label>"+f[1]+"</label>";
+ var inp=document.createElement("input");inp.value=state.profil[f[0]]||"";
+ inp.oninput=function(){state.profil[f[0]]=inp.value;save();};
+ d.appendChild(inp);pf.appendChild(d);});
+var selB=$("bulan");BULAN.forEach(function(b,i){var o=document.createElement("option");
+ o.value=i+1;o.textContent=b;selB.appendChild(o);});
+selB.value=cur.m;$("tahun").value=cur.y;$("ambangAlpa").value=state.ambangAlpa||3;
+selB.onchange=function(){cur.m=+selB.value;render();};
+$("tahun").onchange=function(){cur.y=+$("tahun").value||cur.y;render();};
+$("ambangAlpa").onchange=function(){state.ambangAlpa=Math.max(1,+$("ambangAlpa").value||3);save();render();};
+function renderBanner(){
+ $("bannerContoh").innerHTML=state.contoh?
+  "<div class='contoh'><b>DATA CONTOH.</b> Nama sekolah, siswa, guru, dan isian di bawah adalah contoh untuk mencoba. Ganti dengan data sekolah Anda, atau klik <b>Mulai Data Kosong</b> di bagian Backup. Cetakan ikut berlabel DATA CONTOH selama label ini aktif. <button id='btnBukanContoh'>Ini sudah data saya — matikan label contoh</button></div>":"";
+ var b=$("btnBukanContoh");if(b)b.onclick=function(){state.contoh=false;save();render();};}
+
+/* ---------- grid & rekap generik ---------- */
+function gridHtml(people,data,statuses,kolomKode,forPrint){
+ var dim=Core.daysInMonth(cur.y,cur.m);
+ var h="<table>";
+ if(forPrint){var lebarKode=kolomKode.length>1?[11,10]:[8];
+   var lebarNama=kolomKode.length>1?16:18,lebarStatus=2.6;
+   var sisa=100-3-lebarNama-lebarKode.reduce(function(a,b){return a+b;},0)
+     -lebarStatus*(statuses.length-1);
+   h+="<colgroup><col style='width:3%'><col style='width:"+lebarNama+"%'>"+
+     lebarKode.map(function(w){return "<col style='width:"+w+"%'>";}).join("");
+   for(var d0=1;d0<=dim;d0++)h+="<col style='width:"+(sisa/dim)+"%'>";
+   statuses.slice(1).forEach(function(){h+="<col style='width:"+lebarStatus+"%'>";});
+   h+="</colgroup>";}
+ h+="<thead><tr><th>No</th><th>Nama</th>";
+ kolomKode.forEach(function(k){h+="<th>"+k.judul+"</th>";});
+ for(var d=1;d<=dim;d++)h+="<th class='"+(Core.isSunday(cur.y,cur.m,d)?"minggu":"")+"'>"+d+"</th>";
+ statuses.slice(1).forEach(function(s){h+="<th>"+s+"</th>";});
+ h+=(forPrint?"":"<th>Hapus</th>")+"</tr></thead><tbody>";
+ if(!people.length)h+="<tr><td colspan='"+(3+kolomKode.length+dim+statuses.length)+"'>Belum ada data. Tambah manual atau import CSV.</td></tr>";
+ people.forEach(function(p,i){var days=(data||{})[p.id]||{},r=Core.recap(days,statuses);
+  h+="<tr><td>"+(i+1)+"</td><td class='nama'>"+esc(p.nama)+"</td>";
+  kolomKode.forEach(function(k){h+="<td class='kiri'>"+esc(p[k.field]||"")+"</td>";});
+  for(var d=1;d<=dim;d++){var v=days[d]||"";
+    h+="<td class='sel "+v+(Core.isSunday(cur.y,cur.m,d)&&!v?" minggu":"")+
+      "' data-p='"+p.id+"' data-d='"+d+"'>"+v+"</td>";}
+  statuses.slice(1).forEach(function(s){h+="<td>"+r[s]+"</td>";});
+  h+=(forPrint?"":"<td><button data-del='"+p.id+"'>×</button></td>")+"</tr>";});
+ return h+"</tbody></table>";}
+function rekapHtml(people,data,statuses,kolomKode,forPrint){
+ var rec=Core.recapAll(people,data||{},statuses);
+ var namaStatus={H:"Hadir",S:"Sakit",I:"Izin",A:"Alpa",DL:"Dinas Luar"};
+ var h="<table>";
+ if(forPrint){var lk=kolomKode.length>1?[16,14]:[12];
+   var ln=100-4-lk.reduce(function(a,b){return a+b;},0)-7*statuses.length-9-9;
+   h+="<colgroup><col style='width:4%'><col style='width:"+ln+"%'>"+
+   lk.map(function(w){return "<col style='width:"+w+"%'>";}).join("")+
+   statuses.map(function(){return "<col style='width:7%'>";}).join("")+
+   "<col style='width:9%'><col style='width:9%'></colgroup>";}
+ h+="<thead><tr><th>No</th><th>Nama</th>";
+ kolomKode.forEach(function(k){h+="<th>"+k.judul+"</th>";});
+ statuses.forEach(function(s){h+="<th>"+namaStatus[s]+"</th>";});
+ h+="<th>Hari Terisi</th><th>% Hadir</th></tr></thead><tbody>";
+ if(!people.length)h+="<tr><td colspan='99'>Belum ada data.</td></tr>";
+ rec.rows.forEach(function(r,i){var p=people[i];
+  var tandai=(statuses===Core.STATUS_SISWA&&r.A>=(state.ambangAlpa||3));
+  h+="<tr"+(tandai?" class='alpaBanyak'":"")+"><td>"+(i+1)+"</td><td class='nama'>"+esc(r.nama)+"</td>";
+  kolomKode.forEach(function(k){h+="<td class='kiri'>"+esc(p[k.field]||"")+"</td>";});
+  statuses.forEach(function(s){h+="<td>"+r[s]+"</td>";});
+  h+="<td>"+r.terisi+"</td><td>"+r.persen+"%</td></tr>";});
+ h+="<tr><th colspan='"+(2+kolomKode.length)+"'>TOTAL</th>";
+ statuses.forEach(function(s){h+="<th>"+rec.total[s]+"</th>";});
+ h+="<th>"+rec.total.terisi+"</th><th>"+rec.total.persen+"%</th></tr></tbody></table>";
+ return h;}
+var KOL_SISWA=[{judul:"NIS",field:"nis"}];
+var KOL_GURU=[{judul:"NIP",field:"nip"},{judul:"Jabatan",field:"jabatan"}];
+function pasangGrid(elId,people,store,statuses){
+ document.querySelectorAll("#"+elId+" td.sel").forEach(function(td){
+  td.onclick=function(){var k=mkey();store[k]=store[k]||{};
+   store[k][td.dataset.p]=store[k][td.dataset.p]||{};
+   var nv=Core.cycle(store[k][td.dataset.p][td.dataset.d]||"",statuses);
+   if(nv)store[k][td.dataset.p][td.dataset.d]=nv;
+   else delete store[k][td.dataset.p][td.dataset.d];
+   save();render();};});
+ document.querySelectorAll("#"+elId+" [data-del]").forEach(function(b){
+  b.onclick=function(){if(confirm("Hapus orang ini dari daftar? Riwayat absensinya tetap tersimpan di backup, tetapi tidak tampil lagi.")){
+   var i=people.findIndex(function(p){return p.id===b.dataset.del;});
+   if(i>=0)people.splice(i,1);save();render();}};});}
+function semuaHadir(people,store,label){
+ var d=+$("tglBulk").value;
+ if(d<1||d>Core.daysInMonth(cur.y,cur.m)){alert("Tanggal tidak valid untuk bulan ini.");return;}
+ if(Core.isSunday(cur.y,cur.m,d)&&!confirm("Tanggal "+d+" adalah hari Minggu. Tetap tandai semua "+label+" hadir?"))return;
+ var k=mkey();store[k]=store[k]||{};
+ people.forEach(function(p){store[k][p.id]=store[k][p.id]||{};store[k][p.id][d]="H";});
+ save();render();}
+function csvRekap(people,data,statuses,kolomKode,namaFile){
+ var rec=Core.recapAll(people,data||{},statuses);
+ var namaStatus={H:"Hadir",S:"Sakit",I:"Izin",A:"Alpa",DL:"Dinas Luar"};
+ var q=function(v){return '"'+String(v==null?"":v).replace(/"/g,'""')+'"';};
+ var kepala=["Nama"].concat(kolomKode.map(function(k){return k.judul;}))
+   .concat(statuses.map(function(s){return namaStatus[s];}))
+   .concat(["Hari Terisi","Persen Hadir"]);
+ var baris=rec.rows.map(function(r,i){var p=people[i];
+   return [q(r.nama)].concat(kolomKode.map(function(k){return q(p[k.field]||"");}))
+     .concat(statuses.map(function(s){return r[s];}))
+     .concat([r.terisi,r.persen]).join(",");});
+ unduh(namaFile+"-"+mkey()+".csv","﻿"+kepala.join(",")+"\n"+baris.join("\n"),"text/csv");}
+
+/* ---------- jurnal ---------- */
+function jurnalHtml(forPrint){
+ var rows=Core.jurnalBulan(state.jurnal,cur.y,cur.m);
+ var h="<table>";
+ if(forPrint)h+="<colgroup><col style='width:4%'><col style='width:11%'><col style='width:7%'>"+
+  "<col style='width:6%'><col style='width:13%'><col style='width:15%'><col style='width:24%'>"+
+  "<col style='width:11%'><col style='width:9%'></colgroup>";
+ h+="<thead><tr><th>No</th><th>Tanggal</th><th>Kelas</th><th>Jam ke-</th><th>Mata Pelajaran</th>"+
+  "<th>Guru</th><th>Uraian Kegiatan / Materi</th><th>Siswa Tidak Hadir</th><th>Catatan</th>"+
+  (forPrint?"":"<th>Hapus</th>")+"</tr></thead><tbody>";
+ if(!rows.length)h+="<tr><td colspan='10'>Belum ada entri jurnal bulan "+BULAN[cur.m-1]+" "+cur.y+".</td></tr>";
+ rows.forEach(function(e,i){
+  h+="<tr><td>"+(i+1)+"</td><td class='kiri'>"+esc(Core.fmtHariTanggal(e.tanggal))+"</td>"+
+   "<td>"+esc(e.kelas)+"</td><td>"+esc(e.jam)+"</td><td class='kiri'>"+esc(e.mapel)+"</td>"+
+   "<td class='kiri'>"+esc(e.guru)+"</td><td class='kiri'>"+esc(e.uraian)+"</td>"+
+   "<td class='kiri'>"+esc(e.tidakHadir||"—")+"</td><td class='kiri'>"+esc(e.catatan)+"</td>"+
+   (forPrint?"":"<td><button data-delj='"+e.id+"'>×</button></td>")+"</tr>";});
+ return h+"</tbody></table>";}
+$("btnTambahJurnal").onclick=function(){
+ var tgl=$("jTanggal").value;
+ if(!tgl){alert("Isi tanggal jurnal dulu.");return;}
+ var tidak=$("jTidakHadir").value.trim();
+ if(!tidak){var p=tgl.split("-"),k=Core.monthKey(+p[0],+p[1]);
+   tidak=Core.tidakHadirPada(state.siswa,state.absensiSiswa[k]||{},+p[2]).join(", ");}
+ state.jurnal.push({id:"j"+Date.now(),tanggal:tgl,kelas:$("jKelas").value.trim(),
+  jam:$("jJam").value.trim(),mapel:$("jMapel").value.trim(),guru:$("jGuru").value.trim(),
+  uraian:$("jUraian").value.trim(),tidakHadir:tidak,catatan:$("jCatatan").value.trim()});
+ $("jUraian").value="";$("jCatatan").value="";$("jTidakHadir").value="";
+ save();render();
+ $("infoJurnal").textContent="Entri tersimpan"+(tidak?" (tidak hadir: "+tidak+")":"")+".";};
+
+/* ---------- cetak ---------- */
+function kopHtml(){var p=state.profil;
+ var alamat=[p.alamat,p.kecamatan?"Kec. "+p.kecamatan:"",p.kabupaten,p.provinsi]
+   .filter(Boolean).join(", ");
+ return (state.contoh?"<div class='labelContoh'>DATA CONTOH — ganti dengan data sekolah Anda</div>":"")+
+  "<div class='kop'><div class='sek'>"+atauTitik(p.sekolah)+"</div>"+
+  "<div class='sub'>"+(alamat?esc(alamat):"…")+(p.npsn?" &nbsp;|&nbsp; NPSN: "+esc(p.npsn):"")+"</div></div>";}
+function ttdHtml(kiri,kanan){
+ function blok(b){return "<div class='blok'>"+b.atas+"<div class='ruang'></div>"+
+   "<b><u>"+atauTitik(b.nama)+"</u></b>"+(b.nip!==undefined?"<br>NIP. "+atauTitik(b.nip):"")+"</div>";}
+ return "<div class='ttd'>"+blok(kiri)+blok(kanan)+"</div>";}
+function ttdSekolah(jabatanKanan,namaKanan,nipKanan){var p=state.profil;
+ var akhir=Core.daysInMonth(cur.y,cur.m)+" "+BULAN[cur.m-1]+" "+cur.y;
+ return ttdHtml(
+  {atas:"Mengetahui,<br>Kepala Sekolah",nama:p.kepala,nip:p.nipKepala},
+  {atas:atauTitik(p.kota)+", "+akhir+"<br>"+jabatanKanan,nama:namaKanan,nip:nipKanan});}
+function metaHtml(extra){var p=state.profil;
+ return "<div class='meta'>Kelas/Rombel: "+atauTitik(p.kelas)+
+  " &nbsp;&nbsp; Bulan: "+BULAN[cur.m-1]+" "+cur.y+
+  " &nbsp;&nbsp; Tahun Ajaran: "+atauTitik(p.tahunAjaran)+(extra||"")+"</div>";}
+function cetak(html){$("printArea").innerHTML=html;window.print();}
+$("btnCetakSiswa").onclick=function(){var p=state.profil,data=state.absensiSiswa[mkey()]||{};
+ cetak("<div class='sheet sheet-land'>"+kopHtml()+
+  "<h3 class='judul'>Daftar Hadir Siswa</h3>"+metaHtml()+
+  gridHtml(state.siswa,data,Core.STATUS_SISWA,KOL_SISWA,true)+
+  "<div class='ket'>Keterangan: H=Hadir, S=Sakit, I=Izin, A=Alpa.</div>"+
+  ttdSekolah("Wali Kelas",p.wali,p.nipWali)+"</div>"+
+  "<div class='sheet sheet-land'>"+kopHtml()+
+  "<h3 class='judul'>Rekap Kehadiran Siswa</h3>"+metaHtml()+
+  rekapHtml(state.siswa,data,Core.STATUS_SISWA,KOL_SISWA,true)+
+  "<div class='ket'>% Hadir dihitung dari hari yang terisi pada bulan ini.</div>"+
+  ttdSekolah("Wali Kelas",p.wali,p.nipWali)+"</div>");};
+$("btnCetakGuru").onclick=function(){var p=state.profil,data=state.absensiGuru[mkey()]||{};
+ cetak("<div class='sheet sheet-land'>"+kopHtml()+
+  "<h3 class='judul'>Daftar Hadir Guru &amp; Tenaga Kependidikan</h3>"+
+  "<div class='meta'>Bulan: "+BULAN[cur.m-1]+" "+cur.y+
+  " &nbsp;&nbsp; Tahun Ajaran: "+atauTitik(p.tahunAjaran)+"</div>"+
+  gridHtml(state.guru,data,Core.STATUS_GURU,KOL_GURU,true)+
+  "<div class='ket'>Keterangan: H=Hadir, S=Sakit, I=Izin, A=Alpa, DL=Dinas Luar.</div>"+
+  ttdSekolah("Kepala Tata Usaha / Petugas Absensi","","")+"</div>"+
+  "<div class='sheet sheet-land'>"+kopHtml()+
+  "<h3 class='judul'>Rekap Kehadiran Guru &amp; Tenaga Kependidikan</h3>"+
+  "<div class='meta'>Bulan: "+BULAN[cur.m-1]+" "+cur.y+
+  " &nbsp;&nbsp; Tahun Ajaran: "+atauTitik(p.tahunAjaran)+"</div>"+
+  rekapHtml(state.guru,data,Core.STATUS_GURU,KOL_GURU,true)+
+  "<div class='ket'>% Hadir dihitung dari hari yang terisi pada bulan ini; DL dihitung terisi, bukan hadir di sekolah.</div>"+
+  ttdSekolah("Kepala Tata Usaha / Petugas Absensi","","")+"</div>");};
+$("btnCetakJurnal").onclick=function(){var p=state.profil;
+ cetak("<div class='sheet sheet-land'>"+kopHtml()+
+  "<h3 class='judul'>Jurnal Kelas / Jurnal Mengajar</h3>"+metaHtml()+
+  jurnalHtml(true)+ttdSekolah("Wali Kelas",p.wali,p.nipWali)+"</div>");};
+
+/* ---------- surat izin / sakit ---------- */
+function siswaTerpilih(){return state.siswa.find(function(s){return s.id===$("sSiswa").value;});}
+function infoSurat(){var s=siswaTerpilih(),mulai=$("sMulai").value,el=$("infoSurat");
+ if(!s||!mulai){el.textContent="";return;}
+ var p=mulai.split("-"),k=Core.monthKey(+p[0],+p[1]);
+ var v=((state.absensiSiswa[k]||{})[s.id]||{})[+p[2]];
+ el.textContent="Status absensi "+s.nama+" pada "+Core.fmtTanggal(mulai)+": "+
+  (v?({H:"Hadir",S:"Sakit",I:"Izin",A:"Alpa"})[v]:"belum diisi")+
+  ". Surat tidak mengubah grid — tandai S/I di grid bila perlu.";}
+["sSiswa","sMulai","sJenis"].forEach(function(id){$(id).onchange=infoSurat;});
+$("btnCetakSurat").onclick=function(){var p=state.profil,s=siswaTerpilih();
+ if(!s){alert("Pilih siswa dulu (daftar siswa masih kosong?).");return;}
+ var mulai=$("sMulai").value,selesai=$("sSelesai").value||mulai;
+ if(!mulai){alert("Isi tanggal mulai tidak masuk.");return;}
+ var jenis=$("sJenis").value,ortu=$("sOrtu").value.trim(),
+     hubungan=$("sHubungan").value.trim()||"orang tua",
+     alasan=$("sAlasan").value.trim(),tglSurat=$("sTanggalSurat").value;
+ var judul=jenis==="sakit"?"Surat Keterangan Sakit":"Surat Izin Tidak Masuk Sekolah";
+ var isi=jenis==="sakit"
+  ?"menerangkan bahwa anak kami tersebut di atas sedang sakit"+
+   (alasan?" ("+esc(alasan)+")":"")+
+   " sehingga tidak dapat mengikuti kegiatan belajar di sekolah pada "+
+   esc(Core.fmtRentang(mulai,selesai))+"."
+  :"memberitahukan bahwa anak kami tersebut di atas tidak dapat mengikuti kegiatan belajar di sekolah pada "+
+   esc(Core.fmtRentang(mulai,selesai))+
+   (alasan?" karena "+esc(alasan):"")+".";
+ var html="<div class='sheet sheet-port'>"+kopHtml()+
+  "<h3 class='judul'>"+judul+"</h3>"+
+  "<div class='surat'><p>Kepada Yth.<br>Bapak/Ibu Wali Kelas "+atauTitik(p.kelas)+
+  "<br>"+atauTitik(p.sekolah)+"<br>di tempat</p>"+
+  "<p>Dengan hormat,<br>Saya yang bertanda tangan di bawah ini:</p>"+
+  "<table><tr><td>Nama</td><td>:</td><td>"+atauTitik(ortu)+"</td></tr>"+
+  "<tr><td>Hubungan</td><td>:</td><td>"+esc(hubungan)+" dari siswa:</td></tr>"+
+  "<tr><td>Nama siswa</td><td>:</td><td>"+esc(s.nama)+"</td></tr>"+
+  "<tr><td>NIS</td><td>:</td><td>"+atauTitik(s.nis)+"</td></tr>"+
+  "<tr><td>Kelas</td><td>:</td><td>"+atauTitik(p.kelas)+"</td></tr></table>"+
+  "<p>Dengan ini "+isi+"</p>"+
+  "<p>Demikian surat ini kami sampaikan. Atas perhatian Bapak/Ibu, kami ucapkan terima kasih.</p></div>"+
+  ttdHtml({atas:"Mengetahui,<br>Wali Kelas",nama:p.wali,nip:p.nipWali},
+          {atas:atauTitik(p.kota)+", "+(tglSurat?esc(Core.fmtTanggal(tglSurat)):"…")+
+           "<br>"+(hubungan==="orang tua"?"Orang tua/Wali siswa":esc(hubungan.charAt(0).toUpperCase()+hubungan.slice(1))+" siswa"),
+           nama:ortu})+
+  "<div class='ttd'><div class='blok'>Mengetahui,<br>Kepala Sekolah<div class='ruang'></div>"+
+  "<b><u>"+atauTitik(p.kepala)+"</u></b><br>NIP. "+atauTitik(p.nipKepala)+"</div></div></div>";
+ cetak(html);};
+
+/* ---------- tambah / import / backup ---------- */
+$("btnTambahSiswa").onclick=function(){var n=$("namaBaru").value.trim();if(!n)return;
+ state.siswa.push({id:"s"+Date.now(),nama:n,nis:$("nisBaru").value.trim()});
+ $("namaBaru").value="";$("nisBaru").value="";save();render();};
+$("btnTambahGuru").onclick=function(){var n=$("namaGuruBaru").value.trim();if(!n)return;
+ state.guru.push({id:"g"+Date.now(),nama:n,nip:$("nipGuruBaru").value.trim(),
+  jabatan:$("jabatanGuruBaru").value.trim()});
+ $("namaGuruBaru").value="";$("nipGuruBaru").value="";$("jabatanGuruBaru").value="";
+ save();render();};
+$("btnImportSiswa").onclick=function(){
+ var list=Core.parseCsvPeople($("csvSiswa").value,"s",2)
+   .map(function(x){return{id:x.id,nama:x.nama,nis:x.kode};});
+ if(!list.length){alert("Tidak ada baris nama yang terbaca.");return;}
+ if(confirm("Ganti daftar siswa dengan "+list.length+" nama dari CSV? Absensi ID lama tidak terbawa ke nama baru.")){
+  state.siswa=list;save();render();
+  $("infoSiswa").textContent="Terimpor "+list.length+" siswa.";}};
+$("btnImportGuru").onclick=function(){
+ var list=Core.parseCsvPeople($("csvGuru").value,"g",3)
+   .map(function(x){return{id:x.id,nama:x.nama,nip:x.kode,jabatan:x.kolom3||""};});
+ if(!list.length){alert("Tidak ada baris nama yang terbaca.");return;}
+ if(confirm("Ganti daftar guru dengan "+list.length+" nama dari CSV? Absensi ID lama tidak terbawa ke nama baru.")){
+  state.guru=list;save();render();
+  $("infoGuru").textContent="Terimpor "+list.length+" guru/pegawai.";}};
+$("btnSemuaHadirSiswa").onclick=function(){semuaHadir(state.siswa,state.absensiSiswa,"siswa");};
+$("btnSemuaHadirGuru").onclick=function(){semuaHadir(state.guru,state.absensiGuru,"guru");};
+$("btnCsvSiswa").onclick=function(){csvRekap(state.siswa,state.absensiSiswa[mkey()],Core.STATUS_SISWA,KOL_SISWA,"rekap-absensi-siswa");};
+$("btnCsvGuru").onclick=function(){csvRekap(state.guru,state.absensiGuru[mkey()],Core.STATUS_GURU,KOL_GURU,"rekap-absensi-guru");};
+$("btnBackup").onclick=function(){
+ var d=new Date(),stamp=d.getFullYear()+String(d.getMonth()+1).padStart(2,"0")+String(d.getDate()).padStart(2,"0");
+ unduh("backup-absensi-"+stamp+".json",JSON.stringify(state,null,2),"application/json");
+ $("infoBackup").textContent="Backup JSON terunduh. Simpan di tempat aman — berisi data pribadi siswa & guru.";};
+function restoreDariTeks(teks){var o;try{o=JSON.parse(teks);}catch(e){
+   alert("JSON tidak terbaca: "+e.message);return;}
+ if(!Core.validBackup(o)){alert("Struktur backup tidak dikenali (profil/siswa/guru/absensiSiswa/absensiGuru/jurnal wajib ada).");return;}
+ if(!confirm("Restore mengganti SELURUH data saat ini dengan backup ("+o.siswa.length+" siswa, "+o.guru.length+" guru, "+o.jurnal.length+" entri jurnal). Lanjut?"))return;
+ state=o;save();location.reload();}
+$("btnRestoreTeks").onclick=function(){restoreDariTeks($("jsonRestore").value);};
+$("fileRestore").onchange=function(){var f=this.files[0];if(!f)return;
+ var r=new FileReader();r.onload=function(){restoreDariTeks(String(r.result));};
+ r.readAsText(f);};
+$("btnKosong").onclick=function(){
+ if(confirm("Hapus SEMUA data dan mulai dari kosong? Export backup JSON dulu bila masih dibutuhkan.")){
+  state=kosong();save();location.reload();}};
+$("btnReset").onclick=function(){
+ if(confirm("Reset ke data contoh? Data saat ini hilang.")){state=contoh();save();location.reload();}};
+
+/* ---------- render ---------- */
+function render(){
+ renderBanner();
+ $("gridSiswa").innerHTML=gridHtml(state.siswa,state.absensiSiswa[mkey()]||{},Core.STATUS_SISWA,KOL_SISWA,false);
+ $("rekapSiswa").innerHTML=rekapHtml(state.siswa,state.absensiSiswa[mkey()]||{},Core.STATUS_SISWA,KOL_SISWA,false);
+ pasangGrid("gridSiswa",state.siswa,state.absensiSiswa,Core.STATUS_SISWA);
+ var rec=Core.recapAll(state.siswa,state.absensiSiswa[mkey()]||{},Core.STATUS_SISWA);
+ var banyak=rec.rows.filter(function(r){return r.A>=(state.ambangAlpa||3);});
+ $("peringatanAlpa").innerHTML=banyak.length?
+  "<b>Peringatan alpa ≥ "+(state.ambangAlpa||3)+" hari bulan ini:</b> "+
+  banyak.map(function(r){return esc(r.nama)+" ("+r.A+"× alpa)";}).join(", ")+
+  ". Ambang diatur sekolah — bukan ketentuan nasional.":"";
+ $("gridGuru").innerHTML=gridHtml(state.guru,state.absensiGuru[mkey()]||{},Core.STATUS_GURU,KOL_GURU,false);
+ $("rekapGuru").innerHTML=rekapHtml(state.guru,state.absensiGuru[mkey()]||{},Core.STATUS_GURU,KOL_GURU,false);
+ pasangGrid("gridGuru",state.guru,state.absensiGuru,Core.STATUS_GURU);
+ $("tabelJurnal").innerHTML=jurnalHtml(false);
+ document.querySelectorAll("[data-delj]").forEach(function(b){
+  b.onclick=function(){if(confirm("Hapus entri jurnal ini?")){
+   state.jurnal=state.jurnal.filter(function(e){return e.id!==b.dataset.delj;});
+   save();render();}};});
+ $("daftarGuru").innerHTML=state.guru.map(function(g){
+   return "<option value='"+esc(g.nama)+"'>";}).join("");
+ var pilih=$("sSiswa"),sebelum=pilih.value;
+ pilih.innerHTML=state.siswa.map(function(s){
+   return "<option value='"+s.id+"'>"+esc(s.nama)+(s.nis?" ("+esc(s.nis)+")":"")+"</option>";}).join("");
+ if(state.siswa.some(function(s){return s.id===sebelum;}))pilih.value=sebelum;
+ infoSurat();}
+(function initTanggal(){var iso=now.getFullYear()+"-"+String(now.getMonth()+1).padStart(2,"0")+
+   "-"+String(now.getDate()).padStart(2,"0");
+ $("jTanggal").value=iso;$("jKelas").value=state.profil.kelas||"";
+ $("sMulai").value=iso;$("sSelesai").value=iso;$("sTanggalSurat").value=iso;})();
+save();render();
+}
+</script></body></html>
