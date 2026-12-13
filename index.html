@@ -1,77 +1,271 @@
 <!doctype html>
 <html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Tools Administrasi Sekolah: 11 Tool dalam Satu File</title>
-<meta name="description" content="Sebelas tool administrasi sekolah dalam satu file HTML offline: perangkat pembelajaran, absensi, TU, dana BOS, sarpras, waka kurikulum, kepala sekolah, wali kelas, perpustakaan, laboratorium, tabungan. Mode demo bisa dicoba dulu.">
+<title>DewantoroLABS — Aplikasi Administrasi Sekolah: 11 Alat dalam Satu File</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%20112%2072%27%3E%3Cstyle%3E.b%7Bfill%3A%23263B35%7D.k%7Bfill%3A%23F2EBDD%7D.r%7Bstroke%3A%23B65D40%7D%40media%28prefers-color-scheme%3Adark%29%7B.b%7Bfill%3A%23E7D9BD%7D.k%7Bfill%3A%23263B35%7D.r%7Bstroke%3A%23D9825F%7D%7D%3C%2Fstyle%3E%3Cpath%20class%3D%27r%27%20d%3D%27M57%207%2050%2021l11%2015-10%2014%206%2015%27%20fill%3D%27none%27%20stroke-width%3D%279%27%2F%3E%3Cg%20class%3D%27b%27%3E%3Cpath%20d%3D%27M15%207h37l-7%2014%2011%2015-10%2014%206%2015H15a9%209%200%200%201-9-9V16a9%209%200%200%201%209-9Z%27%2F%3E%3Cpath%20d%3D%27M63%207h34a9%209%200%200%201%209%209v40a9%209%200%200%201-9%209H60l7-15-10-14%209-15-3-14Z%27%2F%3E%3C%2Fg%3E%3Cg%20class%3D%27k%27%3E%3Crect%20x%3D%2714%27%20y%3D%2715%27%20width%3D%2712%27%20height%3D%2710%27%20rx%3D%272%27%2F%3E%3Crect%20x%3D%2714%27%20y%3D%2729%27%20width%3D%2712%27%20height%3D%2710%27%20rx%3D%272%27%2F%3E%3Crect%20x%3D%2730%27%20y%3D%2715%27%20width%3D%2712%27%20height%3D%2710%27%20rx%3D%272%27%2F%3E%3Crect%20x%3D%2730%27%20y%3D%2729%27%20width%3D%2712%27%20height%3D%2710%27%20rx%3D%272%27%2F%3E%3Crect%20x%3D%2770%27%20y%3D%2715%27%20width%3D%2712%27%20height%3D%2710%27%20rx%3D%272%27%2F%3E%3Crect%20x%3D%2770%27%20y%3D%2729%27%20width%3D%2712%27%20height%3D%2710%27%20rx%3D%272%27%2F%3E%3Crect%20x%3D%2786%27%20y%3D%2715%27%20width%3D%2712%27%20height%3D%2710%27%20rx%3D%272%27%2F%3E%3Crect%20x%3D%2786%27%20y%3D%2729%27%20width%3D%2712%27%20height%3D%2710%27%20rx%3D%272%27%2F%3E%3Crect%20x%3D%2724%27%20y%3D%2746%27%20width%3D%2724%27%20height%3D%279%27%20rx%3D%273%27%2F%3E%3Crect%20x%3D%2765%27%20y%3D%2746%27%20width%3D%2724%27%20height%3D%279%27%20rx%3D%273%27%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E">
+<meta name="description" content="Sebelas alat administrasi sekolah dalam satu file offline: perangkat pembelajaran, absensi, TU, dana BOS, sarpras, waka, kepala sekolah, wali kelas, perpustakaan, laboratorium, tabungan. Demo gratis dengan data contoh, paket guru Rp300.000.">
 <style>
 *{box-sizing:border-box}
-:root{--kertas:#f7f4ec;--kartu:#fffdf8;--tinta:#1c2430;--tinta-2:#55606e;--garis:#ddd5c2;--garis-kuat:#b9ae94;--fokus:#b45309;--aksen:#b45309}
-body{margin:0;background:var(--kertas);color:var(--tinta);font:15px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif}
-header{background:var(--tinta);color:#f3efe3;padding:38px 20px 30px;border-bottom:4px solid var(--aksen)}
-header .in{max-width:980px;margin:0 auto}
-header h1{font-family:Georgia,"Times New Roman",serif;font-weight:600;font-size:clamp(28px,5vw,40px);margin:0 0 10px}
-header p{margin:0;max-width:68ch;color:#d8d2bf;font-size:15.5px}
-main{max-width:980px;margin:0 auto;padding:28px 20px 10px;display:grid;grid-template-columns:1fr 1fr;gap:16px}
-.hero{grid-column:1/-1;background:var(--kartu);border:1px solid var(--garis);border-top:3px solid var(--aksen);border-radius:10px;padding:20px 22px}
-.hero h2{font-family:Georgia,"Times New Roman",serif;font-weight:600;font-size:22px;margin:0 0 8px}
-.hero p{margin:0 0 14px;font-size:14.5px;line-height:1.65;color:var(--tinta-2)}
-.harga{font-size:17px;margin:0 0 16px}
-.harga s{color:var(--tinta-2)}
-.harga b{font-size:24px;color:var(--aksen)}
-.harga span{font-size:13.5px;color:var(--tinta-2)}
-.btn{display:inline-block;background:var(--aksen);color:#fffdf8;text-decoration:none;font-weight:600;padding:12px 22px;border-radius:8px;min-height:44px;margin:0 10px 8px 0}
-.btn.alt{background:transparent;color:var(--aksen);border:1.5px solid var(--aksen)}
-.btn:focus-visible{outline:3px solid var(--fokus);outline-offset:2px}
-.fitur{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-.fitur div{background:var(--kartu);border:1px solid var(--garis);border-radius:10px;padding:14px 18px;font-size:14px;line-height:1.6;color:var(--tinta-2)}
-.fitur b{display:block;font-family:Georgia,"Times New Roman",serif;font-weight:600;font-size:16px;color:var(--tinta);margin-bottom:4px}
-h2.judul{grid-column:1/-1;font-family:Georgia,"Times New Roman",serif;font-weight:600;font-size:22px;margin:10px 0 0}
-.card{background:var(--kartu);border:1px solid var(--garis);border-top:3px solid var(--a,#24507a);border-radius:10px;padding:18px 20px}
-.card b{font-family:Georgia,"Times New Roman",serif;font-weight:600;font-size:19px;color:var(--tinta)}
-.card p{margin:7px 0 0;font-size:14px;line-height:1.6;color:var(--tinta-2)}
-.note{grid-column:1/-1;background:#fbf6e3;border:1px dashed var(--garis-kuat);border-radius:8px;padding:14px 18px;font-size:14px;line-height:1.65}
-footer{max-width:980px;margin:0 auto;padding:14px 20px 34px;font-size:13px;color:var(--tinta-2)}
-@media(max-width:680px){main{grid-template-columns:1fr;padding:20px 14px 6px}header{padding:28px 16px 24px}.fitur{grid-template-columns:1fr}.btn{display:block;text-align:center;margin-right:0}}
-@media(prefers-color-scheme:dark){:root{--kertas:#171a16;--kartu:#20241f;--tinta:#e9e4d3;--tinta-2:#b6b09c;--garis:#3a3f36;--garis-kuat:#5c6257;--fokus:#e8a33d;--aksen:#e8a33d}header{background:#101208}.btn{color:#171a16}.btn.alt{color:var(--aksen)}.note{background:#2a2718}}
+:root{--kertas:#f7f4ec;--kartu:#fffdf8;--tinta:#1c2430;--tinta-2:#55606e;--garis:#ddd5c2;--garis-kuat:#b9ae94;--fokus:#b45309;--aksen:#9a3412;--aksen-gelap:#7c2d12}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--kertas);color:var(--tinta);font:15.5px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif}
+.in{max-width:1080px;margin:0 auto;padding:0 20px}
+a{color:var(--aksen)}
+:focus-visible{outline:3px solid var(--fokus);outline-offset:2px}
+/* bar atas */
+.bar{position:sticky;top:0;z-index:20;background:rgba(247,244,236,.96);border-bottom:1px solid var(--garis)}
+.bar .in{display:flex;align-items:center;gap:18px;min-height:56px}
+.merek{font-family:Georgia,"Times New Roman",serif;font-weight:700;font-size:17px;color:var(--tinta);text-decoration:none;margin-right:auto;white-space:nowrap;display:inline-flex;align-items:center;gap:9px}
+/* Logo Split Keyboard DewantoroLABS: SVG inline, warna ikut tema. */
+:root{--logo-ink:#263B35;--logo-aksen:#B65D40;--logo-latar:#F2EBDD}
+.logo-slot{flex:0 0 48px;width:48px;height:31px;display:inline-flex}
+.logo-slot svg{display:block;width:100%;height:100%}
+.bar nav{display:flex;gap:16px}
+.bar nav a{color:var(--tinta-2);text-decoration:none;font-size:14px;font-weight:600}
+.bar nav a:hover{color:var(--tinta)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;background:var(--aksen);color:#fffdf8;text-decoration:none;font-weight:700;padding:11px 22px;border-radius:8px;border:1.5px solid var(--aksen)}
+.btn:hover{background:var(--aksen-gelap)}
+.btn.kecil{min-height:40px;padding:7px 16px;font-size:14px}
+.btn.alt{background:transparent;color:var(--aksen)}
+.btn.alt:hover{background:#f3e9dc}
+/* hero: kertas register bergaris */
+header{background:#1c2430;color:#f3efe3;border-bottom:4px solid var(--aksen);
+ background-image:repeating-linear-gradient(transparent,transparent 31px,rgba(243,239,227,.055) 32px)}
+.hero{display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:center;padding:52px 0 46px}
+.eyebrow{margin:0 0 10px;font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#e8a33d}
+h1{font-family:Georgia,"Times New Roman",serif;font-weight:600;font-size:clamp(30px,4.6vw,44px);line-height:1.15;margin:0 0 14px}
+.hero .janji{margin:0 0 22px;color:#d8d2bf;font-size:16.5px;max-width:52ch}
+.hero .aksi{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 12px}
+.harga-hero{margin:0 0 14px;color:#d8d2bf;font-size:14.5px}
+.harga-hero b{color:#f3efe3;font-size:17px}
+.harga-hero s{color:#a89f88}
+.harga-hero a{color:#e8a33d;font-weight:700}
+.hero .btn.alt{color:#f3efe3;border-color:#8a8271}
+.hero .btn.alt:hover{background:rgba(243,239,227,.08)}
+.fakta{margin:0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:6px 20px;color:#cfc8ae;font-size:13.5px}
+.fakta li::before{content:"✓ ";color:#e8a33d;font-weight:700}
+.bukti{margin:0;background:var(--kartu);border-radius:6px;padding:10px 10px 4px;box-shadow:0 18px 40px rgba(0,0,0,.35);transform:rotate(1.2deg)}
+.bukti img{display:block;width:100%;height:300px;object-fit:cover;object-position:top;border:1px solid var(--garis)}
+.bukti figcaption{color:var(--tinta-2);font-size:13px;padding:8px 4px 6px}
+.bukti figcaption b{color:var(--tinta)}
+/* strip harga */
+.strip{background:var(--kartu);border-bottom:1px solid var(--garis)}
+.strip .in{display:flex;flex-wrap:wrap;align-items:center;gap:8px 26px;padding-top:14px;padding-bottom:14px}
+.strip p{margin:0;font-size:14.5px;color:var(--tinta-2)}
+.strip b{color:var(--tinta)}
+.strip .nominal{font-size:19px;color:var(--aksen);font-weight:800}
+.strip s{color:var(--tinta-2)}
+.strip a{margin-left:auto;font-weight:700}
+/* isi */
+main{padding:8px 0 10px}
+section{padding:34px 0 6px;scroll-margin-top:64px}
+h2{font-family:Georgia,"Times New Roman",serif;font-weight:600;font-size:26px;margin:0 0 6px}
+.sub{color:var(--tinta-2);max-width:72ch;margin:0 0 18px}
+details.grup,details.faq{background:var(--kartu);border:1px solid var(--garis);border-radius:10px;padding:4px 20px;margin:0 0 10px}
+summary{cursor:pointer;font-weight:700;min-height:48px;display:flex;align-items:center;gap:10px;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";margin-left:auto;font-size:20px;color:var(--aksen);font-weight:400}
+details[open ] summary::after{content:"–"}
+summary .peran{font-family:Georgia,serif;font-size:17px}
+summary .ringkas{color:var(--tinta-2);font-weight:400;font-size:14px}
+details.grup ul{margin:0 0 16px;padding:0;list-style:none}
+details.grup li{padding:9px 0;border-top:1px dashed var(--garis);font-size:14.5px;color:var(--tinta-2)}
+details.grup li b{color:var(--tinta)}
+details.faq p{color:var(--tinta-2);margin:0 0 16px;max-width:72ch}
+.galeri{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.galeri figure{margin:0;background:var(--kartu);border:1px solid var(--garis);border-radius:10px;overflow:hidden}
+.galeri img{display:block;width:100%;height:200px;object-fit:cover;object-position:top;border-bottom:1px solid var(--garis)}
+.galeri figcaption{padding:10px 14px;font-size:13.5px;color:var(--tinta-2)}
+.galeri figcaption b{color:var(--tinta)}
+.paket{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;align-items:stretch}
+.paket article{background:var(--kartu);border:1px solid var(--garis);border-radius:12px;padding:20px;display:flex;flex-direction:column;min-width:0}
+.paket article.utama{border:2px solid var(--aksen);box-shadow:0 10px 28px rgba(154,52,18,.14)}
+.lencana{align-self:flex-start;background:var(--aksen);color:#fffdf8;font-size:12px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;padding:3px 10px;border-radius:999px;margin:0 0 10px}
+.paket h3{font-family:Georgia,serif;font-weight:600;font-size:19px;margin:0 0 2px}
+.paket .untuk{color:var(--tinta-2);font-size:13.5px;margin:0 0 12px}
+.harga{margin:0 0 4px}
+.harga s{color:var(--tinta-2);font-size:14px}
+.harga b{display:block;font-size:27px;line-height:1.15;color:var(--aksen)}
+.harga .sekali{font-size:13px;color:var(--tinta-2)}
+.paket ul{margin:12px 0 18px;padding:0;list-style:none;font-size:14px}
+.paket li{padding:5px 0 5px 22px;position:relative}
+.paket li::before{content:"✓";position:absolute;left:0;color:var(--aksen);font-weight:800}
+.paket .btn{margin-top:auto;width:100%}
+.paket .catatan{margin:auto 0 0;font-size:13px;color:var(--tinta-2)}
+.langkah{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:0;padding:0;list-style:none;counter-reset:langkah}
+.langkah li{background:var(--kartu);border:1px solid var(--garis);border-radius:10px;padding:16px;font-size:14px;color:var(--tinta-2)}
+.langkah li::before{counter-increment:langkah;content:counter(langkah);display:flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:50%;background:#1c2430;color:#f7f4ec;font-weight:700;margin-bottom:10px}
+.langkah b{display:block;color:var(--tinta);margin-bottom:2px}
+.kotak{background:var(--kartu);border:1px solid var(--garis);border-radius:10px;padding:8px 22px}
+.kotak li{margin:10px 0}
+.kotak p{max-width:78ch}
+footer{border-top:1px solid var(--garis);margin-top:40px;padding:22px 0 40px;color:var(--tinta-2);font-size:13.5px}
+footer .in{display:flex;flex-wrap:wrap;gap:8px 24px}
+@media(max-width:960px){.paket{grid-template-columns:1fr 1fr}.langkah{grid-template-columns:1fr 1fr}.galeri{grid-template-columns:1fr 1fr}}
+@media(max-width:760px){
+ .bar nav{display:none}
+ .hero{grid-template-columns:1fr;gap:28px;padding:36px 0 34px}
+ .bukti{transform:none}.bukti img{height:240px}
+ .strip a{margin-left:0}
+ summary .ringkas{display:none}
+}
+@media(max-width:560px){
+ .in{padding:0 16px}
+ .paket,.langkah,.galeri{grid-template-columns:1fr}
+ .hero .aksi .btn{flex:1 1 100%}
+ .merek{font-size:15.5px}
+}
+@media(prefers-color-scheme:dark){
+ :root{--kertas:#171a16;--kartu:#20241f;--tinta:#e9e4d3;--tinta-2:#b6b09c;--garis:#3a3f36;--fokus:#e8a33d;--aksen:#f0a35e;--aksen-gelap:#f7bc82}
+ .bar{background:rgba(23,26,22,.96)}
+ .btn{color:#171a16}.btn.alt{color:var(--aksen)}.btn.alt:hover{background:#2a2e26}
+ header{background-color:#101208}.hero .btn.alt{color:#f3efe3}
+ .lencana{color:#171a16}
+ :root{--logo-ink:#E7D9BD;--logo-aksen:#D9825F;--logo-latar:#263B35}
+ .langkah li::before{background:#e9e4d3;color:#171a16}
+}
 </style></head><body>
-<header><div class="in"><h1>Tools Administrasi Sekolah</h1>
-<p>Sebelas tool administrasi sekolah terintegrasi dalam <b>satu file</b> HTML. Berjalan offline tanpa internet dan tanpa server: data tersimpan di perangkat Anda sendiri, dokumen siap cetak F4, dan data bisa diimpor dari file XLSX/CSV (termasuk ekspor Dapodik) dengan pratinjau pemetaan kolom.</p></div></header>
-<main>
-<section class="hero">
-<h2>Coba Dulu dalam Mode Demo</h2>
-<p>Unduh satu file all-in-one (±1,2 MB), buka di browser, dan semua 11 tool langsung bisa dicoba dalam mode demo (ada watermark DEMO). Profil sekolah dan data master dipakai bersama antar-tool, dan backup gabungan membackup semuanya sekaligus — tiga fitur penghubung itu terbuka sesudah aktivasi kode akses.</p>
-<p class="harga">Harga promo <s>Rp450.000</s> <b>Rp300.000</b> <span>— sekali bayar, kode akses untuk 2 perangkat atas nama pembeli, aktivasi sekali lalu offline penuh.</span></p>
-<a class="btn" href="tools-sekolah-all-in-one.html">Buka Demo All-in-One</a>
-<a class="btn alt" href="tools-sekolah-all-in-one.html" download>Unduh File-nya</a>
-</section>
-<div class="fitur">
-<div><b>Satu file, offline</b>Tidak perlu instal, tidak perlu internet sesudah file terunduh. Jalan di browser laptop maupun HP.</div>
-<div><b>Profil &amp; data master bersama</b>Profil sekolah, data siswa/guru/rombel diimpor sekali (XLSX/CSV Dapodik) lalu dipakai semua tool.</div>
-<div><b>Backup gabungan</b>Satu file backup JSON untuk seluruh 11 tool — pindah perangkat atau arsip semester jadi sekali klik.</div>
+
+<div class="bar"><div class="in">
+<a class="merek" href="#"><span class="logo-slot" data-logo><svg viewBox="0 0 112 72" role="img" aria-label="Logo DewantoroLABS" focusable="false"><path d="M57 7 50 21l11 15-10 14 6 15" fill="none" stroke="var(--logo-aksen)" stroke-width="6"/><g fill="var(--logo-ink)"><path d="M15 7h37l-7 14 11 15-10 14 6 15H15a9 9 0 0 1-9-9V16a9 9 0 0 1 9-9Z"/><path d="M63 7h34a9 9 0 0 1 9 9v40a9 9 0 0 1-9 9H60l7-15-10-14 9-15-3-14Z"/></g><g fill="var(--logo-latar)"><rect x="13" y="13" width="10" height="8" rx="2"/><rect x="13" y="24" width="10" height="8" rx="2"/><rect x="13" y="35" width="10" height="8" rx="2"/><rect x="26" y="13" width="10" height="8" rx="2"/><rect x="26" y="24" width="10" height="8" rx="2"/><rect x="26" y="35" width="10" height="8" rx="2"/><rect x="39" y="13" width="10" height="8" rx="2"/><rect x="39" y="24" width="10" height="8" rx="2"/><rect x="39" y="35" width="10" height="8" rx="2"/><rect x="64" y="13" width="10" height="8" rx="2"/><rect x="64" y="24" width="10" height="8" rx="2"/><rect x="64" y="35" width="10" height="8" rx="2"/><rect x="77" y="13" width="10" height="8" rx="2"/><rect x="77" y="24" width="10" height="8" rx="2"/><rect x="77" y="35" width="10" height="8" rx="2"/><rect x="90" y="13" width="10" height="8" rx="2"/><rect x="90" y="24" width="10" height="8" rx="2"/><rect x="90" y="35" width="10" height="8" rx="2"/><rect x="24" y="47" width="24" height="8" rx="3"/><rect x="65" y="47" width="24" height="8" rx="3"/></g></svg></span>DewantoroLABS</a>
+<nav>
+<a href="#isi">Isinya</a><a href="#contoh">Contoh cetak</a><a href="#paket">Harga</a><a href="#faq">Tanya jawab</a>
+</nav>
+<a class="btn kecil" href="tools-sekolah-all-in-one.html">Coba gratis</a>
+</div></div>
+
+<header><div class="in"><div class="hero">
+<div>
+<p class="eyebrow">DewantoroLABS · aplikasi administrasi sekolah · 11 alat, satu file</p>
+<h1>Administrasi sekolah beres dari satu file, tanpa internet.</h1>
+<p class="janji">Absensi, modul ajar, surat TU, SPJ Dana BOS, sampai buku tabungan siswa. Nama sekolah, siswa, dan guru diisi sekali, dokumennya tinggal cetak di kertas F4.</p>
+<div class="aksi">
+<a class="btn" href="tools-sekolah-all-in-one.html">Coba dulu, gratis</a>
+<a class="btn alt" href="https://youtu.be/taxJCsSxAPo">Tonton video cara pakai (3 menit)</a>
 </div>
-<h2 class="judul">Isi Paket: 11 Tool</h2>
-<div class="card" style="--a:#9a3b26"><b>1. Perangkat Pembelajaran</b>
-<p>Master Tujuan Pembelajaran + JP + KKTP, kalender hari efektif, Program Tahunan &amp; Program Semester otomatis, generator Modul Ajar, jurnal mengajar, analisis hasil belajar.</p></div>
-<div class="card" style="--a:#1e6b4a"><b>2. Absensi Guru &amp; Siswa</b>
-<p>Grid absensi siswa dan guru/pegawai, rekap S/I/A otomatis, jurnal kelas, generator surat izin dan keterangan sakit, cetak F4 landscape.</p></div>
-<div class="card" style="--a:#24507a"><b>3. Administrasi TU</b>
-<p>Register siswa, agenda surat masuk/keluar dengan nomor otomatis, generator surat keterangan aktif/pindah/tugas, register mutasi, rekap TU.</p></div>
-<div class="card" style="--a:#7a5a10"><b>4. Laporan Dana BOS</b>
-<p>Import BKU ARKAS, Buku Kas Umum dan buku pembantu, K7/K7A, SPTJM, BKP, surat lampiran SPJ; laporan bulanan sampai tahunan siap cetak F4.</p></div>
-<div class="card" style="--a:#8a5a2b"><b>5. Sarpras</b>
-<p>Inventaris aset dan data ruang, peminjaman aset, pemeliharaan/perbaikan, laporan dan cetak F4.</p></div>
-<div class="card" style="--a:#6b3a5b"><b>6. Waka Kurikulum</b>
-<p>Master guru/mapel/rombel, pembagian tugas mengajar, rekap beban JP dengan ekuivalensi konfigurabel, deteksi bentrok jadwal guru/rombel, generator SK pembagian tugas cetak F4.</p></div>
-<div class="card" style="--a:#7a5a10"><b>7. Kepala Sekolah</b>
-<p>RKJM/RKT dengan rekap progres, supervisi guru aspek &amp; skala konfigurabel, indeks bukti akreditasi/PKKS, agenda rapat &amp; notulen, cetak F4.</p></div>
-<div class="card" style="--a:#14666b"><b>8. Wali Kelas</b>
-<p>Data rombel, rekap kehadiran S/I/A, leger nilai, catatan wali kelas dan kunjungan rumah, kokurikuler/ekstrakurikuler, cetak F4.</p></div>
-<div class="card" style="--a:#7a2e35"><b>9. Perpustakaan</b>
-<p>Katalog judul terpisah dari eksemplar berkode unik, anggota, sirkulasi pinjam/kembali/perpanjang dengan durasi &amp; denda konfigurabel, label eksemplar dan kartu anggota cetak, rekap sirkulasi F4.</p></div>
-<div class="card" style="--a:#4f621c"><b>10. Laboratorium</b>
-<p>Inventaris alat &amp; bahan, kartu stok dari transaksi (stok akhir dihitung, alarm stok minimum), peminjaman alat, jadwal praktikum anti-bentrok, jurnal, rekap F4.</p></div>
-<div class="card" style="--a:#166534"><b>11. Tabungan Siswa</b>
-<p>Setoran dan penarikan per siswa, saldo otomatis, rekap kelas, cetak kartu tabungan dan berita acara serah terima.</p></div>
-<div class="note"><b>Catatan jujur:</b> demo berisi DATA CONTOH yang bisa diganti dengan data sekolah Anda. Format dokumen mengikuti praktik umum administrasi sekolah (generik-wajar) dan dapat disesuaikan; paket ini <b>pendamping</b> kerja administrasi, <b>bukan pengganti</b> Dapodik, e-Rapor, ARKAS, atau platform resmi lainnya. Data yang Anda masukkan tidak dikirim ke server mana pun — tersimpan hanya di browser perangkat Anda sendiri, jadi rajinlah membuat backup gabungan sesudah aktivasi.</div>
+<p class="harga-hero">Promo Paket Guru <s>Rp450.000</s> <b>Rp300.000</b> sekali bayar, 2 perangkat. <a href="#paket">Lihat semua paket</a></p>
+<ul class="fakta">
+<li>Jalan offline di laptop dan HP</li>
+<li>Data tersimpan di perangkat Anda</li>
+<li>Sekali bayar, bukan langganan</li>
+</ul>
+</div>
+<figure class="bukti">
+<img src="galeri/absensi.png" alt="Contoh daftar hadir siswa hasil cetakan">
+<figcaption><b>Daftar hadir siswa</b> dari demo, data contoh. Versi berbayar mencetak bersih tanpa watermark.</figcaption>
+</figure>
+</div></div></header>
+
+<div class="strip"><div class="in">
+<p><b>Promo Paket Guru</b> <s>Rp450.000</s> <span class="nominal">Rp300.000</span> sekali bayar, untuk 20 pembeli pertama atau sampai 31 Januari 2027.</p>
+<a href="#paket">Lihat semua paket →</a>
+</div></div>
+
+<main class="in">
+
+<section id="isi">
+<h2>Isinya apa saja?</h2>
+<p class="sub">Sebelas alat, dikelompokkan menurut pekerjaan. Buka kelompok Anda saja, yang lain tidak perlu dipelajari.</p>
+<details class="grup" open><summary><span class="peran">Guru dan wali kelas</span><span class="ringkas">pekerjaan harian di kelas</span></summary><ul>
+<li><b>Perangkat Pembelajaran.</b> Tujuan pembelajaran, program tahunan dan semester, modul ajar, jurnal mengajar, analisis hasil belajar.</li>
+<li><b>Absensi Guru dan Siswa.</b> Kehadiran siswa dan guru, rekap sakit/izin/alpa, jurnal kelas, surat izin.</li>
+<li><b>Wali Kelas.</b> Nilai dan leger, kehadiran, catatan wali kelas, kokurikuler.</li>
+</ul></details>
+<details class="grup"><summary><span class="peran">Tata usaha dan keuangan</span><span class="ringkas">surat, data siswa, uang sekolah, tabungan</span></summary><ul>
+<li><b>Administrasi TU.</b> Buku induk siswa, agenda surat masuk dan keluar, nomor surat, mutasi siswa.</li>
+<li><b>Dana BOS (SPJ).</b> Laporan SPJ dari data ARKAS: buku kas umum, buku pembantu, K7A, SPTJM, bukti kas pengeluaran.</li>
+<li><b>Tabungan Siswa.</b> Setoran dan penarikan per siswa, saldo, rekap kelas, buku tabungan.</li>
+</ul></details>
+<details class="grup"><summary><span class="peran">Pimpinan dan kurikulum</span><span class="ringkas">rencana sekolah, supervisi, pembagian tugas</span></summary><ul>
+<li><b>Kepala Sekolah.</b> RKJM dan RKT, supervisi guru, indeks bukti akreditasi, notulen rapat.</li>
+<li><b>Waka Kurikulum.</b> Pembagian tugas mengajar, beban jam per guru, SK pembagian tugas, jadwal.</li>
+</ul></details>
+<details class="grup"><summary><span class="peran">Fasilitas</span><span class="ringkas">barang, buku, alat praktikum</span></summary><ul>
+<li><b>Sarpras.</b> Inventaris ruangan dan barang (KIR/KIB), peminjaman, pemeliharaan.</li>
+<li><b>Perpustakaan.</b> Katalog dan eksemplar buku, anggota, pinjam dan kembali, label dan kartu anggota.</li>
+<li><b>Laboratorium.</b> Alat dan bahan, kartu stok, peminjaman, jadwal praktikum, jurnal.</li>
+</ul></details>
+</section>
+
+<section id="contoh">
+<h2>Contoh hasil cetaknya</h2>
+<p class="sub">Diambil dari demo dengan data contoh, jadi nama dan angkanya bukan data sekolah sungguhan. Di demo ada watermark DEMO di dokumennya; versi berbayar mencetak bersih.</p>
+<div class="galeri">
+<figure><img src="galeri/surat-tu.png" alt="Contoh surat tata usaha"><figcaption><b>Surat TU.</b> Nomor surat keluar dibuat otomatis dari agenda.</figcaption></figure>
+<figure><img src="galeri/program-tahunan.png" alt="Contoh program tahunan"><figcaption><b>Program tahunan.</b> Dari alat Perangkat Pembelajaran, yang juga berisi modul ajar dan jurnal.</figcaption></figure>
+<figure><img src="galeri/laporan-bos.png" alt="Contoh buku kas umum dana BOS"><figcaption><b>Buku Kas Umum Dana BOS.</b> Mengikuti bentuk cetakan ARKAS.</figcaption></figure>
+<figure><img src="galeri/buku-tabungan.png" alt="Contoh buku tabungan siswa"><figcaption><b>Buku tabungan siswa.</b> Setoran, penarikan, dan saldo per siswa.</figcaption></figure>
+<figure><img src="galeri/inventaris.png" alt="Contoh kartu inventaris ruangan"><figcaption><b>Kartu inventaris ruangan.</b> Barang per ruangan beserta keadaannya.</figcaption></figure>
+</div>
+</section>
+
+<section id="paket">
+<h2>Paket dan harga</h2>
+<p class="sub">Promo Paket Guru berlaku untuk 20 pembeli pertama atau sampai 31 Januari 2027, mana yang lebih dulu. Sesudah itu harganya Rp450.000.</p>
+<div class="paket">
+<article><h3>Demo Gratis</h3><p class="untuk">Melihat dulu sebelum membeli.</p>
+<p class="harga"><b>Rp0</b></p>
+<ul><li>Buka dan jelajahi 11 alat</li><li>Data contoh, dokumen berwatermark DEMO</li><li>Video cara pakai</li><li>Hanya bisa dilihat: tidak bisa isi data sendiri, impor, cetak, atau unduh</li></ul>
+<a class="btn alt" href="tools-sekolah-all-in-one.html">Buka demo</a></article>
+<article class="utama"><p class="lencana">Promo</p><h3>Paket Guru</h3><p class="untuk">Satu guru atau tenaga kependidikan.</p>
+<p class="harga"><s>Rp450.000</s><b>Rp300.000</b><span class="sekali">sekali bayar</span></p>
+<ul><li>Semua 11 alat, satu file</li><li>2 perangkat, 1 nama pembeli</li><li>Isi data, cetak F4, file cadangan</li><li>Pembaruan kecil 12 bulan</li><li>Bantuan aktivasi 30 hari</li></ul>
+<a class="btn" href="#beli">Cara membeli</a></article>
+<article><h3>Paket Sekolah</h3><p class="untuk">Dipakai beberapa orang di satu sekolah.</p>
+<p class="harga"><b>Rp600.000</b><span class="sekali">sekali bayar</span></p>
+<ul><li>Semua isi Paket Guru</li><li>5 perangkat di satu sekolah</li><li>Nama lisensi nama sekolah</li><li>Pembaruan kecil 12 bulan</li></ul>
+<a class="btn alt" href="#beli">Cara membeli</a></article>
+<article><h3>Sekolah + Akreditasi</h3><p class="untuk">Sekolah yang menyiapkan akreditasi.</p>
+<p class="harga"><b>Rp999.000</b><span class="sekali">daftar minat dulu</span></p>
+<ul><li>Semua isi Paket Sekolah</li><li>Modul akreditasi: bukti per butir, penyusun DKA</li><li>Modul belum selesai, belum dijual</li></ul>
+<p class="catatan">Belum bisa dibeli. Sampaikan minat lewat penjual, Anda dikabari saat modulnya jadi.</p></article>
+</div>
+</section>
+
+<section id="beli">
+<h2>Cara membeli</h2>
+<p class="sub">Tidak ada akun, tidak ada langganan. Aktivasi cukup bertukar kode lewat WhatsApp.</p>
+<ol class="langkah">
+<li><b>Hubungi penjual</b> lewat WhatsApp di nomor yang diumumkan di kanal tempat Anda menemukan halaman ini. Sebutkan paket dan nama lisensi.</li>
+<li><b>Bayar</b> sesuai petunjuk penjual.</li>
+<li><b>Terima file</b> versi penuh dan panduan aktivasi dari penjual.</li>
+<li><b>Aktifkan.</b> Buka file, salin kode perangkat, kirim ke penjual, tempel kode balasannya. Selesai.</li>
+</ol>
+</section>
+
+<section>
+<h2>Syarat yang perlu diketahui</h2>
+<div class="kotak"><ul>
+<li><b>2 perangkat bukan berarti data tersambung.</b> Tiap perangkat menyimpan datanya sendiri. Pindah data memakai file cadangan.</li>
+<li><b>Sekali bayar untuk versi yang dibeli.</b> Perbaikan dan pembaruan kecil gratis 12 bulan. Ganti perangkat gratis 1 kali dalam 12 bulan dengan bukti pembelian.</li>
+<li><b>Uang kembali</b> bila aktivasi gagal dan tidak bisa diperbaiki penjual.</li>
+<li><b>Data ada di perangkat Anda</b>, tidak dikirim ke server penjual. Tanpa file cadangan, data bisa hilang bila browser dibersihkan atau perangkat rusak.</li>
+<li><b>Alat bantu, bukan pengganti sistem resmi.</b> Tidak menggantikan Dapodik, e-Rapor, atau ARKAS.</li>
+<li><b>Jangan beli memakai Dana BOSP.</b> Juknis BOSP melarang pembelian perangkat lunak pelaporan dan pendataan dari dana itu.</li>
+</ul></div>
+</section>
+
+<section id="faq">
+<h2>Pertanyaan yang sering muncul</h2>
+<details class="faq"><summary>Apakah harus selalu ada internet?</summary><p>Tidak. Internet hanya untuk mengunduh file dan bertukar kode aktivasi lewat WhatsApp. Sesudah aktif, semua alat jalan offline.</p></details>
+<details class="faq"><summary>Data saya disimpan di mana?</summary><p>Di browser perangkat Anda sendiri, tidak dikirim ke penjual. Karena itu unduh file cadangan berkala dan simpan di tempat lain. Rinciannya di bagian Privasi dan data sekolah di bawah.</p></details>
+<details class="faq"><summary>Laptop dan HP saya datanya sama?</summary><p>Tidak otomatis. Lisensi 2 perangkat berarti boleh aktif di dua perangkat, datanya tetap terpisah. Samakan lewat file cadangan.</p></details>
+<details class="faq"><summary>Ganti HP atau laptop, lisensi hangus?</summary><p>Tidak. Ganti perangkat gratis 1 kali dalam 12 bulan. Kirim kode perangkat baru ke penjual dengan bukti pembelian.</p></details>
+<details class="faq"><summary>Format dokumennya resmi?</summary><p>Format mengikuti praktik umum administrasi sekolah dan peraturan terbaru yang relevan, dan bisa disesuaikan. Dana BOS mengikuti format cetakan ARKAS. Paket ini pendamping kerja, bukan pengganti Dapodik, e-Rapor, atau ARKAS.</p></details>
+<details class="faq"><summary>Boleh dibeli pakai Dana BOS?</summary><p>Jangan. Juknis BOSP melarang pembelian perangkat lunak pelaporan dan pendataan dari Dana BOSP. Gunakan dana pribadi atau dana lain yang diperbolehkan.</p></details>
+<details class="faq" id="privasi"><summary>Privasi dan data sekolah</summary>
+<p><b>Data apa yang diproses?</b> Yang Anda isi sendiri: nama sekolah dan pejabatnya, nama siswa dan guru, NIS/NISN, kelas, kehadiran, nilai, surat, inventaris, tabungan, dan transaksi Dana BOS. Kolom NIK dari file Dapodik tidak disimpan. Nama dan nilai siswa adalah data pribadi anak, jadi isilah seperlunya dan jangan masukkan data asli ke demo gratis.</p>
+<p><b>Disimpan di mana?</b> Di browser perangkat Anda. Aplikasi ini tidak mengirim data sekolah ke server penjual dan tidak punya akun. Kode aktivasi diperiksa di dalam file itu sendiri, tanpa internet.</p>
+<p><b>Apa risikonya?</b> Karena datanya hanya di perangkat Anda, data bisa hilang bila data browser dihapus, browser diganti, atau perangkat rusak. Aplikasi memberi tahu bila penyimpanan browser bermasalah atau mulai penuh, dan file cadangan bisa dikunci dengan kata sandi. Tetap unduh cadangan berkala dan simpan di tempat lain.</p>
+<p><b>Siapa bertanggung jawab?</b> Sekolah atau pembeli yang mengisi data bertanggung jawab atas izin dan ketepatan data yang dimasukkan, termasuk persetujuan orang tua/wali bila diperlukan. Penjual hanya menerima keterangan yang Anda kirim saat membeli dan aktivasi, misalnya nama lisensi dan kode perangkat.</p>
+<p><b>Ada keluhan atau pertanyaan?</b> Hubungi penjual lewat WhatsApp di nomor yang diumumkan penjual di kanal tempat Anda menemukan halaman ini. Jangan kirim file berisi data siswa untuk urusan aktivasi; tombol Minta Bantuan Aktivasi di aplikasi sudah menyiapkan teks yang aman dikirim.</p>
+</details>
+</section>
+
 </main>
-<footer>Mode demo: semua tool bisa dicoba, watermark DEMO tampil, dan edit profil bersama / impor data master / backup gabungan terkunci. Aktivasi kode akses (2 perangkat, atas nama pembeli) membuka semuanya dan menghilangkan watermark.</footer>
+<footer><div class="in">
+<span><b>DewantoroLABS</b> — aplikasi administrasi sekolah, 11 alat, satu file, offline.</span>
+<a href="tools-sekolah-all-in-one.html">Demo gratis</a>
+<a href="#paket">Paket dan harga</a>
+<a href="https://youtu.be/taxJCsSxAPo">Video cara pakai</a>
+</div></footer>
 </body></html>
