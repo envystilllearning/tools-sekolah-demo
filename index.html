@@ -39,18 +39,11 @@ a{color:var(--aksen)}
 header{background:#1c2430;color:#f3efe3;border-bottom:4px solid var(--aksen);
  background-image:repeating-linear-gradient(transparent,transparent 31px,rgba(243,239,227,.055) 32px)}
 .hero{display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:center;padding:52px 0 46px}
-.eyebrow{margin:0 0 10px;font-size:14px;font-weight:700;color:#e8a33d}
 h1{font-family:Georgia,"Times New Roman",serif;font-weight:600;font-size:clamp(30px,4.6vw,44px);line-height:1.15;margin:0 0 14px}
 .hero .janji{margin:0 0 22px;color:#d8d2bf;font-size:16.5px;max-width:52ch}
 .hero .aksi{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 12px}
-.harga-hero{margin:0 0 14px;color:#d8d2bf;font-size:14.5px}
-.harga-hero b{color:#f3efe3;font-size:17px}
-.harga-hero s{color:#a89f88}
-.harga-hero a{color:#e8a33d;font-weight:700}
 .hero .btn.alt{color:#f3efe3;border-color:#8a8271}
 .hero .btn.alt:hover{background:rgba(243,239,227,.08)}
-.fakta{margin:0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:6px 20px;color:#cfc8ae;font-size:13.5px}
-.fakta li::before{content:"✓ ";color:#e8a33d;font-weight:700}
 .bukti{margin:0;background:var(--kartu);border-radius:6px;padding:10px 10px 4px;box-shadow:0 18px 40px rgba(0,0,0,.35);}
 .bukti img{display:block;width:100%;height:300px;object-fit:cover;object-position:top;border:1px solid var(--garis)}
 .bukti figcaption{color:var(--tinta-2);font-size:13px;padding:8px 4px 6px}
@@ -129,12 +122,26 @@ section{padding:44px 0 8px}
 h2{font-size:29px;letter-spacing:-.01em;text-wrap:balance}
 .sub{font-size:16px;margin-bottom:22px}
 h1{text-wrap:balance}
-.eyebrow{display:none}
+/* Hero hasil-dulu tahap 1 immersif (spec 3.3): eyebrow dan chip fakta
+   dibuang, satu baris fakta, dokumen Guru besar terbaca di kanan.
+   Satu tombol utama demo, video sekunder: rule/one-primary-action.
+   Bukti sebelum syarat/harga: rule/value-before-interruption. */
 header{background-image:none;border-bottom:3px solid var(--aksen)}
-.hero{padding:58px 0 52px;gap:48px}
+.hero{grid-template-columns:1fr 1.04fr;padding:52px 0 48px;gap:36px}
+.fakta-baris{margin:0;color:#cfc8ae;font-size:14.5px;max-width:48ch}
 .bukti{border-radius:8px;padding:12px;box-shadow:0 16px 36px rgba(0,0,0,.32)}
 .bukti button,.galeri button{display:block;width:100%;padding:0;border:0;background:#fff;cursor:zoom-in}
-.bukti img{height:auto;aspect-ratio:4/3;object-fit:contain;object-position:top;background:#fff}
+.bukti button{overflow:hidden}
+/* Potongan kiri atas dokumen (nama siswa dan tanda hadir) diperbesar
+   supaya terbaca, bukan dua halaman diperkecil utuh; klik membuka
+   pratinjau utuh lewat dialog data-doc yang sudah ada. */
+.bukti button{height:480px}
+.bukti img{width:150%;max-width:none;height:auto;background:#fff}
+@media(max-width:960px){.hero{gap:28px}.bukti button{height:420px}}
+.bukti .klik{display:block;margin-top:6px;font-weight:700;color:var(--aksen)}
+/* Strip promo kini di bagian paket, bukan menyambut di hero (spec 2.1/3.3). */
+#paket .strip{border:1px solid var(--garis);border-radius:8px;margin:0 0 14px}
+#paket .strip .in{max-width:none;padding:14px 18px}
 .galeri{gap:16px}
 .galeri figure{border-radius:8px}
 .galeri img{height:auto;aspect-ratio:4/3;object-fit:contain;object-position:top;background:#fff}
@@ -164,7 +171,9 @@ dialog.pratinjau::backdrop{background:rgba(20,24,32,.62)}
 @media(max-width:760px){
  .bar nav a{display:none}.bar nav a[href="#paket"]{display:inline-flex}
  .hero{grid-template-columns:1fr;gap:28px;padding:36px 0 34px}
- .bukti{transform:none}.bukti img{height:240px}
+ /* HP: dokumen dipotong ke bagian kiri atas yang terbaca (nama dan
+    tanda hadir), bukan diperkecil utuh; pratinjau utuh tetap satu ketukan. */
+ .bukti{transform:none}.bukti button{height:320px}.bukti img{width:185%;max-width:none;height:auto;aspect-ratio:auto}
  .strip a{margin-left:0}
  summary .ringkas{display:none}
 }
@@ -215,39 +224,49 @@ dialog.pratinjau::backdrop{background:rgba(20,24,32,.62)}
 <div class="bar"><div class="in">
 <a class="merek" href="#"><span class="logo-slot" data-logo><svg viewBox="0 0 112 72" role="img" aria-label="Logo DewantoroLABS" focusable="false"><path d="M57 7 50 21l11 15-10 14 6 15" fill="none" stroke="var(--logo-aksen)" stroke-width="6"/><g fill="var(--logo-ink)"><path d="M15 7h37l-7 14 11 15-10 14 6 15H15a9 9 0 0 1-9-9V16a9 9 0 0 1 9-9Z"/><path d="M63 7h34a9 9 0 0 1 9 9v40a9 9 0 0 1-9 9H60l7-15-10-14 9-15-3-14Z"/></g><g fill="var(--logo-latar)"><rect x="13" y="13" width="10" height="8" rx="2"/><rect x="13" y="24" width="10" height="8" rx="2"/><rect x="13" y="35" width="10" height="8" rx="2"/><rect x="26" y="13" width="10" height="8" rx="2"/><rect x="26" y="24" width="10" height="8" rx="2"/><rect x="26" y="35" width="10" height="8" rx="2"/><rect x="39" y="13" width="10" height="8" rx="2"/><rect x="39" y="24" width="10" height="8" rx="2"/><rect x="39" y="35" width="10" height="8" rx="2"/><rect x="64" y="13" width="10" height="8" rx="2"/><rect x="64" y="24" width="10" height="8" rx="2"/><rect x="64" y="35" width="10" height="8" rx="2"/><rect x="77" y="13" width="10" height="8" rx="2"/><rect x="77" y="24" width="10" height="8" rx="2"/><rect x="77" y="35" width="10" height="8" rx="2"/><rect x="90" y="13" width="10" height="8" rx="2"/><rect x="90" y="24" width="10" height="8" rx="2"/><rect x="90" y="35" width="10" height="8" rx="2"/><rect x="24" y="47" width="24" height="8" rx="3"/><rect x="65" y="47" width="24" height="8" rx="3"/></g></svg></span>DewantoroLABS</a>
 <nav>
-<a href="#isi">Isinya</a><a href="#contoh">Contoh cetak</a><a href="#paket">Harga</a><a href="#faq">Tanya jawab</a>
+<!-- Cara membeli ditambah (spec 3.3): sesudah harga, pertanyaan berikutnya cara bayar. rule/navigation-vs-action: tautan untuk pindah bagian. --><a href="#isi">Isinya</a><a href="#contoh">Contoh cetak</a><a href="#paket">Harga</a><a href="#beli">Cara membeli</a><a href="#faq">Tanya jawab</a>
 </nav>
 <a class="btn kecil" href="tools-sekolah-all-in-one.html">Coba demo gratis</a>
 </div></div>
 
 <header><div class="in"><div class="hero">
 <div>
-<p class="eyebrow">Untuk guru, wali kelas, dan petugas sekolah</p>
+<!-- Hero hasil (spec 3.3): H1 tetap, satu kalimat hasil, satu tombol utama.
+     rule/one-primary-action, rule/value-before-interruption. -->
 <h1>Administrasi sekolah beres di laptop Anda, tanpa internet.</h1>
-<p class="janji">Absensi, modul ajar, dan buku tabungan siswa untuk pekerjaan kelas Anda. Surat TU, SPJ Dana BOS, sarpras, sampai perpustakaan dan laboratorium ada di Paket Sekolah. Ini alat kerja administrasi sekolah milik Anda sendiri: bukan langganan tahunan, bukan link AI yang kuotanya bisa habis. Nama sekolah, siswa, dan guru diisi sekali, dokumennya tinggal cetak di kertas F4. Pembeli menerima <b>aplikasi desktop Windows (.exe)</b> sebagai format utama, plus <b>file HTML sebagai cadangan</b>. Data tiap perangkat tersimpan sendiri-sendiri dan tidak sinkron otomatis antar komputer; pindah data lewat file cadangan.</p>
+<p class="janji">Absensi, nilai, tabungan kelas, surat, sampai laporan Dana BOS menjadi dokumen siap cetak dari data yang diisi sekali di perangkat Anda.</p>
 <div class="aksi">
-<a class="btn" href="tools-sekolah-all-in-one.html">Coba demo gratis</a>
+<a class="btn" href="tools-sekolah-all-in-one.html">Lihat demo pamer</a>
 <a class="btn alt" href="https://youtu.be/taxJCsSxAPo">Tonton video cara pakai (3 menit)</a>
 </div>
-<ul class="fakta">
-<li>Aplikasi Windows (.exe) + file HTML cadangan</li>
-<li>Jalan offline sesudah aktif</li>
-<li>Data tersimpan di perangkat Anda</li>
-<li>Sekali bayar, bukan langganan</li>
-</ul>
+<p class="fakta-baris">Aplikasi Windows dengan file HTML cadangan. Sekali bayar, bukan langganan. Data tiap perangkat tersimpan sendiri dan tidak sinkron otomatis.</p>
 </div>
+<!-- Adegan Guru: daftar hadir besar terbaca, berlabel paket dan data contoh.
+     Tombol membuka pratinjau utuh (dialog data-doc yang sudah ada):
+     rule/navigation-vs-action (tombol untuk aksi membuka dialog),
+     rule/accessible-name-required (aria-label menyebut dokumennya),
+     rule/keyboard-complete-flow (tombol asli, dialog tutup dengan Escape). -->
 <figure class="bukti">
-<button type="button" data-doc="galeri/program-tahunan.png" data-judul="Program tahunan perangkat pembelajaran"><img src="galeri/program-tahunan.png" width="1380" height="710" fetchpriority="high" alt="Program tahunan Matematika kelas VII dari data contoh, berwatermark DEMO"></button>
-<figcaption><b>Program tahunan</b> dari demo, data contoh, termasuk di Paket Guru dan Paket Sekolah. Klik untuk pratinjau utuh. Versi berbayar mencetak bersih tanpa watermark.</figcaption>
+<button type="button" data-doc="galeri/absensi.png" data-judul="Daftar hadir siswa dan rekap kehadiran" aria-label="Pratinjau utuh daftar hadir siswa, Paket Guru, data contoh"><img src="galeri/absensi.png" width="1709" height="1619" fetchpriority="high" alt="Daftar hadir siswa kelas 5A bulan Desember 2026 dari data contoh, berwatermark DEMO"></button>
+<figcaption><b>Daftar hadir siswa, Paket Guru.</b> Data contoh kelas 5A, satu bulan penuh plus rekap H/S/I/A. Versi berbayar mencetak bersih tanpa watermark.<span class="klik">Klik untuk pratinjau utuh</span></figcaption>
 </figure>
 </div></div></header>
 
-<div class="strip"><div class="in">
-<p><b>Promo Paket Guru, 4 alat kelas, 2 perangkat</b> <s>Rp450.000</s> <span class="nominal">Rp300.000</span> sekali bayar, untuk 20 pembeli pertama atau sampai 31 Januari 2027.</p>
-<a href="#paket">Lihat semua paket →</a>
-</div></div>
-
 <main class="in">
+
+<!-- Contoh dokumen naik sebelum daftar isi (spec 3.3): bukti mendahului katalog alat. -->
+<section id="contoh">
+<h2>Dokumen jadinya seperti ini</h2>
+<p class="sub">Ini bukti yang bisa Anda periksa sebelum membeli. Di demo gratis, buka alatnya lalu tekan tombol cetak/pratinjau di dalamnya: contoh dokumennya tampil berwatermark DEMO di kertas dokumennya, supaya Anda bisa menilai hasil cetaknya. Nama dan angkanya data contoh; versi berbayar mencetak data sekolah Anda, bersih tanpa watermark.</p>
+<div class="galeri">
+<figure><button type="button" data-doc="galeri/absensi.png" data-judul="Daftar hadir siswa dan rekap kehadiran"><img src="galeri/absensi.png" width="1709" height="1619" loading="lazy" alt="Contoh dokumen daftar hadir siswa dan rekap kehadiran dari data contoh, berwatermark DEMO"></button><figcaption><b>Daftar hadir siswa (Paket Guru dan Sekolah).</b> Satu bulan penuh plus rekap H/S/I/A, dari data contoh demo.<span class="klik">Klik untuk pratinjau utuh</span></figcaption></figure>
+<figure><button type="button" data-doc="galeri/laporan-bos.png" data-judul="Buku Kas Umum Dana BOS"><img src="galeri/laporan-bos.png" width="1500" height="1210" loading="lazy" alt="Contoh dokumen buku kas umum dana bos dari data contoh, berwatermark DEMO"></button><figcaption><b>Buku Kas Umum Dana BOS (Paket Sekolah).</b> Mengikuti bentuk cetakan ARKAS, data contoh Januari.<span class="klik">Klik untuk pratinjau utuh</span></figcaption></figure>
+<figure><button type="button" data-doc="galeri/program-tahunan.png" data-judul="Program tahunan perangkat pembelajaran"><img src="galeri/program-tahunan.png" width="1380" height="710" loading="lazy" alt="Contoh dokumen program tahunan perangkat pembelajaran dari data contoh, berwatermark DEMO"></button><figcaption><b>Program tahunan (Paket Guru dan Sekolah).</b> Dari alat Perangkat Pembelajaran, terhitung dari TP dan alokasi JP.<span class="klik">Klik untuk pratinjau utuh</span></figcaption></figure>
+<figure><button type="button" data-doc="galeri/leger-nilai.png" data-judul="Leger nilai kelas"><img src="galeri/leger-nilai.png" width="1380" height="806" loading="lazy" alt="Contoh dokumen leger nilai kelas dari data contoh, berwatermark DEMO"></button><figcaption><b>Leger nilai kelas (Paket Guru dan Sekolah).</b> Dokumen internal wali kelas; rapor resmi tetap lewat e-Rapor.<span class="klik">Klik untuk pratinjau utuh</span></figcaption></figure>
+<figure><button type="button" data-doc="galeri/buku-tabungan.png" data-judul="Buku tabungan siswa"><img src="galeri/buku-tabungan.png" width="1380" height="904" loading="lazy" alt="Contoh dokumen buku tabungan siswa dari data contoh, berwatermark DEMO"></button><figcaption><b>Buku tabungan siswa (Paket Guru dan Sekolah).</b> Setoran, penarikan, dan saldo per siswa.<span class="klik">Klik untuk pratinjau utuh</span></figcaption></figure>
+<figure><button type="button" data-doc="galeri/inventaris.png" data-judul="Kartu inventaris ruangan"><img src="galeri/inventaris.png" width="1380" height="2136" loading="lazy" alt="Contoh dokumen kartu inventaris ruangan dari data contoh, berwatermark DEMO"></button><figcaption><b>Kartu inventaris ruangan, KIR (Paket Sekolah).</b> Barang per ruangan beserta keadaan dan nilainya.<span class="klik">Klik untuk pratinjau utuh</span></figcaption></figure>
+</div>
+</section>
 
 <section id="isi">
 <h2>Isinya apa saja?</h2>
@@ -273,22 +292,15 @@ dialog.pratinjau::backdrop{background:rgba(20,24,32,.62)}
 </ul></details>
 </section>
 
-<section id="contoh">
-<h2>Contoh hasil cetaknya</h2>
-<p class="sub">Ini bukti yang bisa Anda periksa sebelum membeli. Di demo gratis, buka alatnya lalu tekan tombol cetak/pratinjau di dalamnya: contoh dokumennya tampil berwatermark DEMO di kertas dokumennya, supaya Anda bisa menilai hasil cetaknya. Nama dan angkanya data contoh; versi berbayar mencetak data sekolah Anda, bersih tanpa watermark.</p>
-<div class="galeri">
-<figure><button type="button" data-doc="galeri/absensi.png" data-judul="Daftar hadir siswa dan rekap kehadiran"><img src="galeri/absensi.png" width="1709" height="1619" loading="lazy" alt="Contoh dokumen daftar hadir siswa dan rekap kehadiran dari data contoh, berwatermark DEMO"></button><figcaption><b>Daftar hadir siswa (Paket Guru dan Sekolah).</b> Satu bulan penuh plus rekap H/S/I/A, dari data contoh demo.<span class="klik">Klik untuk pratinjau utuh</span></figcaption></figure>
-<figure><button type="button" data-doc="galeri/laporan-bos.png" data-judul="Buku Kas Umum Dana BOS"><img src="galeri/laporan-bos.png" width="1500" height="1210" loading="lazy" alt="Contoh dokumen buku kas umum dana bos dari data contoh, berwatermark DEMO"></button><figcaption><b>Buku Kas Umum Dana BOS (Paket Sekolah).</b> Mengikuti bentuk cetakan ARKAS, data contoh Januari.<span class="klik">Klik untuk pratinjau utuh</span></figcaption></figure>
-<figure><button type="button" data-doc="galeri/program-tahunan.png" data-judul="Program tahunan perangkat pembelajaran"><img src="galeri/program-tahunan.png" width="1380" height="710" loading="lazy" alt="Contoh dokumen program tahunan perangkat pembelajaran dari data contoh, berwatermark DEMO"></button><figcaption><b>Program tahunan (Paket Guru dan Sekolah).</b> Dari alat Perangkat Pembelajaran, terhitung dari TP dan alokasi JP.<span class="klik">Klik untuk pratinjau utuh</span></figcaption></figure>
-<figure><button type="button" data-doc="galeri/leger-nilai.png" data-judul="Leger nilai kelas"><img src="galeri/leger-nilai.png" width="1380" height="806" loading="lazy" alt="Contoh dokumen leger nilai kelas dari data contoh, berwatermark DEMO"></button><figcaption><b>Leger nilai kelas (Paket Guru dan Sekolah).</b> Dokumen internal wali kelas; rapor resmi tetap lewat e-Rapor.<span class="klik">Klik untuk pratinjau utuh</span></figcaption></figure>
-<figure><button type="button" data-doc="galeri/buku-tabungan.png" data-judul="Buku tabungan siswa"><img src="galeri/buku-tabungan.png" width="1380" height="904" loading="lazy" alt="Contoh dokumen buku tabungan siswa dari data contoh, berwatermark DEMO"></button><figcaption><b>Buku tabungan siswa (Paket Guru dan Sekolah).</b> Setoran, penarikan, dan saldo per siswa.<span class="klik">Klik untuk pratinjau utuh</span></figcaption></figure>
-<figure><button type="button" data-doc="galeri/inventaris.png" data-judul="Kartu inventaris ruangan"><img src="galeri/inventaris.png" width="1380" height="2136" loading="lazy" alt="Contoh dokumen kartu inventaris ruangan dari data contoh, berwatermark DEMO"></button><figcaption><b>Kartu inventaris ruangan, KIR (Paket Sekolah).</b> Barang per ruangan beserta keadaan dan nilainya.<span class="klik">Klik untuk pratinjau utuh</span></figcaption></figure>
-</div>
-</section>
-
 <section id="paket">
 <h2>Paket mana yang cocok untuk Anda?</h2>
 <p class="sub">Paket dibedakan menurut <b>pekerjaan</b>, bukan jumlah komputer. Paket Guru untuk pekerjaan kelas Anda sendiri. Paket Sekolah untuk pekerjaan atas nama sekolah, berapa pun komputer yang dipakai.</p>
+<!-- Strip promo pindah dari bawah hero ke bagian paket (spec 2.1/3.3):
+     harga tampil sesudah nilai dipahami, tidak diduplikasi di hero. -->
+<div class="strip"><div class="in">
+<p><b>Promo Paket Guru, 4 alat kelas, 2 perangkat</b> <s>Rp450.000</s> <span class="nominal">Rp300.000</span> sekali bayar, untuk 20 pembeli pertama atau sampai 31 Januari 2027.</p>
+<a href="#beli">Cara membeli</a>
+</div></div>
 <div class="pilih">
 <article class="utama"><p class="tanya">Pertanyaan 1</p><h3>Pekerjaan kelas Anda sendiri?</h3>
 <p>Perangkat pembelajaran, absensi kelas, wali kelas, dan tabungan kelas. Untuk guru dan wali kelas yang mengerjakan administrasi kelasnya sendiri.</p>
@@ -314,15 +326,18 @@ dialog.pratinjau::backdrop{background:rgba(20,24,32,.62)}
 <a class="btn alt" href="https://wa.me/6287787255806?text=Halo%20Siswa%20Telatan%2C%20saya%20berminat%20DewantoroLABS%20Sekolah%20%2B%20Akreditasi%20saat%20modul%20akreditasi%20jadi.%20Nama%20sekolah%3A%20...%20Tolong%20kabari%20saya%20saat%20modul%20siap%20beserta%20harganya." target="_blank" rel="noopener">Daftar minat akreditasi via WhatsApp</a></div>
 
 <h2 style="margin-top:34px">Biaya tiga tahun, dibandingkan</h2>
-<p class="sub">Harga sekali bayar memang terlihat besar di hari pertama. Yang menentukan adalah biaya selama dipakai. Angka pembanding adalah harga terpasang layanan sejenis yang kami periksa 13 Desember 2026, tanpa menyebut merek.</p>
+<!-- Pembanding disebut nama, harga, dan sumbernya (spec 2.1/3.3): angka
+     dari riset kompetitor lokal, diverifikasi dari halaman penjualnya
+     14 Desember 2026. Perbedaan data bersama disebut di catatan bawah tabel. -->
+<p class="sub">Harga sekali bayar memang terlihat besar di hari pertama. Yang menentukan adalah biaya selama dipakai. Angka pembanding adalah harga terpasang yang kami periksa dari halaman penjualnya pada 14 Desember 2026.</p>
 <div class="tblwrap"><table class="biaya">
 <thead><tr><th>Pilihan</th><th>Cara bayar</th><th>Total 3 tahun</th></tr></thead>
 <tbody>
 <tr class="kita"><td><b>DewantoroLABS Paket Guru</b><br>4 alat kelas, 2 perangkat, offline</td><td>Sekali bayar</td><td><b>Rp300.000</b> promo<br>(Rp450.000 sesudah promo)</td></tr>
 <tr class="kita"><td><b>DewantoroLABS Paket Sekolah</b><br>11 alat, 5 perangkat, offline</td><td>Sekali bayar</td><td><b>Rp600.000</b></td></tr>
-<tr><td>Aplikasi administrasi guru offline sejenis<br>1 laptop</td><td>Sekali bayar</td><td>Rp500.000</td></tr>
-<tr><td>Layanan administrasi sekolah langganan<br>semua modul, per sekolah</td><td>Rp650.000 per tahun</td><td>Rp1.950.000</td></tr>
-<tr><td>Layanan administrasi sekolah langganan<br>sekolah kecil, per tahun ikut jumlah siswa</td><td>Mulai Rp400.000 per tahun</td><td>Mulai Rp1.200.000</td></tr>
+<tr><td><b>PutraEduSuite</b>, aplikasi administrasi guru offline<br>1 laptop, lisensi per guru. <a href="https://www.putraedusuite.my.id/beli" target="_blank" rel="noopener">Sumber harga PutraEduSuite</a></td><td>Sekali bayar</td><td>Rp500.000</td></tr>
+<tr><td><b>Lentra</b>, layanan administrasi sekolah langganan<br>semua modul, per sekolah, data di server vendor. <a href="https://lentra.id/aplikasi-sekolah" target="_blank" rel="noopener">Sumber harga Lentra</a></td><td>Rp650.000 per tahun</td><td>Rp1.950.000</td></tr>
+<tr><td><b>PUSAKA (Skula)</b>, layanan administrasi sekolah langganan<br>harga ikut jumlah siswa, data di server vendor. <a href="https://skula.id/harga" target="_blank" rel="noopener">Sumber harga PUSAKA</a></td><td>Mulai Rp400.000 per tahun</td><td>Mulai Rp1.200.000</td></tr>
 </tbody></table></div>
 <p class="catatan-kecil">Layanan langganan umumnya memberi sistem bersama banyak pengguna di server mereka. DewantoroLABS berbeda: data tetap di perangkat Anda dan tidak ada tagihan tahunan, tetapi antarperangkat tidak tersambung otomatis. Pilih yang cocok dengan cara kerja sekolah Anda.</p>
 </section>

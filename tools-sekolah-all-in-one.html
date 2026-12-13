@@ -3515,17 +3515,151 @@ document.addEventListener("DOMContentLoaded",function(){
 window.print=function(){alert(PESAN)};
 
 var st=document.createElement("style");
-st.textContent="@media print{header,nav,main{display:none!important}body::after{content:'Mode gratis: hanya lihat data contoh. Cetak tersedia di versi berbayar.';font:600 16px sans-serif;padding:24px;display:block}}.ts-gate-badge,.ts-gate-btn,.ts-gate-panel{display:none!important}";
+st.textContent="@media print{header,nav,main{display:none!important}body::after{content:'Mode gratis: hanya lihat data contoh. Cetak tersedia di versi berbayar.';font:600 16px sans-serif;padding:24px;display:block}}.ts-gate-badge,.ts-gate-btn,.ts-gate-panel{display:none!important}"
+/* Panggung pamer (tahap 1 immersif, SPESIFIKASI-DESAIN §3.4): demo
+   Experience, dokumen memimpin, harga sesudah adegan. Alasan tiap
+   elemen: pemilih peran besar karena pembeli mengenali pekerjaannya
+   dulu (rule/control-matches-cardinality: 5 pilihan terlihat, bukan
+   select); satu tombol utama per adegan (rule/one-primary-action);
+   nilai sebelum harga/syarat (rule/value-before-interruption). */
++".panggung{margin:0 0 28px}.panggung h2{font-size:clamp(24px,3.4vw,34px);margin:0 0 6px}"
++".panggung .konteks{color:var(--tinta-2);margin:0 0 18px;font-size:15.5px}"
++".peran-pilih{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 20px}"
++".peran-pilih button{min-height:44px;padding:10px 16px;font-size:15px;border-radius:6px}"
++".peran-pilih button[aria-pressed=true]{background:#1c2430;color:#f7f4ec;border-color:#1c2430;font-weight:700}"
++".adegan{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:28px;align-items:start}"
++".adegan .pagi{font-size:17px;margin:0 0 10px}.adegan .kerja{color:var(--tinta-2);margin:0 0 18px;font-size:15.5px;line-height:1.55}"
++".angka-kerja{display:flex;flex-wrap:wrap;gap:24px;margin:0 0 20px;padding:16px 0;border-top:1px solid var(--garis);border-bottom:1px solid var(--garis)}"
++".angka-kerja b{display:block;font-size:24px;font-variant-numeric:tabular-nums}.angka-kerja span{color:var(--tinta-2);font-size:13.5px}"
++".dokumen-pamer{position:relative;background:#fff;color:#1c2430;border:1px solid var(--garis-kuat);border-radius:4px;padding:22px 24px;box-shadow:0 10px 30px rgba(28,36,48,.14)}"
++".dokumen-pamer .wm{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:64px;font-weight:800;letter-spacing:.18em;color:rgba(154,59,38,.13);pointer-events:none}"
++".dokumen-pamer h3{margin:0 0 2px;font-size:18px;text-align:center}.dokumen-pamer .kop{text-align:center;color:#4a5568;font-size:13px;margin:0 0 14px}"
++".dokumen-pamer table{width:100%;border-collapse:collapse;font-size:14.5px;font-variant-numeric:tabular-nums}"
++".dokumen-pamer th,.dokumen-pamer td{border:1px solid #b9b2a0;padding:7px 9px;text-align:left}.dokumen-pamer th{background:#f3efe3}"
++".dokumen-pamer td.angka,.dokumen-pamer th.angka{text-align:right}"
++".dokumen-pamer .kaki{margin:12px 0 0;font-size:13.5px;color:#4a5568}"
++".label-paket{display:inline-block;border:1px solid var(--garis-kuat);border-radius:999px;padding:3px 12px;font-size:13px;font-weight:700;margin:0 0 10px}"
++".akhir-panggung{margin:26px 0 0;padding:20px 0 0;border-top:1px solid var(--garis)}"
++".akhir-panggung p{margin:0 0 12px;font-size:15.5px;line-height:1.55}"
++"@media(max-width:860px){.adegan{grid-template-columns:1fr;gap:20px}}"
++"@media(max-width:680px){.peran-pilih{flex-wrap:nowrap;overflow-x:auto;padding-bottom:6px}.peran-pilih button{flex:0 0 auto}.dokumen-pamer{padding:16px 14px}.dokumen-pamer table{font-size:13.5px}.angka-kerja{gap:16px}}";
 document.head.appendChild(st);
+
+/* Adegan per peran: keadaan pagi, yang dikerjakan aplikasi, dokumen
+   jadi (SPESIFIKASI §3.4). Satu nama siswa contoh (Alya Prameswari)
+   muncul di absensi, leger, tabungan: jejak data sekali isi tanpa
+   kata teknis. Angka adalah data contoh adegan, bukan klaim hasil. */
+var ADEGAN=[
+ {id:"guru",peran:"Guru dan Wali Kelas",paket:"Paket Guru",slug:"absensi",
+  pagi:"Pagi ini di kelas 5A: 28 siswa, 2 sakit, 1 izin.",
+  kerja:"Kehadiran yang diisi sekali sudah menjadi rekap sebulan. Nama yang sama, Alya Prameswari, muncul di leger nilai dan buku tabungannya tanpa diketik ulang.",
+  angka:[["25","hadir hari ini"],["28","siswa kelas 5A"],["3","tidak hadir: 2 sakit, 1 izin"]],
+  dokumen:"Daftar Hadir Siswa Kelas 5A, Desember",
+  kolom:["Nama siswa","H","S","I","A"],
+  baris:[["Alya Prameswari","19","1","0","0"],["Bima Aditya","20","0","0","0"],["Citra Lestari","18","0","2","0"],["Dimas Prasetyo","17","2","0","1"]],
+  kaki:"Rekap H/S/I/A terhitung sendiri. Dokumen yang sama termasuk leger nilai dan buku tabungan siswa.",
+  tutup:"Tiga dokumen kelas ini, daftar hadir, leger nilai, dan buku tabungan, termasuk Paket Guru."},
+ {id:"tu",peran:"Tata Usaha",paket:"Paket Sekolah",slug:"administrasi-tu",
+  pagi:"Pagi ini di TU: surat keluar menunggu nomor agenda.",
+  kerja:"Nomor surat berjalan sendiri dan tidak dobel. Nama siswa dan guru diambil dari data master, tidak diketik ulang di tiap surat.",
+  angka:[["421/128","nomor surat terakhir"],["0","nomor dobel"],["312","siswa di data master"]],
+  dokumen:"Agenda Surat Keluar, Desember",
+  kolom:["No. agenda","Tanggal","Perihal","Tujuan"],
+  baris:[["128","12 Des","Undangan rapat orang tua","Wali siswa kelas 6"],["127","11 Des","Permohonan narasumber","Dinas Pendidikan"],["126","10 Des","Keterangan siswa aktif","Orang tua siswa"]],
+  kaki:"Surat berkop tercetak dengan nomor yang sama seperti di agenda.",
+  tutup:"Surat berkop dan agenda surat termasuk Paket Sekolah."},
+ {id:"bendahara",peran:"Bendahara",paket:"Paket Sekolah",slug:"dana-bos",
+  pagi:"Pagi ini di bendahara: transaksi Dana BOS masuk dan keluar.",
+  kerja:"Buku Kas Umum terhitung dari transaksi, saldo bank dan tunai terpisah. Alat bantu internal sekolah, bukan aplikasi pelaporan resmi, dan jangan dibeli memakai Dana BOSP.",
+  angka:[["Rp12.230.000","saldo bank"],["Rp790.000","saldo tunai"],["30","transaksi tercatat"]],
+  dokumen:"Buku Kas Umum Dana BOS, Maret",
+  kolom:["Tanggal","Uraian","Masuk","Keluar"],
+  baris:[["3 Mar","Belanja alat tulis kantor","","Rp450.000"],["5 Mar","Honor kegiatan ekstrakurikuler","","Rp900.000"],["8 Mar","Tarik tunai dari bank","Rp1.000.000",""]],
+  kaki:"Bukti kas pengeluaran tercetak dari transaksi yang sama.",
+  tutup:"Buku Kas Umum dan bukti kas termasuk Paket Sekolah."},
+ {id:"kepsek",peran:"Kepala Sekolah",paket:"Paket Sekolah",slug:"kepala-sekolah",
+  pagi:"Pagi ini di kepala sekolah: supervisi dan rencana kerja menunggu tanda tangan.",
+  kerja:"Skor supervisi, catatan fakta, dan indeks bukti dasar tersusun per guru. Rencana kerja tahunan siap disahkan.",
+  angka:[["14","guru disupervisi"],["3","dokumen menunggu tanda tangan"],["1","rencana kerja tahunan"]],
+  dokumen:"Instrumen Supervisi Guru",
+  kolom:["Aspek","Skor","Catatan fakta"],
+  baris:[["Perencanaan pembelajaran","2","Modul ajar lengkap, tujuan terukur"],["Pelaksanaan pembelajaran","2","Pembuka dan penutup jelas"],["Penilaian dan tindak lanjut","1","Remedial belum terjadwal"]],
+  kaki:"Lembar pengesahan RKJM/RKT tercetak dari rencana yang sama.",
+  tutup:"Instrumen supervisi dan lembar pengesahan termasuk Paket Sekolah."},
+ {id:"fasilitas",peran:"Fasilitas",paket:"Paket Sekolah",slug:"sarpras",
+  pagi:"Pagi ini di fasilitas: barang ruangan, buku, dan stok lab.",
+  kerja:"Inventaris ruangan, label buku perpustakaan, dan kartu stok lab tercatat di tempatnya masing-masing, siap dicetak saat pemeriksaan.",
+  angka:[["18","ruangan terinventaris"],["1.240","eksemplar buku"],["96","alat dan bahan lab"]],
+  dokumen:"Kartu Inventaris Ruangan (KIR)",
+  kolom:["Barang","Jumlah","Keadaan"],
+  baris:[["Meja siswa","28","Baik"],["Kursi siswa","28","Baik"],["Papan tulis","1","Baik"],["Lemari arsip","1","Rusak ringan"]],
+  kaki:"Label perpustakaan dan kartu stok lab tercetak dari data yang sama.",
+  tutup:"KIR, label perpustakaan, dan kartu stok lab termasuk Paket Sekolah."}
+];
+var adeganAktif="guru";
+function gambarAdegan(){
+  var a=ADEGAN.filter(function(x){return x.id===adeganAktif})[0]||ADEGAN[0];
+  var el=$("adeganIsi");if(!el)return;
+  Array.prototype.forEach.call(document.querySelectorAll(".peran-pilih button"),function(b){
+    b.setAttribute("aria-pressed",b.dataset.adegan===a.id?"true":"false")});
+  var baris=a.baris.map(function(r){
+    return "<tr>"+r.map(function(c,i){
+      return "<td"+(i>0?" class=\"angka\"":"")+">"+c+"</td>"}).join("")+"</tr>"}).join("");
+  el.innerHTML="<div><span class=\"label-paket\">"+a.paket+"</span>"+
+   "<p class=\"pagi\"><b>"+a.pagi+"</b></p><p class=\"kerja\">"+a.kerja+"</p>"+
+   "<div class=\"angka-kerja\">"+a.angka.map(function(x){
+     return "<div><b>"+x[0]+"</b><span>"+x[1]+"</span></div>"}).join("")+"</div>"+
+   "<p class=\"kerja\">"+a.tutup+"</p>"+
+   "<div class=\"aksi\"><a class=\"btn utama\" href=\"#/"+a.slug+"\">Buka dokumen utuh</a>"+
+   "<a class=\"btn\" href=\"#/aktivasi\">Lihat paket untuk peran ini</a></div></div>"+
+   "<div class=\"dokumen-pamer\" aria-label=\"Contoh dokumen "+a.dokumen+", data contoh, berwatermark DEMO\">"+
+   "<span class=\"wm\" aria-hidden=\"true\">DEMO</span>"+
+   "<h3>"+a.dokumen+"</h3><p class=\"kop\">SDN Contoh 01 Sukamaju, data contoh</p>"+
+   "<table><thead><tr>"+a.kolom.map(function(c,i){
+     return "<th"+(i>0?" class=\"angka\"":"")+">"+c+"</th>"}).join("")+
+   "</tr></thead><tbody>"+baris+"</tbody></table>"+
+   "<p class=\"kaki\">"+a.kaki+"</p></div>";
+}
+function gambarPanggung(){
+  var beranda=$("view-beranda");if(!beranda||$("panggungDemo"))return;
+  var wrap=beranda.querySelector(".wrap");if(!wrap)return;
+  /* Sambutan harga/syarat dan daftar katalog turun: layar pertama
+     adalah adegan (rule/value-before-interruption). */
+  ["noteDemo"].forEach(function(id){var e=$(id);if(e)e.classList.add("sembunyi")});
+  var judul=wrap.querySelector("h2.judul"),sub=wrap.querySelector("p.sub");
+  if(judul)judul.classList.add("sembunyi");
+  if(sub)sub.classList.add("sembunyi");
+  Array.prototype.forEach.call(wrap.querySelectorAll("details.lipat"),function(d){
+    d.classList.add("sembunyi")});
+  var p=document.createElement("section");
+  p.className="panggung";p.id="panggungDemo";
+  p.innerHTML="<h2>Lihat pekerjaan administrasi yang sudah beres.</h2>"+
+   "<p class=\"konteks\">SDN Contoh 01 Sukamaju, Selasa 14 Desember. Data contoh, bukan data sekolah Anda.</p>"+
+   "<div class=\"peran-pilih\" role=\"group\" aria-label=\"Pilih peran yang mau dilihat\">"+
+   ADEGAN.map(function(a){
+     return "<button type=\"button\" data-adegan=\""+a.id+"\" aria-pressed=\"false\">"+a.peran+"</button>"}).join("")+
+   "</div><div class=\"adegan\" id=\"adeganIsi\"></div>"+
+   "<div class=\"akhir-panggung\">"+
+   "<p>Ini mode gratis: hanya lihat data contoh. Demo ini memperlihatkan hasil dan isi contoh. Mengisi data sendiri, impor, dan cetak bersih ada di aplikasi berbayar.</p>"+
+   "<p><b>Paket Guru</b> <s>Rp450.000</s> <b>Rp300.000</b> promo sekali bayar, 4 alat kelas, 2 perangkat terdaftar. <b>Paket Sekolah</b> Rp600.000 sekali bayar, 11 alat, 5 perangkat terdaftar.</p>"+
+   "<div class=\"aksi\"><a class=\"btn utama\" href=\"#/aktivasi\">Cara membeli &amp; aktivasi</a></div>"+
+   "<h3 style=\"margin:26px 0 4px\">Lihat isi alatnya</h3>"+
+   "<p class=\"konteks\">Kesebelas alat bisa dibuka dengan data contoh, masing-masing berlabel paketnya.</p></div>";
+  wrap.insertBefore(p,wrap.firstChild);
+  Array.prototype.forEach.call(p.querySelectorAll(".peran-pilih button"),function(b){
+    b.addEventListener("click",function(){adeganAktif=b.dataset.adegan;gambarAdegan()})});
+  gambarAdegan();
+}
 
 function kunciShell(){
   var status=$("statusLisensi");
-  if(status){status.textContent="Mode gratis: hanya lihat";status.classList.remove("aktif")}
+  if(status){status.textContent="Demo pamer · data contoh";status.title="Lihat paket dan harga";status.classList.remove("aktif")}
+  var subMerek=document.querySelector(".merek-sub");
+  if(subMerek)subMerek.textContent="Demo pamer · data contoh";
   var cad=$("statusBackup");if(cad)cad.classList.add("sembunyi");
   var sim=$("statusSimpan");if(sim)sim.classList.add("sembunyi");
-  var note=$("noteDemo");
-  if(note){note.classList.remove("sembunyi");
-    note.innerHTML="Ini <b>mode gratis</b>: 11 alat bisa dibuka read-only dengan <b>data contoh berlabel paketnya</b> dan contoh dokumennya berwatermark DEMO. Isi data sendiri, impor, dan cetak ada di versi berbayar. <b>Paket Guru</b> <span class=\"harga\"><s>Rp450.000</s> <b>Rp300.000</b></span> membuka 4 alat kelas (2 perangkat); <b>Paket Sekolah</b> Rp600.000 membuka 11 alat (5 perangkat).<div class=\"aksi\"><a class=\"btn utama\" href=\"#/aktivasi\">Cara membeli &amp; aktivasi</a></div>"}
+  gambarPanggung();
+  var noteDemoEl=$("noteDemo");if(noteDemoEl)noteDemoEl.classList.add("sembunyi");
   ["kunciProfil","kunciImpor","kunciBackup","kunciSamakan"].forEach(function(id){var el=$(id);if(el)el.classList.remove("sembunyi")});
   ["fsProfil","fsImpor","fsBackup","fsRombel","fsSamakan"].forEach(function(id){var el=$(id);if(el)el.disabled=true});
   var kode=$("kodeAktivasi"),btn=$("btnAktifkan");
@@ -3551,7 +3685,7 @@ function kunciShell(){
     "<li><b>Hubungi penjual Siswa Telatan</b> lewat WhatsApp +62 877-8725-5806 dengan tombol di bawah (pesan sudah terisi paket dan harga), lalu bayar sesuai petunjuk penjual di chat itu.</li>"+
     "<li><b>Terima aplikasi versi berbayar:</b> installer Windows (.exe) sebagai format utama, file HTML sebagai cadangan, plus panduan aktivasi dan panduan mulai 15 menit. Aplikasi desktop menyimpan data di folder aplikasi; file HTML menyimpan datanya sendiri. Data keduanya tidak otomatis sama, jadi pakai satu format saja di tiap perangkat.</li>"+
     "<li><b>Aktifkan di aplikasi itu:</b> salin ID instalasi yang tampil di sana, kirim ke penjual, tempel kode balasannya. ID dan kode dari demo ini tidak dipakai.</li></ol>"+
-    "<div class=\"aksi\"><a class=\"btn utama\" href=\"https://wa.me/6287787255806?text=Halo%20Siswa%20Telatan%2C%20saya%20mau%20beli%20DewantoroLABS%20Paket%20Guru%20Rp300.000%20%28promo%2C%204%20alat%20kelas%2C%202%20perangkat%29.%20Nama%20lisensi%3A%20...%20Mohon%20info%20pembayaran%20dan%20pengiriman%20filenya.\" target=\"_blank\" rel=\"noopener\">Beli Paket Guru Rp300.000 via WhatsApp</a><a class=\"btn\" href=\"https://wa.me/6287787255806?text=Halo%20Siswa%20Telatan%2C%20saya%20mau%20beli%20DewantoroLABS%20Paket%20Sekolah%20Rp600.000%20%2811%20alat%2C%205%20perangkat%20terdaftar%2C%20satu%20sekolah%29.%20Nama%20sekolah%2Flisensi%3A%20...%20Mohon%20info%20pembayaran%20dan%20pengiriman%20filenya.\" target=\"_blank\" rel=\"noopener\">Beli Paket Sekolah Rp600.000 via WhatsApp</a><a class=\"btn\" href=\"#/beranda\">Kembali mencoba demo</a></div></section></div>";
+    "<div class=\"aksi\"><a class=\"btn utama\" href=\"https://wa.me/6287787255806?text=Halo%20Siswa%20Telatan%2C%20saya%20mau%20beli%20DewantoroLABS%20Paket%20Guru%20Rp300.000%20%28promo%2C%204%20alat%20kelas%2C%202%20perangkat%29.%20Nama%20lisensi%3A%20...%20Mohon%20info%20pembayaran%20dan%20pengiriman%20filenya.\" target=\"_blank\" rel=\"noopener\">Beli Paket Guru Rp300.000 via WhatsApp</a><a class=\"btn\" href=\"https://wa.me/6287787255806?text=Halo%20Siswa%20Telatan%2C%20saya%20mau%20beli%20DewantoroLABS%20Paket%20Sekolah%20Rp600.000%20%2811%20alat%2C%205%20perangkat%20terdaftar%2C%20satu%20sekolah%29.%20Nama%20sekolah%2Flisensi%3A%20...%20Mohon%20info%20pembayaran%20dan%20pengiriman%20filenya.\" target=\"_blank\" rel=\"noopener\">Beli Paket Sekolah Rp600.000 via WhatsApp</a><a class=\"btn\" href=\"#/beranda\">Kembali ke demo pamer</a></div></section></div>";
   }
   gateAktif=false;gateNama=null;
   var bar=$("toolBar");
