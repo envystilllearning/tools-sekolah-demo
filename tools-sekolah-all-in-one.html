@@ -71,6 +71,9 @@ h2.judul{font-family:Georgia,"Times New Roman",serif;font-weight:600;font-size:2
 .card b{font-family:Georgia,"Times New Roman",serif;font-weight:600;font-size:18px}
 .card p{margin:6px 0 0;font-size:14px;color:var(--tinta-2)}
 .card .ringkas{margin-top:10px;font-size:13.5px;color:var(--tinta);border-top:1px solid var(--garis);padding-top:8px;overflow-wrap:anywhere}
+.tag.paket{border-style:solid;color:var(--aksen);font-weight:700}
+nav a .tag{margin-left:auto;flex:0 0 auto}
+nav summary .tag{text-transform:none;letter-spacing:0;margin-left:8px}
 .tag{display:inline-block;font-size:11.5px;font-weight:700;letter-spacing:.04em;border:1px dashed var(--garis-kuat);border-radius:4px;padding:1px 7px;margin-left:8px;vertical-align:2px;color:var(--tinta-2)}
 .note{background:#fbf6e3;border:1px dashed var(--garis-kuat);border-radius:8px;padding:14px 18px;font-size:14px;margin:16px 0}
 .harga{font-size:17px}.harga s{color:var(--tinta-2)}.harga b{color:var(--aksen);font-size:21px}
@@ -152,7 +155,7 @@ textarea.kode{min-height:96px}
  <section class="view" id="view-beranda"><div class="wrap">
   <h2 class="judul">Mau mengerjakan apa?</h2>
   <p class="sub">Pilih bagian pekerjaan Anda. Alat lain tetap ada di menu samping.</p>
-  <div class="note" id="noteDemo">Ini <b>mode gratis</b>: alat bisa dibuka dengan data contoh, isinya tidak bisa diubah. Paket Guru <span class="harga"><s>Rp450.000</s> <b>Rp300.000</b></span> untuk 2 perangkat. <div class="aksi"><a class="btn utama" href="#/aktivasi">Cara membeli &amp; aktivasi</a></div></div>
+  <div class="note" id="noteDemo">Ini <b>mode gratis</b>: 11 alat bisa dibuka read-only dengan data contoh berlabel paketnya, isinya tidak bisa diubah. <b>Paket Guru</b> <span class="harga"><s>Rp450.000</s> <b>Rp300.000</b></span> membuka 4 alat kelas untuk 2 perangkat; <b>Paket Sekolah</b> Rp600.000 membuka 11 alat untuk 5 perangkat. <div class="aksi"><a class="btn utama" href="#/aktivasi">Cara membeli &amp; aktivasi</a></div></div>
   <div id="cepat"></div>
   <div id="kartu"></div>
   <div id="statusSimpan" role="status"></div>
@@ -177,7 +180,7 @@ textarea.kode{min-height:96px}
   <div class="kunci sembunyi" id="kunciProfil">Mode demo: profil bersama hanya bisa dilihat. <a href="#/aktivasi">Aktifkan lisensi</a> (promo Rp300.000, coret Rp450.000) untuk mengedit profil, impor data master, dan backup gabungan.</div>
 
   <section class="blok"><h3>1. Data sekolah</h3>
-   <p class="ket">Nama sekolah dan pejabatnya dipakai di kop dan tanda tangan dokumen semua alat, termasuk Dana BOS dan Sarpras. Data transaksi Dana BOS tidak disentuh.</p>
+   <p class="ket">Nama sekolah dan pejabatnya dipakai di kop dan tanda tangan dokumen alat dalam paket Anda, termasuk Dana BOS dan Sarpras di Paket Sekolah. Data transaksi Dana BOS tidak disentuh.</p>
    <form id="formProfil"><fieldset id="fsProfil"><div class="form" id="profilFields"></div>
    <div class="aksi"><button type="submit" class="utama">Simpan profil bersama</button><span class="pesan" id="pesanProfil" role="status" aria-live="polite"></span></div>
    </fieldset></form>
@@ -225,8 +228,8 @@ textarea.kode{min-height:96px}
 
  <section class="view sembunyi" id="view-aktivasi"><div class="wrap">
   <h2 class="judul">Aktivasi lisensi</h2>
-  <p class="sub">Paket Guru mencakup <b>2 perangkat terdaftar</b>, Paket Sekolah <b>5 perangkat terdaftar</b>. Aktivasi sekali per perangkat dengan kode dari penjual, sesudah itu aplikasi jalan offline penuh dan nama lisensi tampil di kepala aplikasi. Data tiap perangkat tersimpan sendiri-sendiri dan tidak sinkron otomatis antar komputer; pindah data lewat file cadangan.</p>
-  <div class="note">Pembeli menerima <b>aplikasi desktop Windows (.exe)</b> sebagai format utama, plus <b>file HTML sebagai cadangan</b>. Aplikasi desktop menyimpan data di folder aplikasi; file HTML menyimpan datanya sendiri. Data keduanya tidak otomatis sama, jadi pakai satu format saja di tiap perangkat. Naik paket dihitung dari yang sudah dibayar: beli Paket Guru promo Rp300.000 naik ke Paket Sekolah tambah Rp300.000; beli harga normal Rp450.000 naik tambah Rp150.000; total tidak pernah lebih dari Rp600.000.</div>
+  <p class="sub">Pilih paket dari <b>pekerjaan</b> Anda: guru/wali kelas cukup <b>Paket Guru</b> (4 alat kelas: Perangkat Pembelajaran, Absensi, Wali Kelas, Tabungan Siswa; 2 perangkat terdaftar). Pekerjaan TU, bendahara, kepala sekolah, waka, perpustakaan, laboratorium, sarpras — atau merangkap jabatan itu — perlu <b>Paket Sekolah</b> (11 alat; 5 perangkat terdaftar). Aktivasi sekali per perangkat dengan kode dari penjual, sesudah itu aplikasi jalan offline penuh dan nama lisensi tampil di kepala aplikasi. Data tiap perangkat tersimpan sendiri-sendiri dan tidak sinkron otomatis antar komputer; pindah data lewat file cadangan.</p>
+  <div class="note">Pembeli menerima <b>aplikasi desktop Windows (.exe)</b> sebagai format utama, plus <b>file HTML sebagai cadangan</b>. Aplikasi desktop menyimpan data di folder aplikasi; file HTML menyimpan datanya sendiri. Data keduanya tidak otomatis sama, jadi pakai satu format saja di tiap perangkat. Naik paket dihitung dari yang sudah dibayar: beli Paket Guru promo Rp300.000 naik ke Paket Sekolah tambah Rp300.000; beli harga normal Rp450.000 naik tambah Rp150.000; total tidak pernah lebih dari Rp600.000. Kredit upgrade dihitung dari satu lisensi yang sudah dibayar dan tidak bisa ditumpuk dari beberapa lisensi Guru. Sekolah + Akreditasi belum bisa dibeli — daftar minat saja lewat penjual.</div>
   <section class="blok">
    <p class="harga">Harga promo <s>Rp450.000</s> <b>Rp300.000</b></p>
    <p id="aktivasiStatus"></p>
@@ -239,7 +242,7 @@ textarea.kode{min-height:96px}
    <p class="ket">Kode boleh ditempel utuh beserta teks WhatsApp di sekitarnya; spasi dan baris baru tidak masalah. Jangan ubah hurufnya, termasuk huruf besar/kecil.</p>
    <div class="aksi"><button type="button" id="btnBantuanAktivasi">Minta Bantuan Aktivasi</button></div>
    <textarea class="kode sembunyi" id="teksBantuanAktivasi" readonly aria-label="Teks bantuan aktivasi siap kirim"></textarea>
-   <p class="ket" style="margin-top:14px">Yang terbuka sesudah aktivasi: edit profil bersama, impor data master Dapodik, backup/restore gabungan, isi data sendiri, dan cetak tanpa watermark. Di mode gratis semua tool bisa dijelajahi dengan data contoh dan contoh dokumen berwatermark DEMO.</p>
+   <p class="ket" style="margin-top:14px">Yang terbuka sesudah aktivasi: alat sesuai paket Anda (Guru 4 alat kelas; Sekolah 11 alat), edit profil bersama, impor data master Dapodik, backup/restore gabungan, isi data sendiri, dan cetak tanpa watermark. Di mode gratis 11 alat bisa dijelajahi read-only dengan data contoh berlabel paketnya dan contoh dokumen berwatermark DEMO.</p>
   </section>
  </div></section>
 
@@ -261,6 +264,10 @@ textarea.kode{min-height:96px}
    <p class="ket">Sekolah atau pembeli yang mengisi data bertanggung jawab atas izin dan ketepatan data yang dimasukkan, termasuk persetujuan orang tua/wali bila diperlukan. Penjual hanya menerima keterangan yang Anda kirim saat membeli dan aktivasi, misalnya nama lisensi dan kode perangkat. Jangan kirim file berisi data siswa untuk urusan aktivasi; tombol Minta Bantuan Aktivasi di halaman aktivasi sudah menyiapkan teks yang aman dikirim.</p>
    <p class="ket">Ada keluhan atau pertanyaan soal privasi? Hubungi penjual <b>Siswa Telatan</b> lewat WhatsApp <a href="https://wa.me/6287787255806?text=Halo%20Siswa%20Telatan%2C%20saya%20mau%20bertanya%20soal%20DewantoroLABS." target="_blank" rel="noopener">+62 877-8725-5806</a>.</p>
   </section>
+ </div></section>
+
+ <section class="view sembunyi" id="view-terkunci"><div class="wrap">
+  <div id="terkunciIsi"></div>
  </div></section>
 </main>
 </div>
@@ -480,9 +487,14 @@ if(typeof module!=="undefined"&&module.exports)module.exports=Imp;
  * - Gate TIDAK menggambar watermark di body. Watermark DEMO hanya ada
  *   di contoh dokumen pada build demo (overlay build-all-in-one.py).
  *   Aktif: nama lisensi tampil kecil di pojok (penangkal berbagi file).
- * - Paket di payload: 'guru' maks 2 perangkat, 'sekolah' maks 5.
- *   Kode lama tanpa field paket tetap diterima sebagai Paket Guru
- *   (migrasi: tidak ada kode lama yang tiba-tiba ditolak).
+ * - Paket di payload: 'guru' maks 2 perangkat, 'sekolah' maks 5,
+ *   'akreditasi' (Sekolah + Akreditasi) maks 5. Kode lama tanpa field
+ *   paket tetap diterima sebagai Paket Guru (migrasi: tidak ada kode
+ *   lama yang tiba-tiba ditolak). Paket tidak dikenal ditolak.
+ * - Field opsional cakupan:'semua' = grandfather janji lama: membuka
+ *   11 alat di paket apa pun (ditegakkan shell dari status().cakupan).
+ *   Nilai cakupan lain ditolak; tanpa cakupan, cakupan alat mengikuti
+ *   paketnya (Guru 4 alat kelas, Sekolah/Akreditasi 11 alat).
  *
  * API: window.ToolsSekolahGate = { instalasiId(), status(), aktifkan(kode),
  *        verifikasiKode(kode, instalasiId), normalisasiKode(kode),
@@ -493,7 +505,7 @@ if(typeof module!=="undefined"&&module.exports)module.exports=Imp;
  * Error verifikasi membawa e.sebab (kosong/format/terpotong/ganda/rusak/
  * tidak-sah/perangkat-lain/produk-lain/versi/paket/perangkat) agar UI bisa
  * memberi langkah berikutnya yang spesifik.
- * status() -> { aktif, nama, instalasi, paket, maksPerangkat,
+ * status() -> { aktif, nama, instalasi, paket, cakupan, maksPerangkat,
  *   perangkatKe, terbit, diaktifkanPada, penyimpanan, peringatan,
  *   modePerangkat ('desktop'|'file'|'demo'), sinyalTerkunci,
  *   jamMundur, peringatanJam }
@@ -538,7 +550,8 @@ if(typeof module!=="undefined"&&module.exports)module.exports=Imp;
   var ITERASI_PBKDF2 = 100000;
   var AMBANG_BEDA_SINYAL = 3; // dari 6 sinyal: >=3 beda = perangkat lain
   var PAKET = { guru: { label: 'Paket Guru', maks: 2 },
-                sekolah: { label: 'Paket Sekolah', maks: 5 } };
+                sekolah: { label: 'Paket Sekolah', maks: 5 },
+                akreditasi: { label: 'Paket Sekolah + Akreditasi', maks: 5 } };
 
   // --- penyimpanan (localStorage bisa gagal di mode privat; fallback memori) ---
   var memori = {};
@@ -1005,6 +1018,11 @@ if(typeof module!=="undefined"&&module.exports)module.exports=Imp;
       // Paket: kode lama tanpa paket = Paket Guru (migrasi diterima).
       var paket = data.paket === undefined ? 'guru' : data.paket;
       if (!PAKET[paket]) throw galat('paket', 'Kode terbaca rusak (paketnya tidak dikenal). Minta kode baru ke penjual lewat WhatsApp.');
+      // Cakupan grandfather: hanya 'semua' yang dikenal; nilai lain =
+      // kode rusak, jangan diam-diam dianggap mengikuti paket.
+      if (data.cakupan !== undefined && data.cakupan !== 'semua') {
+        throw galat('paket', 'Kode terbaca rusak (cakupan alatnya tidak dikenal). Minta kode baru ke penjual lewat WhatsApp.');
+      }
       var maks = PAKET[paket].maks;
       if (data.maksPerangkat !== undefined && data.maksPerangkat !== maks) {
         throw galat('paket', 'Kode terbaca rusak (batas perangkat tidak cocok dengan paketnya). Minta kode baru ke penjual lewat WhatsApp.');
@@ -1032,6 +1050,7 @@ if(typeof module!=="undefined"&&module.exports)module.exports=Imp;
           { instalasiKode: idKode, instalasiIni: idIni, paket: paket, maksPerangkat: maks });
       }
       data.paket = paket;
+      data.cakupan = data.cakupan === 'semua' ? 'semua' : null;
       data.maksPerangkat = maks;
       data.nama = data.nama.trim();
       // Bentuk kanonik: bit padding di karakter terakhir segmen tidak
@@ -1082,7 +1101,7 @@ if(typeof module!=="undefined"&&module.exports)module.exports=Imp;
   }
 
   var statusSekarang = { aktif: false, nama: null, instalasi: null,
-    paket: null, maksPerangkat: null, perangkatKe: null, terbit: null,
+    paket: null, cakupan: null, maksPerangkat: null, perangkatKe: null, terbit: null,
     diaktifkanPada: null, peringatan: null };
   var urutanCek = 0; // anti-race: hasil cek lama tidak menimpa aktivasi baru
   /* Kunci sinyal: blob tetap tersimpan tapi terkunci sampai pengguna
@@ -1093,6 +1112,7 @@ if(typeof module!=="undefined"&&module.exports)module.exports=Imp;
   function status() {
     return { aktif: statusSekarang.aktif, nama: statusSekarang.nama,
       instalasi: instalasiId(), paket: statusSekarang.paket,
+      cakupan: statusSekarang.cakupan || null,
       maksPerangkat: statusSekarang.maksPerangkat,
       perangkatKe: statusSekarang.perangkatKe,
       terbit: statusSekarang.terbit,
@@ -1110,14 +1130,15 @@ if(typeof module!=="undefined"&&module.exports)module.exports=Imp;
   }
   function terapkanData(data, diaktifkanPada) {
     statusSekarang = { aktif: true, nama: data.nama, instalasi: instalasiId(),
-      paket: data.paket, maksPerangkat: data.maksPerangkat,
+      paket: data.paket, cakupan: data.cakupan || null,
+      maksPerangkat: data.maksPerangkat,
       perangkatKe: data.perangkatKe || null, terbit: data.terbit,
       diaktifkanPada: diaktifkanPada || metaDiaktifkanPada(),
       peringatan: null };
   }
   function terapkanTerkunci(peringatan) {
     statusSekarang = { aktif: false, nama: null, instalasi: instalasiId(),
-      paket: null, maksPerangkat: null, perangkatKe: null, terbit: null,
+      paket: null, cakupan: null, maksPerangkat: null, perangkatKe: null, terbit: null,
       diaktifkanPada: null, peringatan: peringatan || null };
   }
   function ringkasStatus() {
@@ -1254,7 +1275,7 @@ if(typeof module!=="undefined"&&module.exports)module.exports=Imp;
     el.msg.setAttribute('aria-live', 'polite');
     el.panel.appendChild(el.msg);
     el.panel.appendChild(buatEl('p', null,
-      'Paket Guru mencakup 2 perangkat, Paket Sekolah 5 perangkat. Aktivasi sekali per perangkat, sesudah itu aplikasi jalan offline penuh.'));
+      'Paket Guru: 4 alat kelas, 2 perangkat. Paket Sekolah: 11 alat, 5 perangkat. Aktivasi sekali per perangkat, sesudah itu aplikasi jalan offline penuh.'));
     document.body.appendChild(el.panel);
 
     el.btnTutup.addEventListener('click', function () {
@@ -1557,14 +1578,98 @@ var PER_ROMBEL = ["absensi","wali-kelas","perangkat-pembelajaran","tabungan"];
 var K_BACKUP = "toolssekolah.backup-terakhir.v1";
 /* Kelompok alat menurut pekerjaan pemakainya, bukan urutan abjad. */
 var GRUP = [
- {nama:"Untuk guru dan wali kelas",ket:"Pekerjaan harian di kelas.",slug:["perangkat-pembelajaran","absensi","wali-kelas"]},
- {nama:"Untuk tata usaha dan keuangan",ket:"Surat, data siswa, uang sekolah, dan tabungan.",slug:["administrasi-tu","dana-bos","tabungan"]},
+ {nama:"Untuk guru dan wali kelas",ket:"Pekerjaan harian di kelas.",slug:["perangkat-pembelajaran","absensi","wali-kelas","tabungan"]},
+ {nama:"Untuk tata usaha dan keuangan",ket:"Surat, data siswa, dan uang sekolah.",slug:["administrasi-tu","dana-bos"]},
  {nama:"Untuk pimpinan dan kurikulum",ket:"Rencana sekolah, supervisi, dan pembagian tugas guru.",slug:["kepala-sekolah","waka-kurikulum"]},
  {nama:"Untuk fasilitas",ket:"Barang, buku, dan alat praktikum.",slug:["sarpras","perpustakaan","laboratorium"]}
 ];
 
 /* Pemetaan profil bersama -> field tool (INTEGRASI-RANCANGAN §4).
    Waka/Lab "kota" = kota/kabupaten, diisi dari kabupaten. */
+/* Peta paket -> alat, sumber kebenaran tunggal tiering (keputusan user
+   14 Des 2026): Guru = 4 alat kelas, Sekolah/Akreditasi = 11 alat.
+   Sidebar, beranda, router, decode, sinkronisasi, ringkasan, cetak,
+   dan sertifikat lisensi semuanya membaca peta ini, bukan daftar
+   salinan masing-masing. cakupan:"semua" (grandfather janji lama di
+   payload lisensi) membuka 11 alat di paket apa pun. Demo read-only
+   dan full belum aktif tidak digerbang peta ini (demo: 11 alat data
+   contoh berlabel paket; belum aktif: hanya lihat seperti sebelumnya);
+   gerbang paket hanya menegakkan lisensi AKTIF. */
+var PAKET_ALAT = {
+ guru:["perangkat-pembelajaran","absensi","wali-kelas","tabungan"],
+ sekolah:["perangkat-pembelajaran","absensi","wali-kelas","tabungan",
+   "administrasi-tu","dana-bos","sarpras","waka-kurikulum",
+   "kepala-sekolah","perpustakaan","laboratorium"],
+ akreditasi:["perangkat-pembelajaran","absensi","wali-kelas","tabungan",
+   "administrasi-tu","dana-bos","sarpras","waka-kurikulum",
+   "kepala-sekolah","perpustakaan","laboratorium"]
+};
+function paketAlat(slug){
+  return PAKET_ALAT.guru.indexOf(slug)>=0?"guru":"sekolah";
+}
+function labelPaketAlat(slug){
+  return paketAlat(slug)==="guru"?"Paket Guru":"Paket Sekolah";
+}
+function namaPaketLisensi(){
+  if(gatePaket==="akreditasi")return "Paket Sekolah + Akreditasi";
+  if(gatePaket==="sekolah")return "Paket Sekolah";
+  return "Paket Guru";
+}
+/* Terkunci paket hanya untuk lisensi aktif yang cakupannya tidak
+   memuat alat ini. Paket tak dikenal tidak pernah sampai sini (gate
+   menolaknya); paket kosong saat aktif diperlakukan Guru (fail-closed,
+   sama seperti kode lama tanpa paket). */
+function alatTerkunciPaket(slug){
+  if(!gateAktif||!meta(slug))return false;
+  if(gateCakupan==="semua")return false;
+  var daftar=PAKET_ALAT[gatePaket]||PAKET_ALAT.guru;
+  return daftar.indexOf(slug)<0;
+}
+function alatTerbukaPaket(){
+  return META.filter(function(m){return !alatTerkunciPaket(m.slug)});
+}
+function cakupanAlatTeks(){
+  var daftar=(gateCakupan==="semua"||gatePaket==="sekolah"||gatePaket==="akreditasi")
+    ?PAKET_ALAT.sekolah:PAKET_ALAT.guru;
+  var nama=daftar.map(function(slug){return meta(slug).label}).join(", ");
+  return daftar.length+" alat: "+nama+
+    (gateCakupan==="semua"?" (cakupan semua — janji lama 11 alat tetap dibuka)":"");
+}
+function tautanUpgradeWa(slug){
+  var teks="Halo Siswa Telatan, saya memakai DewantoroLABS Paket Guru"+
+    (gateNama?" (lisensi: "+gateNama+")":"")+
+    " dan mau naik ke Paket Sekolah untuk membuka alat "+
+    (slug?meta(slug).label:"institusi")+
+    ". Mohon dihitung selisih upgrade dari yang sudah saya bayar "+
+    "(total tidak lebih dari Rp600.000), lalu diterbitkan kode Paket "+
+    "Sekolah untuk perangkat saya. Kredit upgrade dari satu lisensi "+
+    "saya ini saja, tidak ditumpuk dari lisensi lain.";
+  return "https://wa.me/6287787255806?text="+encodeURIComponent(teks);
+}
+function gambarTerkunci(slug){
+  var m=meta(slug),el=$("terkunciIsi");
+  if(!el||!m)return;
+  el.innerHTML="<h2 class=\"judul\">"+esc(m.label)+"</h2>"+
+    "<p class=\"sub\"><span class=\"tag paket\">Paket Sekolah</span></p>"+
+    "<section class=\"blok\"><h3>Alat ini termasuk Paket Sekolah</h3>"+
+    "<p class=\"ket\">"+esc(m.desc)+"</p>"+
+    "<p class=\"ket\">Paket Guru Anda membuka 4 alat kelas: Perangkat "+
+    "Pembelajaran, Absensi, Wali Kelas, dan Tabungan Siswa. Alat ini "+
+    "adalah pekerjaan satu sekolah (TU, bendahara, kepala sekolah, "+
+    "waka, perpustakaan, laboratorium, sarpras), jadi termasuk Paket "+
+    "Sekolah yang membuka 11 alat.</p>"+
+    "<p class=\"ket\">Data alat ini yang mungkin sudah tersimpan di "+
+    "perangkat ini (misalnya dari file cadangan) tidak dihapus dan "+
+    "tidak diubah. Sesudah naik ke Paket Sekolah, alat ini terbuka "+
+    "dengan data itu utuh, tanpa install ulang. Selisih upgrade "+
+    "dihitung dari yang sudah Anda bayar untuk lisensi ini; kredit "+
+    "satu lisensi tidak bisa ditumpuk dari beberapa lisensi Guru.</p>"+
+    "<div class=\"aksi\"><a class=\"btn utama\" href=\""+
+    esc(tautanUpgradeWa(slug))+
+    "\" target=\"_blank\" rel=\"noopener\">Naik ke Paket Sekolah via WhatsApp</a>"+
+    "<a class=\"btn\" href=\"#/beranda\">Kembali ke Beranda</a></div></section>";
+}
+
 var PETA_PROFIL = {
  "perangkat-pembelajaran":{sekolah:"school",npsn:"npsn",alamat:"address",kecamatan:"district",kabupaten:"city",provinsi:"province",kota:"citySign",tahunAjaran:"academicYear",kepala:"principal",nipKepala:"principalId"},
  "absensi":{sekolah:"sekolah",npsn:"npsn",alamat:"alamat",kecamatan:"kecamatan",kabupaten:"kabupaten",provinsi:"provinsi",kota:"kota",tahunAjaran:"tahunAjaran",kepala:"kepala",nipKepala:"nipKepala"},
@@ -1643,8 +1748,11 @@ var bedaTerakhir={};
 function simpanSinkron(s){tulisJSON(K_SINKRON,s)}
 
 /* ---------- gate ---------- */
-var gateAktif=false,gateNama=null;
+var gateAktif=false,gateNama=null,gatePaket=null,gateCakupan=null;
 function terapkanGate(){
+  var detailGate=window.ToolsSekolahGate?ToolsSekolahGate.status():{};
+  gatePaket=gateAktif?(detailGate.paket||"guru"):null;
+  gateCakupan=gateAktif?(detailGate.cakupan||null):null;
   var st=$("statusLisensi");
   st.textContent=gateAktif?("Lisensi: "+gateNama):"Mode gratis";
   st.classList.toggle("aktif",gateAktif);
@@ -1659,11 +1767,20 @@ function terapkanGate(){
   var id=window.ToolsSekolahGate?ToolsSekolahGate.instalasiId():"-";
   if($("aktivasiId"))$("aktivasiId").textContent=id;
   if($("aktivasiStatus"))$("aktivasiStatus").innerHTML=gateAktif
-    ?"Status: <b>AKTIF</b> — Lisensi: <b>"+esc(gateNama)+"</b>. Semua fitur terbuka."
-    :"Status: <b>DEMO</b> — semua tool bisa dicoba, fitur penghubung antar-tool terkunci.";
+    ?"Status: <b>AKTIF</b> — Lisensi: <b>"+esc(gateNama)+"</b> ("+
+      esc(namaPaketLisensi())+"). Cakupan: "+esc(cakupanAlatTeks())+"."
+    :"Status: <b>DEMO</b> — 11 alat bisa dicoba read-only dengan data contoh berlabel paketnya; fitur penghubung antar-tool terkunci.";
 }
 document.addEventListener("toolssekolah:aktivasi",function(e){
   gateAktif=!!(e.detail&&e.detail.aktif);gateNama=e.detail?e.detail.nama:null;terapkanGate();
+  /* Status paket berubah (aktivasi/upgrade/lisensi gugur): gambar ulang
+     permukaan yang menampilkan cakupan, dan rute ulang alat yang sedang
+     dibuka agar alat yang kini terkunci tidak tetap tampil di iframe
+     dan alat yang baru terbuka tidak tetap di halaman terkunci. */
+  var h=(location.hash||"#/beranda").replace(/^#\//,"")||"beranda";
+  if(typeof gambarMenu==="function")gambarMenu(h);
+  if(meta(h)&&typeof rute==="function")rute();
+  else if(h==="beranda"&&typeof gambarBeranda==="function")gambarBeranda();
 });
 
 /* ---------- state kosong valid per tool (bentuk dari validator tool) ---------- */
@@ -2097,6 +2214,11 @@ function prosesRombelWaka(ctx,state,suntikLacak,mst){
    contoh dilewati (tidak dibuatkan state, tidak ditanya). */
 function sinkronkanAlat(slug,sink,opsi){
   opsi=opsi||{};
+  /* Tiering: impor master/propagasi/samakan tidak mengisi formulir alat
+     terkunci paket. Data tersimpan alat itu tidak dibaca, tidak diubah,
+     tidak dihapus; ia menerima master sesudah naik ke Paket Sekolah. */
+  if(alatTerkunciPaket(slug))
+    return{lewat:"terkunci Paket Sekolah",beda:[],info:""};
   var p=profilBersama(),mst=master();
   var adaProfilTersimpan=bacaJSON(K_PROFIL)!=null;
   var rombel=sink.rombel[slug]||"";
@@ -2239,13 +2361,14 @@ function gambarSamakan(){
   if(!total){
     el.innerHTML="<p class='pesan ok'>Semua isian alat yang sudah dipakai sudah sama dengan data master.</p>"+
       (lewat.length?"<p class='pesan'>Belum diperiksa: "+esc(lewat.join(", "))+
-        ". Alat itu menerima data master saat pertama dibuka.</p>":"");
+        ". Alat terkunci Paket Sekolah menerima data master sesudah naik paket; alat lain saat pertama dibuka.</p>":"");
     return;
   }
   el.innerHTML=baris+
     "<div class='aksi'><button type='button' class='utama' id='btnSamakanSemua'>Lihat semua beda ("+
     total+")</button></div>"+
-    (lewat.length?"<p class='pesan'>Belum diperiksa: "+esc(lewat.join(", "))+".</p>":"");
+    (lewat.length?"<p class='pesan'>Belum diperiksa: "+esc(lewat.join(", "))+
+      ". Alat terkunci Paket Sekolah menerima data master sesudah naik paket.</p>":"");
   Array.prototype.forEach.call(el.querySelectorAll("[data-samakan-slug]"),function(b){
     b.addEventListener("click",function(){bukaDialogSamakan(b.getAttribute("data-samakan-slug"))});
   });
@@ -2257,6 +2380,7 @@ function gambarSamakan(){
    nilai master berubah lagi). */
 function bukaDialogSamakan(slug){
   if(!gateAktif)return;
+  if(slug&&alatTerkunciPaket(slug))return;
   var semua=hitungBedaSemua();
   var items=[];
   semua.forEach(function(x){
@@ -2346,6 +2470,7 @@ $("btnSamakan").addEventListener("click",function(){
 
 /* ---------- panen balik sederhana ---------- */
 function panen(slug){
+  if(alatTerkunciPaket(slug))return;
   var p=profilBersama();
   if(!kosong(p.sekolah))return;
   var bacaan=bacaState(slug);
@@ -2368,6 +2493,9 @@ function panen(slug){
 /* ---------- dashboard ---------- */
 function rupiah(n){return "Rp"+Math.round(n).toLocaleString("id-ID")}
 function ringkasan(slug){
+  if(alatTerkunciPaket(slug))
+    return{teks:"Terkunci di Paket Guru — termasuk Paket Sekolah. "+
+      "Data tersimpan tetap utuh dan terbuka sesudah naik paket.",tag:""};
   var bacaan=bacaState(slug);
   if(slug==="dana-bos"){
     var data=bacaan.kunci["spjbosp.demo.v1.data"];
@@ -2476,12 +2604,19 @@ function gambarBeranda(){
   gambarStatusSimpan();
   statusBackupGambar();
   var riw=riwayatAlat(),cepat="";
-  if(riw.terakhir&&meta(riw.terakhir))
-    cepat+='<a class="card" href="#/'+riw.terakhir+'"><b>Lanjutkan: '+esc(meta(riw.terakhir).label)+'</b><p>Alat terakhir yang Anda buka.</p></a>';
+  if(riw.terakhir&&meta(riw.terakhir)){
+    var kunciTerakhir=alatTerkunciPaket(riw.terakhir);
+    cepat+='<a class="card" href="#/'+riw.terakhir+'"><b>Lanjutkan: '+esc(meta(riw.terakhir).label)+'</b>'+
+      ((window.TOOLS_SEKOLAH_DEMO||kunciTerakhir||!gateAktif)?'<span class="tag paket">'+labelPaketAlat(riw.terakhir)+'</span>':"")+
+      "<p>"+(kunciTerakhir?"Terkunci di Paket Guru — termasuk Paket Sekolah.":"Alat terakhir yang Anda buka.")+"</p></a>";
+  }
   var sering=Object.keys(riw.hitungan||{}).filter(function(s){return meta(s)&&s!==riw.terakhir})
     .sort(function(a,b){return riw.hitungan[b]-riw.hitungan[a]}).slice(0,3);
   sering.forEach(function(slug){
-    cepat+='<a class="card" href="#/'+slug+'"><b>'+esc(meta(slug).label)+'</b><p>Sering Anda buka.</p></a>';
+    var kunciSering=alatTerkunciPaket(slug);
+    cepat+='<a class="card" href="#/'+slug+'"><b>'+esc(meta(slug).label)+'</b>'+
+      ((window.TOOLS_SEKOLAH_DEMO||kunciSering||!gateAktif)?'<span class="tag paket">'+labelPaketAlat(slug)+'</span>':"")+
+      "<p>"+(kunciSering?"Terkunci di Paket Guru — termasuk Paket Sekolah.":"Sering Anda buka.")+"</p></a>";
   });
   $("cepat").innerHTML=cepat?'<div class="cepat">'+cepat+"</div>":"";
   var tombol=GRUP.map(function(g,i){
@@ -2491,7 +2626,9 @@ function gambarBeranda(){
   var g=GRUP[peranAktif];
   var kartu=g.slug.map(function(slug){
     var m=meta(slug),r=ringkasan(slug);
+    var tampilLabel=window.TOOLS_SEKOLAH_DEMO||alatTerkunciPaket(slug)||!gateAktif;
     return '<a class="card" style="--c:'+m.aksen+'" href="#/'+m.slug+'"><b>'+esc(m.label)+'</b>'+
+      (tampilLabel?'<span class="tag paket">'+labelPaketAlat(slug)+'</span>':"")+
       (r.tag?'<span class="tag">'+r.tag+'</span>':"")+
       "<p>"+esc(m.desc)+'</p><div class="ringkas">'+esc(r.teks)+"</div></a>";
   }).join("");
@@ -2501,8 +2638,13 @@ function gambarBeranda(){
     b.addEventListener("click",function(){peranAktif=Number(b.getAttribute("data-peran"));gambarBeranda()});
   });
   var kunci=[K_PROFIL,K_MASTER,K_SINKRON,"toolssekolah.instalasi.v1","toolssekolah.lisensi.v1"];
-  META.forEach(function(m){m.kunci.forEach(function(k){kunci.push(k)})});
+  var kunciTerkunci={};
+  META.forEach(function(m){m.kunci.forEach(function(k){
+    kunci.push(k);if(alatTerkunciPaket(m.slug))kunciTerkunci[k]=1;
+  })});
   var total=0,baris=kunci.map(function(k){
+    if(kunciTerkunci[k])
+      return "<tr><td class='mono'>"+esc(k)+"</td><td class='angka'>Paket Sekolah — terkunci</td></tr>";
     var v=localStorage.getItem(k);
     var byte=v?(k.length+v.length)*2:0;total+=byte;
     return "<tr><td class='mono'>"+esc(k)+"</td><td class='angka'>"+(v?(byte/1024).toFixed(1)+" KB":"—")+"</td></tr>";
@@ -2696,6 +2838,8 @@ function mintaSandi(judul,ket){
 }
 /* ---------- backup / restore gabungan ---------- */
 function buatBackup(){
+  /* Backup lapisan bersama tidak digerbang paket: isi alat terkunci
+     ikut dicadangkan utuh agar tidak hilang saat pindah/naik paket. */
   var tools={};
   META.forEach(function(m){
     var kunci={},ada=false;
@@ -2791,6 +2935,10 @@ var KOLEKSI={
  "sarpras":["ruang","aset","pinjam","pemeliharaan"],
  "dana-bos":["tx"]
 };
+/* Restore TIDAK menyaring alat di luar paket: data alat terkunci dari
+   file cadangan disimpan utuh (tetap terkunci di Paket Guru, terbuka
+   sesudah naik ke Paket Sekolah). Validasi hanya soal bentuk/keamanan
+   file, bukan cakupan lisensi. */
 function validasiRestore(o){
   if(!o||typeof o!=="object"||Array.isArray(o))return"file bukan objek JSON backup";
   if(o.app!=="tools-sekolah-all-in-one")return"file asing: app bukan tools-sekolah-all-in-one";
@@ -2894,7 +3042,8 @@ function ringkasanBackup(o){
   Object.keys(o.tools||{}).forEach(function(slug){
     var kunci=o.tools[slug].kunci,utama=kunci[meta(slug).kunci[0]]||{};
     var orang=utama.siswa||utama.murid||utama.students||utama.anggota||utama.guru||utama.aset||utama.items||utama.tx||[];
-    baris.push(meta(slug).label+": "+(Array.isArray(orang)?orang.length:0)+" data utama");
+    baris.push(meta(slug).label+": "+(Array.isArray(orang)?orang.length:0)+" data utama"+
+      (alatTerkunciPaket(slug)?" (terkunci di Paket Guru — tetap disimpan utuh, terbuka sesudah naik ke Paket Sekolah)":""));
   });
   return baris.join("\n");
 }
@@ -2966,7 +3115,9 @@ function lanjutRestore(o){
         :"Restore gagal ("+e.message+") dan pengembalian data lama tidak terverifikasi. Pakai file cadangan-sebelum-pulihkan yang baru terunduh untuk memulihkan.";
       pesan.className="pesan err";return;
     }
-    pesan.textContent="Restore selesai: "+rencana.length+" kunci ditulis dan terbaca kembali. Lisensi dan ID instalasi perangkat ini tidak berubah. Cadangan data sebelumnya juga terunduh sebagai pengaman. Buka tool untuk melihat datanya.";
+    var adaTerkunci=Object.keys(o.tools).some(function(slug){return alatTerkunciPaket(slug)});
+    pesan.textContent="Restore selesai: "+rencana.length+" kunci ditulis dan terbaca kembali. Lisensi dan ID instalasi perangkat ini tidak berubah. Cadangan data sebelumnya juga terunduh sebagai pengaman. Buka tool untuk melihat datanya."+
+      (adaTerkunci?" Data alat Paket Sekolah di file ini tersimpan utuh dan tetap terkunci di Paket Guru; data itu terbuka sesudah naik ke Paket Sekolah.":"");
     pesan.className="pesan ok";
     gambarProfil();gambarBeranda();
   }
@@ -3037,7 +3188,8 @@ function teksBantuanAktivasi(){
      membaca profil/master/tool sama sekali. */
   var st=window.ToolsSekolahGate?ToolsSekolahGate.status():{};
   var id=st.instalasi||"-";
-  var paket=st.aktif?(st.paket==="sekolah"?"Paket Sekolah (maks 5 perangkat)":"Paket Guru (maks 2 perangkat)"):"belum aktif, paket belum terbaca";
+  var paket=st.aktif?((st.paket==="akreditasi"?"Paket Sekolah + Akreditasi":st.paket==="sekolah"?"Paket Sekolah":"Paket Guru")+
+    " (maks "+(st.maksPerangkat||2)+" perangkat"+(st.cakupan==="semua"?", cakupan semua 11 alat":"")+")"):"belum aktif, paket belum terbaca";
   var sebab=errorAktivasiTerakhir||st.peringatan||"(belum ada, aktivasi belum dicoba)";
   return "Halo, saya butuh bantuan aktivasi DewantoroLABS.\n"+
     "Nama lisensi: "+(gateNama||"(belum aktif / isi nama pembelian)")+"\n"+
@@ -3073,7 +3225,10 @@ $("btnAktifkan").addEventListener("click",function(){
   pesan.textContent="Memeriksa kode…";pesan.className="pesan";
   ToolsSekolahGate.aktifkan($("kodeAktivasi").value).then(function(data){
     errorAktivasiTerakhir="";
-    pesan.textContent=data.peringatanPenyimpanan||("Aktivasi berhasil. Lisensi: "+data.nama);
+    pesan.textContent=data.peringatanPenyimpanan||("Aktivasi berhasil. Lisensi: "+data.nama+" ("+
+      (data.paket==="akreditasi"?"Paket Sekolah + Akreditasi":data.paket==="sekolah"?"Paket Sekolah":"Paket Guru")+
+      (data.cakupan==="semua"?", cakupan semua 11 alat":"")+
+      "). Cakupan alat sesuai paket Anda.");
     pesan.className=data.peringatanPenyimpanan?"pesan err":"pesan ok";
     $("kodeAktivasi").value="";
   }).catch(function(e){
@@ -3085,6 +3240,16 @@ $("btnAktifkan").addEventListener("click",function(){
 /* ---------- routing + iframe lazy-load ---------- */
 var cacheHTML={},toolTerbuka=null;
 function decodeTool(slug){
+  if(alatTerkunciPaket(slug)){
+    /* Alat terkunci tidak dimuat sama sekali: tidak ada iframe, formulir,
+       contoh dokumen/galeri, impor, atau cetak dari alatnya. Halaman
+       terkunci digambar router; placeholder ini hanya jaring pengaman
+       bila ada pemanggil lain yang meminta HTML alat terkunci. */
+    return "<!doctype html><html lang=\"id\"><head><meta charset=\"utf-8\">"+
+      "<title>Alat terkunci — Paket Sekolah</title></head><body>"+
+      "<p>Alat ini termasuk Paket Sekolah dan terkunci di Paket Guru.</p>"+
+      "<\/body></html>";
+  }
   if(cacheHTML[slug])return cacheHTML[slug];
   var bin=atob(TOOLS_B64[slug]),bytes=new Uint8Array(bin.length);
   for(var i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
@@ -3196,8 +3361,10 @@ var SINONIM={
 function gambarMenu(rute){
   var q=($("cariAlat")?$("cariAlat").value:"").trim().toLowerCase();
   function tautan(x){
+    var label=(meta(x[0])&&(window.TOOLS_SEKOLAH_DEMO||alatTerkunciPaket(x[0])||!gateAktif))
+      ?'<span class="tag paket">'+labelPaketAlat(x[0])+"</span>":"";
     return '<a href="#/'+x[0]+'" title="'+esc(x[1])+'"'+(rute===x[0]?' class="aktif" aria-current="page"':"")+
-      '><span class="lbl">'+esc(x[1])+"</span></a>";
+      '><span class="lbl">'+esc(x[1])+"</span>"+label+"</a>";
   }
   var html=[["beranda","Beranda"],["profil","Profil & Data Master"],["aktivasi","Aktivasi aplikasi"],["privasi","Privasi & data anak"]].map(tautan).join("");
   if(q){
@@ -3209,7 +3376,12 @@ function gambarMenu(rute){
   }else{
     GRUP.forEach(function(g){
       var buka=g.slug.indexOf(rute)>=0;
-      html+='<details'+(buka?" open":"")+'><summary>'+esc(g.nama.replace("Untuk ",""))+"</summary>"+
+      var paketGrup=g.slug.every(function(slug){return paketAlat(slug)==="guru"})?"Paket Guru"
+        :g.slug.every(function(slug){return paketAlat(slug)==="sekolah"})?"Paket Sekolah":"";
+      var labelGrup=(paketGrup&&(window.TOOLS_SEKOLAH_DEMO||!gateAktif||
+        g.slug.some(function(slug){return alatTerkunciPaket(slug)})))
+        ?' <span class="tag paket">'+paketGrup+"</span>":"";
+      html+='<details'+(buka?" open":"")+'><summary>'+esc(g.nama.replace("Untuk ",""))+labelGrup+"</summary>"+
         g.slug.map(function(slug){return tautan([slug,meta(slug).label])}).join("")+"</details>";
     });
   }
@@ -3238,7 +3410,22 @@ function rute(){
   var h=(location.hash||"#/beranda").replace(/^#\//,"")||"beranda";
   if(toolTerbuka&&h!==toolTerbuka)panen(toolTerbuka);
   var iframe=$("bingkai");
-  if(meta(h)){
+  if(meta(h)&&alatTerkunciPaket(h)){
+    /* Klik sidebar, pencarian, hash langsung, kartu beranda: semua
+       mendarat di halaman terkunci. Iframe dibersihkan agar alat
+       sebelumnya/alat terkunci tidak tertinggal di DOM (cetak/impor). */
+    toolTerbuka=null;
+    perbaruiTombolSamakan();
+    iframe.style.display="none";
+    iframe.removeAttribute("srcdoc");
+    $("toolBar").style.display="none";
+    $("view-beranda").classList.add("sembunyi");
+    $("view-profil").classList.add("sembunyi");
+    $("view-aktivasi").classList.add("sembunyi");
+    $("view-privasi").classList.add("sembunyi");
+    gambarTerkunci(h);
+    $("view-terkunci").classList.remove("sembunyi");
+  }else if(meta(h)){
     try{
       if(window.TOOLS_SEKOLAH_DEMO)throw new Error("demo: riwayat tidak disimpan");
       var riw=riwayatAlat();riw.terakhir=h;riw.hitungan=riw.hitungan||{};
@@ -3253,6 +3440,7 @@ function rute(){
     $("view-profil").classList.add("sembunyi");
     $("view-aktivasi").classList.add("sembunyi");
     $("view-privasi").classList.add("sembunyi");
+    $("view-terkunci").classList.add("sembunyi");
     $("toolBar").style.display="flex";
     $("toolJudul").textContent=meta(h).label;
     $("toolInfo").textContent=info;
@@ -3268,6 +3456,7 @@ function rute(){
     $("view-profil").classList.toggle("sembunyi",h!=="profil");
     $("view-aktivasi").classList.toggle("sembunyi",h!=="aktivasi");
     $("view-privasi").classList.toggle("sembunyi",h!=="privasi");
+    $("view-terkunci").classList.add("sembunyi");
     if(h==="beranda")gambarBeranda();
     if(h==="profil")gambarProfil();
     if(h==="aktivasi")terapkanGate();
@@ -3314,7 +3503,7 @@ if(window.ToolsSekolahGate){
   var statusAsliDemo=ToolsSekolahGate.status;
   ToolsSekolahGate.status=function(){
     var st=statusAsliDemo();
-    st.aktif=false;st.nama=null;st.paket=null;st.demo=true;
+    st.aktif=false;st.nama=null;st.paket=null;st.cakupan=null;st.demo=true;
     return st;
   };
 }
@@ -3336,7 +3525,7 @@ function kunciShell(){
   var sim=$("statusSimpan");if(sim)sim.classList.add("sembunyi");
   var note=$("noteDemo");
   if(note){note.classList.remove("sembunyi");
-    note.innerHTML="Ini <b>mode gratis</b>: kesebelas alat bisa dibuka dengan <b>data contoh</b> dan contoh dokumennya berwatermark DEMO. Isi data sendiri, impor, dan cetak ada di versi berbayar. Paket Guru <span class=\"harga\"><s>Rp450.000</s> <b>Rp300.000</b></span> (2 perangkat), Paket Sekolah Rp600.000 (5 perangkat).<div class=\"aksi\"><a class=\"btn utama\" href=\"#/aktivasi\">Cara membeli &amp; aktivasi</a></div>"}
+    note.innerHTML="Ini <b>mode gratis</b>: 11 alat bisa dibuka read-only dengan <b>data contoh berlabel paketnya</b> dan contoh dokumennya berwatermark DEMO. Isi data sendiri, impor, dan cetak ada di versi berbayar. <b>Paket Guru</b> <span class=\"harga\"><s>Rp450.000</s> <b>Rp300.000</b></span> membuka 4 alat kelas (2 perangkat); <b>Paket Sekolah</b> Rp600.000 membuka 11 alat (5 perangkat).<div class=\"aksi\"><a class=\"btn utama\" href=\"#/aktivasi\">Cara membeli &amp; aktivasi</a></div>"}
   ["kunciProfil","kunciImpor","kunciBackup","kunciSamakan"].forEach(function(id){var el=$(id);if(el)el.classList.remove("sembunyi")});
   ["fsProfil","fsImpor","fsBackup","fsRombel","fsSamakan"].forEach(function(id){var el=$(id);if(el)el.disabled=true});
   var kode=$("kodeAktivasi"),btn=$("btnAktifkan");
@@ -3358,11 +3547,11 @@ function kunciShell(){
     "<p class=\"sub\">Ini demo gratis dengan data contoh. Tidak ada kode yang perlu dimasukkan di sini.</p>"+
     "<section class=\"blok\"><p>Status: <b>MODE GRATIS</b> — hanya lihat data contoh.</p>"+
     "<ol class=\"alur\">"+
-    "<li><b>Pilih paket — cukup jawab: dipakai sendiri atau satu sekolah?</b> Semua paket berbayar isinya sama, 11 alat lengkap; paket yang lebih murah alatnya tidak dikurangi. <b>Pakai sendiri di 1–2 komputer: Paket Guru</b> Rp300.000 promo, sekali bayar, lisensi atas nama Anda, belajar mandiri lewat panduan dan video. <b>Dipakai TU/bendahara/wali kelas di sampai 5 komputer: Paket Sekolah</b> Rp600.000, sekali bayar, lisensi atas nama sekolah, ditemani onboarding 30 menit. Data tiap komputer tersimpan sendiri-sendiri dan tidak sinkron otomatis; samakan lewat file cadangan. Masih ragu? Mulai Paket Guru, naik nanti cukup tambah selisih dari yang sudah dibayar, total tidak pernah lebih dari Rp600.000. Modul akreditasi belum jadi, jadi Sekolah + Akreditasi belum bisa dibeli — daftar minat saja lewat penjual.</li>"+
+    "<li><b>Pilih paket dari pekerjaan Anda.</b> <b>Guru/wali kelas: Paket Guru</b> Rp300.000 promo, sekali bayar, 4 alat kelas (Perangkat Pembelajaran, Absensi, Wali Kelas, Tabungan Siswa) di 2 perangkat, lisensi atas nama Anda, belajar mandiri lewat panduan dan video. <b>TU, bendahara, kepala sekolah, waka, perpustakaan, laboratorium, sarpras — atau merangkap jabatan itu: Paket Sekolah</b> Rp600.000, sekali bayar, 11 alat di 5 perangkat, lisensi atas nama sekolah, ditemani onboarding 30 menit. Di demo ini 11 alat tampil read-only berlabel paketnya supaya Anda bisa melihat isi tiap paket sebelum membeli. Data tiap komputer tersimpan sendiri-sendiri dan tidak sinkron otomatis; samakan lewat file cadangan. Masih ragu? Mulai Paket Guru, naik nanti cukup tambah selisih dari yang sudah dibayar untuk lisensi itu, total tidak pernah lebih dari Rp600.000; kredit upgrade satu lisensi tidak bisa ditumpuk dari beberapa lisensi Guru. Modul akreditasi belum jadi, jadi Sekolah + Akreditasi belum bisa dibeli — daftar minat saja lewat penjual.</li>"+
     "<li><b>Hubungi penjual Siswa Telatan</b> lewat WhatsApp +62 877-8725-5806 dengan tombol di bawah (pesan sudah terisi paket dan harga), lalu bayar sesuai petunjuk penjual di chat itu.</li>"+
     "<li><b>Terima aplikasi versi berbayar:</b> installer Windows (.exe) sebagai format utama, file HTML sebagai cadangan, plus panduan aktivasi dan panduan mulai 15 menit. Aplikasi desktop menyimpan data di folder aplikasi; file HTML menyimpan datanya sendiri. Data keduanya tidak otomatis sama, jadi pakai satu format saja di tiap perangkat.</li>"+
     "<li><b>Aktifkan di aplikasi itu:</b> salin ID instalasi yang tampil di sana, kirim ke penjual, tempel kode balasannya. ID dan kode dari demo ini tidak dipakai.</li></ol>"+
-    "<div class=\"aksi\"><a class=\"btn utama\" href=\"https://wa.me/6287787255806?text=Halo%20Siswa%20Telatan%2C%20saya%20mau%20beli%20DewantoroLABS%20Paket%20Guru%20Rp300.000%20%28promo%2C%202%20perangkat%29.%20Nama%20lisensi%3A%20...%20Mohon%20info%20pembayaran%20dan%20pengiriman%20filenya.\" target=\"_blank\" rel=\"noopener\">Beli Paket Guru Rp300.000 via WhatsApp</a><a class=\"btn\" href=\"https://wa.me/6287787255806?text=Halo%20Siswa%20Telatan%2C%20saya%20mau%20beli%20DewantoroLABS%20Paket%20Sekolah%20Rp600.000%20%285%20perangkat%20terdaftar%2C%20satu%20sekolah%29.%20Nama%20sekolah%2Flisensi%3A%20...%20Mohon%20info%20pembayaran%20dan%20pengiriman%20filenya.\" target=\"_blank\" rel=\"noopener\">Beli Paket Sekolah Rp600.000 via WhatsApp</a><a class=\"btn\" href=\"#/beranda\">Kembali mencoba demo</a></div></section></div>";
+    "<div class=\"aksi\"><a class=\"btn utama\" href=\"https://wa.me/6287787255806?text=Halo%20Siswa%20Telatan%2C%20saya%20mau%20beli%20DewantoroLABS%20Paket%20Guru%20Rp300.000%20%28promo%2C%204%20alat%20kelas%2C%202%20perangkat%29.%20Nama%20lisensi%3A%20...%20Mohon%20info%20pembayaran%20dan%20pengiriman%20filenya.\" target=\"_blank\" rel=\"noopener\">Beli Paket Guru Rp300.000 via WhatsApp</a><a class=\"btn\" href=\"https://wa.me/6287787255806?text=Halo%20Siswa%20Telatan%2C%20saya%20mau%20beli%20DewantoroLABS%20Paket%20Sekolah%20Rp600.000%20%2811%20alat%2C%205%20perangkat%20terdaftar%2C%20satu%20sekolah%29.%20Nama%20sekolah%2Flisensi%3A%20...%20Mohon%20info%20pembayaran%20dan%20pengiriman%20filenya.\" target=\"_blank\" rel=\"noopener\">Beli Paket Sekolah Rp600.000 via WhatsApp</a><a class=\"btn\" href=\"#/beranda\">Kembali mencoba demo</a></div></section></div>";
   }
   gateAktif=false;gateNama=null;
   var bar=$("toolBar");

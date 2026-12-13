@@ -1,9 +1,14 @@
 # DewantoroLABS
 
-Aplikasi administrasi sekolah — sebelas alat administrasi sekolah dalam aplikasi desktop Windows (.exe) sebagai format utama plus file HTML sebagai cadangan: perangkat
-pembelajaran, absensi, administrasi TU, Dana BOS (SPJ), sarpras, waka
-kurikulum, kepala sekolah, wali kelas, perpustakaan, laboratorium, dan
-tabungan siswa. Berjalan offline. Aplikasi desktop menyimpan data di folder aplikasi, file HTML di browser; data tiap perangkat dan tiap format terpisah, tidak sinkron otomatis. Dokumen siap cetak F4.
+Aplikasi administrasi sekolah dalam aplikasi desktop Windows (.exe) sebagai
+format utama plus file HTML sebagai cadangan. Paket Guru berisi 4 alat
+kelas: Perangkat Pembelajaran, Absensi, Wali Kelas, dan Tabungan Siswa.
+Paket Sekolah berisi 11 alat: 4 alat kelas itu ditambah Administrasi TU,
+Laporan Dana BOS/SPJ, Sarpras, Waka Kurikulum, Kepala Sekolah,
+Perpustakaan, dan Laboratorium. Berjalan offline. Aplikasi desktop
+menyimpan data di folder aplikasi, file HTML di browser; data tiap
+perangkat dan tiap format terpisah, tidak sinkron otomatis. Dokumen siap
+cetak F4.
 
 Video cara pakai: https://youtu.be/taxJCsSxAPo
 
@@ -15,39 +20,47 @@ Video cara pakai: https://youtu.be/taxJCsSxAPo
 |---|---|
 | `index.html` | Etalase: isi paket, galeri contoh dokumen, paket dan harga, syarat, privasi, cara membeli, FAQ |
 | `galeri/*.png` | 6 contoh dokumen dari data contoh demo |
-| `tools-sekolah-all-in-one.html` | Demo read-only: 11 alat bisa dijelajahi dengan data contoh, contoh dokumen berwatermark DEMO |
+| `tools-sekolah-all-in-one.html` | Demo read-only: 11 alat bisa dijelajahi dengan data contoh dan berlabel paketnya, contoh dokumen berwatermark DEMO |
 | `README.md` | Dokumen ini |
 
 Demo gratis bersifat read-only: kesebelas alat bisa dibuka dan dijelajahi
-dengan data contoh, dan contoh dokumennya bisa dipratinjau berwatermark
-DEMO. Demo tidak bisa mengisi atau mengubah data sendiri, mengimpor file,
+dengan data contoh, masing-masing berlabel paketnya (4 alat kelas Paket
+Guru, 7 alat tambahan Paket Sekolah), dan contoh dokumennya bisa
+dipratinjau berwatermark DEMO. Demo tidak bisa mengisi atau mengubah data sendiri, mengimpor file,
 mencetak bersih, atau mengunduh dokumen. Aplikasi penuh
 tidak ada di repo ini; file versi penuh dikirim penjual sesudah pembayaran
 dan dibuka dengan kode aktivasi per perangkat atas nama pembeli.
 
 ## Paket
 
-Semua paket berbayar isinya sama, 11 alat lengkap; paket yang lebih murah
-alatnya tidak dikurangi. Bedanya hanya siapa yang memakai dan di berapa
-komputer: pakai sendiri di 1–2 komputer = Paket Guru; dipakai beberapa
-orang di satu sekolah sampai 5 komputer = Paket Sekolah. Ragu? Mulai
-Paket Guru, naik nanti cukup tambah selisih dari yang sudah dibayar.
+Paket dibedakan menurut pekerjaan, bukan jumlah komputer. Pekerjaan kelas
+sendiri (perangkat pembelajaran, absensi kelas, wali kelas, tabungan
+kelas) masuk Paket Guru. Pekerjaan atas nama sekolah (TU, bendahara Dana
+BOS, sarpras, waka kurikulum, kepala sekolah, perpustakaan, laboratorium,
+termasuk guru yang merangkap jabatan itu) masuk Paket Sekolah, berapa pun
+komputernya.
 
-- **Demo Gratis Rp0**: jelajahi 11 alat dengan data contoh (read-only) dan tonton video.
+- **Demo Gratis Rp0**: jelajahi 11 alat dengan data contoh (read-only,
+  berlabel paket) dan tonton video.
 - **Paket Guru Rp300.000** sekali bayar (coret Rp450.000; promo 20 pembeli
   pertama atau sampai 31 Januari 2027, mana yang lebih dulu, sesudah itu
-  Rp450.000): 11 alat (aplikasi Windows .exe + file HTML cadangan), 2 perangkat
-  terdaftar, 1 nama, pembaruan kecil 12 bulan, bantuan aktivasi 30 hari.
-  Data 2 perangkat terpisah, tidak sinkron otomatis.
-- **Paket Sekolah Rp600.000** sekali bayar: semua isi Paket Guru
-  (11 alat inti sama), 5 perangkat terdaftar di satu sekolah,
-  nama lisensi nama sekolah, aktivasi prioritas, onboarding 30 menit.
-  5 perangkat = 5 lisensi terdaftar, bukan data bersama: data tiap perangkat
-  tersimpan sendiri-sendiri, tidak sinkron otomatis antar komputer.
-- **Sekolah + Akreditasi Rp999.000**: semua isi Paket Sekolah
-  (11 alat inti, 5 perangkat) + modul akreditasi sebagai tambahan,
-  onboarding 60 menit; daftar minat dulu, modul akreditasi
-  belum selesai dibangun dan belum dijual.
+  Rp450.000): 4 alat kelas, yaitu Perangkat Pembelajaran, Absensi, Wali
+  Kelas, dan Tabungan Siswa, dalam aplikasi Windows (.exe) utama plus file
+  HTML cadangan, 2 perangkat terdaftar atas nama guru, pembaruan kecil 12
+  bulan, bantuan aktivasi 30 hari. Data 2 perangkat terpisah, tidak sinkron
+  otomatis.
+- **Paket Sekolah Rp600.000** sekali bayar: 11 alat, yaitu 4 alat kelas
+  Paket Guru ditambah Administrasi TU, Laporan Dana BOS/SPJ, Sarpras, Waka
+  Kurikulum, Kepala Sekolah, Perpustakaan, dan Laboratorium, 5 perangkat
+  terdaftar di satu sekolah, lisensi atas nama sekolah, onboarding 30
+  menit. 5 perangkat = 5 lisensi terdaftar, bukan data bersama: data tiap
+  perangkat tersimpan sendiri-sendiri, tidak sinkron otomatis antar
+  komputer. Indeks bukti akreditasi dasar sudah ada di alat Kepala Sekolah
+  paket ini.
+- **Sekolah + Akreditasi, perkiraan Rp999.000**: daftar minat saja tanpa
+  kewajiban. Modul akreditasi belum jadi, belum dijual, dan tidak dihitung
+  sebagai alat sekarang. Harga final dan isi modul diumumkan saat modul
+  siap.
 
 ## Syarat penting
 
@@ -58,8 +71,10 @@ Paket Guru, naik nanti cukup tambah selisih dari yang sudah dibayar.
   otomatis sama — pakai satu format saja di tiap perangkat.
 - Naik paket dihitung dari yang sudah dibayar: beli Guru promo Rp300.000 naik
   ke Sekolah tambah Rp300.000; beli Guru normal Rp450.000 naik tambah
-  Rp150.000. Total tidak pernah lebih dari harga Sekolah Rp600.000. Nanti
-  Sekolah ke Akreditasi tambah Rp399.000 saat modulnya jadi.
+  Rp150.000. Total tidak pernah lebih dari harga Sekolah Rp600.000. Kredit
+  naik paket hanya dari satu lisensi Guru; beberapa lisensi Guru tidak bisa
+  digabung menjadi satu kredit. Untuk modul akreditasi yang belum jadi,
+  belum ada harga naik paket yang dikunci.
 - Sekali bayar untuk versi yang dibeli. Ganti perangkat gratis 1 kali
   dalam 12 bulan dengan bukti pembelian.
 - Garansi kompatibilitas 7 hari sejak file diterima: uang kembali bila
@@ -75,9 +90,3 @@ Paket Guru, naik nanti cukup tambah selisih dari yang sudah dibayar.
   disesuaikan.
 - Jangan beli memakai Dana BOSP. Juknis BOSP melarang pembelian perangkat
   lunak pelaporan dan pendataan dari dana itu.
-
-## Catatan publish (internal)
-
-Paket ini siap publish menggantikan isi repo
-`envystilllearning/tools-sekolah-demo`, tetapi belum diupload. Upload
-membutuhkan kode 2FA GitHub segar dari user.
