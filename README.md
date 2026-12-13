@@ -8,6 +8,8 @@ sendiri, dokumen siap cetak F4.
 
 Video cara pakai: https://youtu.be/taxJCsSxAPo
 
+**Beli lewat WhatsApp penjual Siswa Telatan: [+62 877-8725-5806](https://wa.me/6287787255806?text=Halo%20Siswa%20Telatan%2C%20saya%20mau%20bertanya%20soal%20DewantoroLABS.)** — tombol beli di etalase membuka WhatsApp dengan pesan terisi paket dan harga. Pembayaran diatur penjual di chat itu (belum ada checkout otomatis).
+
 ## Isi paket publish
 
 | File | Isi |

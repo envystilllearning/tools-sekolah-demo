@@ -84,7 +84,7 @@ section.blok p.ket{color:var(--tinta-2);font-size:14px;margin:0 0 14px}
 fieldset{border:0;padding:0;margin:0;min-width:0}
 fieldset:disabled{opacity:.55}
 button,.btn{min-height:44px;padding:9px 16px;border:1px solid var(--garis-kuat);border-radius:8px;background:var(--kartu);color:var(--tinta);font:inherit;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;gap:8px;text-decoration:none}
-button.utama{background:#1c2430;color:#f7f4ec;border-color:#1c2430}
+button.utama,a.btn.utama{background:#1c2430;color:#f7f4ec;border-color:#1c2430}
 button:disabled{opacity:.5;cursor:not-allowed}
 .aksi{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px;align-items:center}
 .kunci{border:1px dashed var(--aksen);border-radius:8px;padding:12px 16px;font-size:14px;margin:0 0 14px;background:#fdf3ec;color:#7c2d12}
@@ -114,7 +114,7 @@ footer{max-width:1080px;margin:18px auto 0;font-size:13px;color:var(--tinta-2)}
 @media(max-width:680px){.grid,.form{grid-template-columns:1fr}.view{padding:16px 12px 28px}header{padding:8px 10px}header h1{font-size:13.5px}.merek-sub{display:none}.logo-slot{flex-basis:34px;width:34px;height:22px}header .baris,header .kiri{gap:6px}#btnMenu{padding:8px;font-size:0;line-height:1}#btnMenu::before{content:'\2630';font-size:18px}#statusLisensi{font-size:10.5px;padding:4px 7px;flex:0 0 auto}header .kiri{flex:1 1 auto}header .kiri>div{min-width:0}}
 @media(prefers-reduced-motion:reduce){aside#samping{transition:none}}
 @media(prefers-color-scheme:dark){:root{--kertas:#171a16;--kartu:#20241f;--tinta:#e9e4d3;--tinta-2:#b6b09c;--garis:#3a3f36;--garis-kuat:#5c6257;--fokus:#e8a33d;--aksen:#f0a35e;--ok:#4ade80;--bahaya:#f87171}
-header{background:#101208}.note{background:#2a2718}.kunci{background:#2e2018;color:#f5c9a8}.peringatan-keras{background:#331d1d;color:#fecaca}.peran button.aktif{background:#2e2018}#statusBackup{background:#2a2718}#statusBackup.aman,#statusSimpan.aman{background:#1d2b1d;border-color:#4d6b4d}#statusSimpan.peringatan{background:#2e2718}#statusSimpan.bahaya{background:#331d1d;color:#fecaca}button.utama{background:#e9e4d3;color:#171a16;border-color:#e9e4d3}}
+header{background:#101208}.note{background:#2a2718}.kunci{background:#2e2018;color:#f5c9a8}.peringatan-keras{background:#331d1d;color:#fecaca}.peran button.aktif{background:#2e2018}#statusBackup{background:#2a2718}#statusBackup.aman,#statusSimpan.aman{background:#1d2b1d;border-color:#4d6b4d}#statusSimpan.peringatan{background:#2e2718}#statusSimpan.bahaya{background:#331d1d;color:#fecaca}button.utama,a.btn.utama{background:#e9e4d3;color:#171a16;border-color:#e9e4d3}}
 
 /* Rombak profesional shell: sidebar teks bersih tanpa ikon, hierarki tegas,
    spasi lega, aksen terracotta hanya untuk status/aksi penting. */
@@ -231,7 +231,7 @@ textarea.kode{min-height:96px}
    <p id="aktivasiStatus"></p>
    <p>ID instalasi perangkat ini (kode permintaan, kirim ke penjual sesudah bayar). Selalu buka file yang sama di browser yang sama; jangan mode privat dan jangan hapus data situs, ID bisa berubah.</p>
    <p class="mono" id="aktivasiId" style="background:var(--kertas);border:1px solid var(--garis);border-radius:8px;padding:10px"></p>
-   <div class="aksi" style="margin:0 0 16px"><button type="button" id="btnSalinId">Salin ID instalasi</button></div>
+   <div class="aksi" style="margin:0 0 16px"><button type="button" id="btnSalinId">Salin ID instalasi</button><a class="btn" id="tautanKirimIdWa" href="https://wa.me/6287787255806?text=Halo%20Siswa%20Telatan%2C%20saya%20mau%20bertanya%20soal%20DewantoroLABS." target="_blank" rel="noopener">Kirim ID ke WhatsApp penjual</a></div><p class="ket">Penjual: <b>Siswa Telatan</b>, WhatsApp +62 877-8725-5806.</p>
    <label for="kodeAktivasi"><b>Kode aktivasi dari penjual</b></label>
    <textarea class="kode" id="kodeAktivasi" placeholder="Tempel kode TS1.… di sini"></textarea>
    <div class="aksi"><button type="button" class="utama" id="btnAktifkan">Aktifkan</button><button type="button" id="btnTempelKode">Tempel kode</button><span class="pesan" id="pesanAktivasi" aria-live="polite"></span></div>
@@ -257,7 +257,7 @@ textarea.kode{min-height:96px}
   </section>
   <section class="blok"><h3>Siapa bertanggung jawab?</h3>
    <p class="ket">Sekolah atau pembeli yang mengisi data bertanggung jawab atas izin dan ketepatan data yang dimasukkan, termasuk persetujuan orang tua/wali bila diperlukan. Penjual hanya menerima keterangan yang Anda kirim saat membeli dan aktivasi, misalnya nama lisensi dan kode perangkat. Jangan kirim file berisi data siswa untuk urusan aktivasi; tombol Minta Bantuan Aktivasi di halaman aktivasi sudah menyiapkan teks yang aman dikirim.</p>
-   <p class="ket">Ada keluhan atau pertanyaan soal privasi? Hubungi penjual lewat WhatsApp di nomor yang diumumkan penjual di kanal tempat Anda menemukan aplikasi ini.</p>
+   <p class="ket">Ada keluhan atau pertanyaan soal privasi? Hubungi penjual <b>Siswa Telatan</b> lewat WhatsApp <a href="https://wa.me/6287787255806?text=Halo%20Siswa%20Telatan%2C%20saya%20mau%20bertanya%20soal%20DewantoroLABS." target="_blank" rel="noopener">+62 877-8725-5806</a>.</p>
   </section>
  </div></section>
 </main>
@@ -2553,9 +2553,11 @@ function pasangBantuanAktivasi(){
   if(!btn||btn.dataset.terpasang)return;btn.dataset.terpasang="1";
   btn.addEventListener("click",function(){
     kotak.value=teksBantuanAktivasi();kotak.classList.remove("sembunyi");kotak.focus();kotak.select();
+    var tautanBantuan=$("tautanBantuanWa");
+    if(tautanBantuan)tautanBantuan.href="https://wa.me/6287787255806?text="+encodeURIComponent(kotak.value);
     var pesan=$("pesanAktivasi");
     salinTeksAktivasi(kotak.value,function(){
-      pesan.textContent="Teks bantuan disalin. Tempel ke WhatsApp penjual.";
+      pesan.textContent="Teks bantuan disalin. Kirim lewat tombol WhatsApp di samping, atau tempel ke chat penjual (Siswa Telatan, +62 877-8725-5806).";
       pesan.className="pesan ok";
     },function(){
       pesan.textContent="Teks bantuan tampil di kotak dan sudah ditandai. Salin lalu kirim ke penjual.";
@@ -2855,10 +2857,10 @@ function kunciShell(){
     "<section class=\"blok\"><p>Status: <b>MODE GRATIS</b> — hanya lihat data contoh.</p>"+
     "<ol class=\"alur\">"+
     "<li><b>Pilih paket.</b> Paket Guru Rp300.000 promo (2 perangkat) atau Paket Sekolah Rp600.000 (5 perangkat), sekali bayar.</li>"+
-    "<li><b>Hubungi penjual</b> lewat WhatsApp di nomor yang diumumkan di kanal tempat Anda menemukan demo ini, lalu bayar sesuai petunjuk penjual.</li>"+
+    "<li><b>Hubungi penjual Siswa Telatan</b> lewat WhatsApp +62 877-8725-5806 dengan tombol di bawah (pesan sudah terisi paket dan harga), lalu bayar sesuai petunjuk penjual di chat itu.</li>"+
     "<li><b>Terima file versi berbayar</b> beserta panduan aktivasi dan panduan mulai 15 menit.</li>"+
     "<li><b>Aktifkan di file itu:</b> salin ID instalasi yang tampil di sana, kirim ke penjual, tempel kode balasannya. ID dan kode dari demo ini tidak dipakai.</li></ol>"+
-    "<div class=\"aksi\"><a class=\"btn utama\" href=\"#/beranda\">Kembali mencoba demo</a></div></section></div>";
+    "<div class=\"aksi\"><a class=\"btn utama\" href=\"https://wa.me/6287787255806?text=Halo%20Siswa%20Telatan%2C%20saya%20mau%20beli%20DewantoroLABS%20Paket%20Guru%20Rp300.000%20%28promo%2C%202%20perangkat%29.%20Nama%20lisensi%3A%20...%20Mohon%20info%20pembayaran%20dan%20pengiriman%20filenya.\" target=\"_blank\" rel=\"noopener\">Beli Paket Guru Rp300.000 via WhatsApp</a><a class=\"btn\" href=\"https://wa.me/6287787255806?text=Halo%20Siswa%20Telatan%2C%20saya%20mau%20beli%20DewantoroLABS%20Paket%20Sekolah%20Rp600.000%20%285%20perangkat%20terdaftar%2C%20satu%20sekolah%29.%20Nama%20sekolah%2Flisensi%3A%20...%20Mohon%20info%20pembayaran%20dan%20pengiriman%20filenya.\" target=\"_blank\" rel=\"noopener\">Beli Paket Sekolah Rp600.000 via WhatsApp</a><a class=\"btn\" href=\"#/beranda\">Kembali mencoba demo</a></div></section></div>";
   }
   gateAktif=false;gateNama=null;
   var bar=$("toolBar");
