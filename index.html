@@ -1,51 +1,77 @@
 <!doctype html>
 <html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Tools Administrasi Sekolah: Demo</title>
+<title>Tools Administrasi Sekolah: 11 Tool dalam Satu File</title>
+<meta name="description" content="Sebelas tool administrasi sekolah dalam satu file HTML offline: perangkat pembelajaran, absensi, TU, dana BOS, sarpras, waka kurikulum, kepala sekolah, wali kelas, perpustakaan, laboratorium, tabungan. Mode demo bisa dicoba dulu.">
 <style>
 *{box-sizing:border-box}
-:root{--kertas:#f7f4ec;--kartu:#fffdf8;--tinta:#1c2430;--tinta-2:#55606e;--garis:#ddd5c2;--garis-kuat:#b9ae94;--fokus:#b45309}
+:root{--kertas:#f7f4ec;--kartu:#fffdf8;--tinta:#1c2430;--tinta-2:#55606e;--garis:#ddd5c2;--garis-kuat:#b9ae94;--fokus:#b45309;--aksen:#b45309}
 body{margin:0;background:var(--kertas);color:var(--tinta);font:15px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif}
-header{background:var(--tinta);color:#f3efe3;padding:38px 20px 30px;border-bottom:4px solid #b45309}
+header{background:var(--tinta);color:#f3efe3;padding:38px 20px 30px;border-bottom:4px solid var(--aksen)}
 header .in{max-width:980px;margin:0 auto}
 header h1{font-family:Georgia,"Times New Roman",serif;font-weight:600;font-size:clamp(28px,5vw,40px);margin:0 0 10px}
 header p{margin:0;max-width:68ch;color:#d8d2bf;font-size:15.5px}
 main{max-width:980px;margin:0 auto;padding:28px 20px 10px;display:grid;grid-template-columns:1fr 1fr;gap:16px}
-a.card{display:block;background:var(--kartu);border:1px solid var(--garis);border-top:3px solid var(--a,#24507a);border-radius:10px;padding:18px 20px;text-decoration:none;color:inherit;min-height:44px}
-a.card:hover{border-color:var(--garis-kuat);background:#fff}
-a.card:focus-visible{outline:3px solid var(--fokus);outline-offset:2px}
-a.card b{font-family:Georgia,"Times New Roman",serif;font-weight:600;font-size:19px;color:var(--tinta)}
-a.card p{margin:7px 0 0;font-size:14px;line-height:1.6;color:var(--tinta-2)}
+.hero{grid-column:1/-1;background:var(--kartu);border:1px solid var(--garis);border-top:3px solid var(--aksen);border-radius:10px;padding:20px 22px}
+.hero h2{font-family:Georgia,"Times New Roman",serif;font-weight:600;font-size:22px;margin:0 0 8px}
+.hero p{margin:0 0 14px;font-size:14.5px;line-height:1.65;color:var(--tinta-2)}
+.harga{font-size:17px;margin:0 0 16px}
+.harga s{color:var(--tinta-2)}
+.harga b{font-size:24px;color:var(--aksen)}
+.harga span{font-size:13.5px;color:var(--tinta-2)}
+.btn{display:inline-block;background:var(--aksen);color:#fffdf8;text-decoration:none;font-weight:600;padding:12px 22px;border-radius:8px;min-height:44px;margin:0 10px 8px 0}
+.btn.alt{background:transparent;color:var(--aksen);border:1.5px solid var(--aksen)}
+.btn:focus-visible{outline:3px solid var(--fokus);outline-offset:2px}
+.fitur{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.fitur div{background:var(--kartu);border:1px solid var(--garis);border-radius:10px;padding:14px 18px;font-size:14px;line-height:1.6;color:var(--tinta-2)}
+.fitur b{display:block;font-family:Georgia,"Times New Roman",serif;font-weight:600;font-size:16px;color:var(--tinta);margin-bottom:4px}
+h2.judul{grid-column:1/-1;font-family:Georgia,"Times New Roman",serif;font-weight:600;font-size:22px;margin:10px 0 0}
+.card{background:var(--kartu);border:1px solid var(--garis);border-top:3px solid var(--a,#24507a);border-radius:10px;padding:18px 20px}
+.card b{font-family:Georgia,"Times New Roman",serif;font-weight:600;font-size:19px;color:var(--tinta)}
+.card p{margin:7px 0 0;font-size:14px;line-height:1.6;color:var(--tinta-2)}
 .note{grid-column:1/-1;background:#fbf6e3;border:1px dashed var(--garis-kuat);border-radius:8px;padding:14px 18px;font-size:14px;line-height:1.65}
 footer{max-width:980px;margin:0 auto;padding:14px 20px 34px;font-size:13px;color:var(--tinta-2)}
-@media(max-width:680px){main{grid-template-columns:1fr;padding:20px 14px 6px}header{padding:28px 16px 24px}}
-@media(prefers-color-scheme:dark){:root{--kertas:#171a16;--kartu:#20241f;--tinta:#e9e4d3;--tinta-2:#b6b09c;--garis:#3a3f36;--garis-kuat:#5c6257;--fokus:#e8a33d}header{background:#101208}a.card:hover{background:#262b24}.note{background:#2a2718}}
+@media(max-width:680px){main{grid-template-columns:1fr;padding:20px 14px 6px}header{padding:28px 16px 24px}.fitur{grid-template-columns:1fr}.btn{display:block;text-align:center;margin-right:0}}
+@media(prefers-color-scheme:dark){:root{--kertas:#171a16;--kartu:#20241f;--tinta:#e9e4d3;--tinta-2:#b6b09c;--garis:#3a3f36;--garis-kuat:#5c6257;--fokus:#e8a33d;--aksen:#e8a33d}header{background:#101208}.btn{color:#171a16}.btn.alt{color:var(--aksen)}.note{background:#2a2718}}
 </style></head><body>
 <header><div class="in"><h1>Tools Administrasi Sekolah</h1>
-<p>Sepuluh tool administrasi sekolah dalam satu paket. Data tersimpan di browser perangkat ini saja, tidak ada server, dokumennya siap cetak F4, dan data bisa diimpor dari file XLSX/CSV (termasuk ekspor Dapodik) dengan pratinjau pemetaan kolom.</p></div></header>
+<p>Sebelas tool administrasi sekolah terintegrasi dalam <b>satu file</b> HTML. Berjalan offline tanpa internet dan tanpa server: data tersimpan di perangkat Anda sendiri, dokumen siap cetak F4, dan data bisa diimpor dari file XLSX/CSV (termasuk ekspor Dapodik) dengan pratinjau pemetaan kolom.</p></div></header>
 <main>
-<a class="card" href="tools-sekolah-all-in-one.html" style="--a:#b45309;grid-column:1/-1"><b>Semua Tool dalam Satu File (All-in-One)</b>
-<p>Sembilan tool tertanam dalam satu file HTML (848 KB) plus tautan Laporan Dana BOS. Cukup unduh/buka file ini, pilih tool dari menu, dan semua berjalan offline tanpa internet. Sarpras belum termasuk di versi satu-file ini.</p></a>
-<a class="card" href="perangkat-pembelajaran.html" style="--a:#9a3b26"><b>1. Perangkat Pembelajaran</b>
-<p>Master Tujuan Pembelajaran + JP + KKTP, kalender hari efektif, Program Tahunan &amp; Program Semester otomatis, generator Modul Ajar, jurnal mengajar, analisis hasil belajar.</p></a>
-<a class="card" href="absensi.html" style="--a:#1e6b4a"><b>2. Absensi Guru &amp; Siswa</b>
-<p>Grid absensi siswa dan guru/pegawai, rekap S/I/A otomatis, jurnal kelas, generator surat izin dan keterangan sakit, cetak F4 landscape.</p></a>
-<a class="card" href="administrasi-tu.html" style="--a:#24507a"><b>3. Administrasi Sekolah / Tata Usaha</b>
-<p>Register siswa, agenda surat masuk/keluar dengan nomor otomatis, generator surat keterangan aktif/pindah/tugas, register mutasi, rekap TU.</p></a>
-<a class="card" href="https://envystilllearning.github.io/spj-bosp-demo/" style="--a:#7a5a10"><b>4. Laporan Dana BOS (SPJ BOSP)</b>
-<p>Import BKU ARKAS, Buku Kas Umum dan buku pembantu, K7/K7A, SPTJM, BKP, surat lampiran SPJ; laporan bulanan sampai tahunan siap cetak F4.</p></a>
-<a class="card" href="waka-kurikulum.html" style="--a:#6b3a5b"><b>6. Administrasi Waka Kurikulum</b>
-<p>Master guru/mapel/rombel, pembagian tugas mengajar, rekap beban JP dengan ekuivalensi konfigurabel, deteksi bentrok jadwal guru/rombel, generator SK pembagian tugas cetak F4. Pendamping Dapodik, bukan pengganti.</p></a>
-<a class="card" href="kepala-sekolah.html" style="--a:#7a5a10"><b>7. Administrasi Kepala Sekolah</b>
-<p>RKJM/RKT dengan rekap progres, supervisi guru aspek &amp; skala konfigurabel, indeks bukti akreditasi/PKKS, agenda rapat &amp; notulen, cetak F4. Pendamping administrasi, bukan pengganti platform resmi.</p></a>
-<a class="card" href="wali-kelas.html" style="--a:#14666b"><b>8. Administrasi Wali Kelas</b>
-<p>Data rombel, rekap kehadiran S/I/A, leger nilai, catatan wali kelas dan kunjungan rumah, kokurikuler/ekstrakurikuler, cetak F4. Pendamping e-Rapor, bukan pengganti.</p></a>
-<a class="card" href="perpustakaan.html" style="--a:#7a2e35"><b>9. Administrasi Perpustakaan</b>
-<p>Katalog judul terpisah dari eksemplar berkode unik, anggota, sirkulasi pinjam/kembali/perpanjang dengan durasi &amp; denda konfigurabel, label eksemplar dan kartu anggota cetak, rekap sirkulasi F4. Pendamping sederhana, bukan pengganti SLiMS.</p></a>
-<a class="card" href="laboratorium.html" style="--a:#4f621c"><b>10. Administrasi Laboratorium</b>
-<p>Inventaris alat &amp; bahan, kartu stok dari transaksi (stok akhir dihitung, alarm stok minimum), peminjaman alat, jadwal praktikum anti-bentrok, jurnal, rekap F4. Pendamping operasional lab, bukan pengganti inventaris sarpras.</p></a>
-<a class="card" href="tabungan.html" style="--a:#166534"><b>11. Tabungan Siswa</b>
-<p>Setoran dan penarikan per siswa, saldo otomatis, rekap kelas, cetak kartu tabungan dan berita acara serah terima.</p></a>
-<div class="note"><b>Catatan:</b> semua demo berisi DATA CONTOH yang bisa diganti dengan data sekolah Anda. Format dokumen mengikuti praktik umum administrasi sekolah (GENERIK-WAJAR) dan dapat disesuaikan. Data yang Anda masukkan tidak dikirim ke server mana pun; tersimpan hanya di browser perangkat ini. Gunakan fitur backup JSON di tiap tool untuk memindahkan data.</div>
+<section class="hero">
+<h2>Coba Dulu dalam Mode Demo</h2>
+<p>Unduh satu file all-in-one (±1,2 MB), buka di browser, dan semua 11 tool langsung bisa dicoba dalam mode demo (ada watermark DEMO). Profil sekolah dan data master dipakai bersama antar-tool, dan backup gabungan membackup semuanya sekaligus — tiga fitur penghubung itu terbuka sesudah aktivasi kode akses.</p>
+<p class="harga">Harga promo <s>Rp450.000</s> <b>Rp300.000</b> <span>— sekali bayar, kode akses untuk 2 perangkat atas nama pembeli, aktivasi sekali lalu offline penuh.</span></p>
+<a class="btn" href="tools-sekolah-all-in-one.html">Buka Demo All-in-One</a>
+<a class="btn alt" href="tools-sekolah-all-in-one.html" download>Unduh File-nya</a>
+</section>
+<div class="fitur">
+<div><b>Satu file, offline</b>Tidak perlu instal, tidak perlu internet sesudah file terunduh. Jalan di browser laptop maupun HP.</div>
+<div><b>Profil &amp; data master bersama</b>Profil sekolah, data siswa/guru/rombel diimpor sekali (XLSX/CSV Dapodik) lalu dipakai semua tool.</div>
+<div><b>Backup gabungan</b>Satu file backup JSON untuk seluruh 11 tool — pindah perangkat atau arsip semester jadi sekali klik.</div>
+</div>
+<h2 class="judul">Isi Paket: 11 Tool</h2>
+<div class="card" style="--a:#9a3b26"><b>1. Perangkat Pembelajaran</b>
+<p>Master Tujuan Pembelajaran + JP + KKTP, kalender hari efektif, Program Tahunan &amp; Program Semester otomatis, generator Modul Ajar, jurnal mengajar, analisis hasil belajar.</p></div>
+<div class="card" style="--a:#1e6b4a"><b>2. Absensi Guru &amp; Siswa</b>
+<p>Grid absensi siswa dan guru/pegawai, rekap S/I/A otomatis, jurnal kelas, generator surat izin dan keterangan sakit, cetak F4 landscape.</p></div>
+<div class="card" style="--a:#24507a"><b>3. Administrasi TU</b>
+<p>Register siswa, agenda surat masuk/keluar dengan nomor otomatis, generator surat keterangan aktif/pindah/tugas, register mutasi, rekap TU.</p></div>
+<div class="card" style="--a:#7a5a10"><b>4. Laporan Dana BOS</b>
+<p>Import BKU ARKAS, Buku Kas Umum dan buku pembantu, K7/K7A, SPTJM, BKP, surat lampiran SPJ; laporan bulanan sampai tahunan siap cetak F4.</p></div>
+<div class="card" style="--a:#8a5a2b"><b>5. Sarpras</b>
+<p>Inventaris aset dan data ruang, peminjaman aset, pemeliharaan/perbaikan, laporan dan cetak F4.</p></div>
+<div class="card" style="--a:#6b3a5b"><b>6. Waka Kurikulum</b>
+<p>Master guru/mapel/rombel, pembagian tugas mengajar, rekap beban JP dengan ekuivalensi konfigurabel, deteksi bentrok jadwal guru/rombel, generator SK pembagian tugas cetak F4.</p></div>
+<div class="card" style="--a:#7a5a10"><b>7. Kepala Sekolah</b>
+<p>RKJM/RKT dengan rekap progres, supervisi guru aspek &amp; skala konfigurabel, indeks bukti akreditasi/PKKS, agenda rapat &amp; notulen, cetak F4.</p></div>
+<div class="card" style="--a:#14666b"><b>8. Wali Kelas</b>
+<p>Data rombel, rekap kehadiran S/I/A, leger nilai, catatan wali kelas dan kunjungan rumah, kokurikuler/ekstrakurikuler, cetak F4.</p></div>
+<div class="card" style="--a:#7a2e35"><b>9. Perpustakaan</b>
+<p>Katalog judul terpisah dari eksemplar berkode unik, anggota, sirkulasi pinjam/kembali/perpanjang dengan durasi &amp; denda konfigurabel, label eksemplar dan kartu anggota cetak, rekap sirkulasi F4.</p></div>
+<div class="card" style="--a:#4f621c"><b>10. Laboratorium</b>
+<p>Inventaris alat &amp; bahan, kartu stok dari transaksi (stok akhir dihitung, alarm stok minimum), peminjaman alat, jadwal praktikum anti-bentrok, jurnal, rekap F4.</p></div>
+<div class="card" style="--a:#166534"><b>11. Tabungan Siswa</b>
+<p>Setoran dan penarikan per siswa, saldo otomatis, rekap kelas, cetak kartu tabungan dan berita acara serah terima.</p></div>
+<div class="note"><b>Catatan jujur:</b> demo berisi DATA CONTOH yang bisa diganti dengan data sekolah Anda. Format dokumen mengikuti praktik umum administrasi sekolah (generik-wajar) dan dapat disesuaikan; paket ini <b>pendamping</b> kerja administrasi, <b>bukan pengganti</b> Dapodik, e-Rapor, ARKAS, atau platform resmi lainnya. Data yang Anda masukkan tidak dikirim ke server mana pun — tersimpan hanya di browser perangkat Anda sendiri, jadi rajinlah membuat backup gabungan sesudah aktivasi.</div>
 </main>
-<footer>Tool lain dalam rangkaian ini (Sarpras) menyusul.</footer>
+<footer>Mode demo: semua tool bisa dicoba, watermark DEMO tampil, dan edit profil bersama / impor data master / backup gabungan terkunci. Aktivasi kode akses (2 perangkat, atas nama pembeli) membuka semuanya dan menghilangkan watermark.</footer>
 </body></html>

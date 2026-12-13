@@ -1,24 +1,61 @@
-# Tools Administrasi Sekolah — Demo
+# Tools Administrasi Sekolah — Paket All-in-One (Demo Terbatas)
 
-Kumpulan tool administrasi sekolah Indonesia. Setiap tool satu file HTML mandiri: data tersimpan lokal di browser (localStorage), tanpa server, dokumen siap cetak F4 (215×330 mm).
+Sebelas tool administrasi sekolah terintegrasi dalam **satu file HTML** mandiri:
+data tersimpan lokal di browser perangkat sendiri (localStorage), tanpa server,
+berjalan offline, dokumen siap cetak F4 (215×330 mm).
 
-**Versi all-in-one:** `tools-sekolah-all-in-one.html` (848.069 byte) — sembilan tool tertanam dalam satu file plus tautan Laporan Dana BOS; buka file itu saja, pilih tool dari menu, berjalan offline. Sarpras belum termasuk di versi satu-file ini.
+## Isi paket
 
-**Import data:** tool mendukung import XLSX/CSV dengan deteksi baris header, pemetaan alias nama kolom, dan pratinjau sebelum simpan — termasuk preset ekspor Dapodik (Daftar PD/GTK) dan SLiMS untuk Perpustakaan. Kolom sensitif (NIK, data orang tua) tidak disimpan. File `.xls` lama tidak didukung; simpan sebagai `.xlsx` atau CSV.
+| File | Isi |
+|---|---|
+| `index.html` | Etalase paket: daftar 11 tool, harga, dan tombol buka/unduh demo |
+| `tools-sekolah-all-in-one.html` | Aplikasi all-in-one (±1,2 MB): 11 tool + gate kode akses |
+| `README.md` | Dokumen ini |
 
-| No | Tool | File | Isi |
-|---|---|---|---|
-| 1 | Perangkat Pembelajaran | `perangkat-pembelajaran.html` | TP/JP/KKTP, Prota/Promes otomatis, Modul Ajar, jurnal, analisis hasil belajar |
-| 2 | Absensi Guru & Siswa | `absensi.html` | Grid absensi, rekap S/I/A, jurnal kelas, surat izin/sakit |
-| 3 | Administrasi TU | `administrasi-tu.html` | Register siswa, agenda surat, generator surat, mutasi, rekap |
-| 4 | Laporan Dana BOS (SPJ BOSP) | tautan eksternal | Demo terpisah: https://envystilllearning.github.io/spj-bosp-demo/ |
-| 6 | Waka Kurikulum | `waka-kurikulum.html` | Master guru/mapel/rombel, pembagian tugas, beban JP konfigurabel, deteksi bentrok, SK pembagian tugas |
-| 7 | Kepala Sekolah | `kepala-sekolah.html` | RKJM/RKT, supervisi guru konfigurabel, indeks bukti akreditasi/PKKS, rapat & notulen |
-| 8 | Wali Kelas | `wali-kelas.html` | Rombel, rekap kehadiran S/I/A, leger nilai, catatan wali/kunjungan rumah, kokurikuler |
-| 9 | Perpustakaan | `perpustakaan.html` | Katalog judul ≠ eksemplar, anggota, sirkulasi pinjam/kembali/perpanjang, denda konfigurabel, label & kartu anggota |
-| 10 | Laboratorium | `laboratorium.html` | Inventaris alat & bahan, kartu stok dari transaksi, alarm stok minimum, peminjaman alat, jadwal anti-bentrok, jurnal |
-| 11 | Tabungan Siswa | `tabungan.html` | Setor/tarik, saldo, rekap kelas, kartu tabungan, BA serah terima |
+Sebelas tool di dalam all-in-one: Perangkat Pembelajaran, Absensi Guru & Siswa,
+Administrasi TU, Laporan Dana BOS, Sarpras, Waka Kurikulum, Kepala Sekolah,
+Wali Kelas, Perpustakaan, Laboratorium, dan Tabungan Siswa. Profil sekolah dan
+data master (siswa/guru/rombel) dipakai bersama antar-tool; impor data master
+dari XLSX/CSV (termasuk ekspor Dapodik) dengan pratinjau pemetaan kolom; backup
+gabungan satu file JSON untuk seluruh tool.
 
-Nomor 5 (Sarpras) menyusul di halaman demo ini; aplikasinya sudah dibangun terpisah (v4), bukan versi satu-file di paket ini.
+## Cara buka
 
-Semua demo berisi DATA CONTOH. Format dokumen GENERIK-WAJAR (praktik umum), bisa disesuaikan sekolah. Backup/restore JSON tersedia di tiap tool.
+Buka `index.html` lalu klik **Buka Demo All-in-One**, atau buka langsung
+`tools-sekolah-all-in-one.html` di browser (laptop/HP). Tidak perlu instal dan
+tidak perlu internet sesudah file ada di perangkat.
+
+## Mode demo vs aktivasi
+
+- **Mode demo (gratis, tanpa kode):** semua 11 tool bisa dicoba dengan data
+  contoh, ada watermark DEMO. Yang terkunci: edit profil bersama, impor data
+  master, dan backup/restore gabungan.
+- **Aktivasi:** kode akses diterbitkan penjual atas nama pembeli untuk
+  **2 perangkat**. Aktivasi sekali per perangkat, sesudah itu aplikasi berjalan
+  offline penuh, watermark hilang, dan ketiga fitur penghubung di atas terbuka.
+
+## Harga
+
+Promo **Rp300.000** (coret Rp450.000), sekali bayar — bukan langganan.
+
+## Batas jujur
+
+- Demo berisi **DATA CONTOH**; ganti dengan data sekolah Anda sendiri.
+- Format dokumen mengikuti praktik umum administrasi sekolah
+  (**generik-wajar**) dan dapat disesuaikan. Paket ini **pendamping** kerja
+  administrasi, **bukan pengganti** Dapodik, e-Rapor, ARKAS, SLiMS, atau
+  platform resmi lainnya.
+- Data tersimpan hanya di browser perangkat sendiri dan tidak dikirim ke
+  server mana pun. Konsekuensinya: menghapus data browser / ganti perangkat
+  tanpa backup berarti data hilang — gunakan backup gabungan sesudah aktivasi.
+- Kolom sensitif (NIK, data orang tua) tidak disimpan saat impor. File `.xls`
+  lama tidak didukung; simpan sebagai `.xlsx` atau CSV.
+
+## Catatan publish (internal)
+
+Paket ini **belum diupload ke mana pun**. Publish berikutnya ke GitHub Pages
+membutuhkan kode 2FA GitHub segar dari user (authenticator), dan repo demo lama
+(`envystilllearning/tools-sekolah-demo`) saat ini berisi versi gratis lengkap
+(10 tool satuan + all-in-one lama tanpa gate). Keputusan user: isi repo lama
+diganti paket demo terbatas ini — etalase + all-in-one bergate saja, tanpa file
+tool satuan — supaya versi lengkap tidak lagi gratis publik sebelum jualan.
