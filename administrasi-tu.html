@@ -5,27 +5,387 @@
 *{box-sizing:border-box}body{margin:0;background:#f3f6fa;color:#172033;font:14px Arial,Helvetica,sans-serif}.top{background:#0b4d82;color:#fff;padding:18px max(16px,calc((100% - 1180px)/2))}.top h1{font-size:23px;margin:0 0 5px}.top p{margin:0;opacity:.9}.app{max-width:1180px;margin:auto;padding:16px}.notice,.example{padding:10px 12px;border-radius:7px;margin:12px 0;font-size:13px}.notice{background:#fff8df;border:1px solid #e9c65b}.example{background:#fff0ee;border:1px solid #d65a4a}.card{background:#fff;border:1px solid #d7e0ea;border-radius:9px;padding:15px;margin:13px 0;box-shadow:0 1px 2px #1231}.card h2{font-size:17px;color:#0b4d82;margin:0 0 10px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}.wide{grid-column:1/-1}label{display:block;font-size:12px;color:#475569;margin:3px 0}input,select,textarea{width:100%;padding:8px;border:1px solid #b8c7d8;border-radius:5px;background:#fff;font:inherit}textarea{resize:vertical}button{padding:8px 11px;margin:4px 5px 4px 0;border:1px solid #8aa7c1;border-radius:5px;background:#fff;color:#17324c;font:inherit;cursor:pointer}button.primary{background:#0b4d82;border-color:#0b4d82;color:#fff}button.danger{color:#9b1c1c;border-color:#dca5a5}.tabs{display:flex;overflow:auto;gap:3px;background:#dce8f3;padding:6px;border-radius:7px}.tabs button{margin:0;white-space:nowrap;border:0;background:transparent}.tabs button.active{background:#0b4d82;color:#fff}.panel{display:none}.panel.active{display:block}.wrap{overflow:auto;border:1px solid #d4dce5;border-radius:5px}table{width:100%;border-collapse:collapse;background:#fff;font-size:12px}th,td{border:1px solid #aebdcc;padding:6px;vertical-align:top}th{background:#e5eef6;text-align:center;color:#17324c}td.num{text-align:right;font-variant-numeric:tabular-nums}.small{font-size:12px;color:#526476}.muted{color:#64748b}.pill{display:inline-block;border-radius:999px;background:#dcebf9;color:#0b4d82;padding:2px 7px;font-size:11px}.summary{display:flex;gap:10px;flex-wrap:wrap}.summary div{border-left:4px solid #0b4d82;background:#eef5fb;padding:9px 12px;min-width:130px}.summary b{font-size:18px;display:block}.action{white-space:nowrap}.print{display:none}.void{text-decoration:line-through;color:#8b1e1e}.status-aktif{color:#146c37;font-weight:bold}.status-pindah,.status-lulus{color:#7c3d00;font-weight:bold}
 @media(max-width:560px){.app{padding:10px}.top{padding:14px}.grid{grid-template-columns:1fr}.tabs{position:sticky;top:0;z-index:2;border-radius:0}.card{padding:11px}}
 @media print{body{background:#fff;color:#000;font-size:10pt}.top,.no-print{display:none!important}.app{padding:0;max-width:none}.print{display:block}.print .sheet{page-break-after:always}.print .sheet:last-child{page-break-after:auto}@page land{size:330mm 215mm;margin:10mm}@page port{size:215mm 330mm;margin:13mm}.land{page:land}.port{page:port}.kop{text-align:center;border-bottom:3px double #000;padding-bottom:4px;margin-bottom:5px}.kop b{display:block;font-size:14pt;text-transform:uppercase}.judul{text-align:center;text-transform:uppercase;font-size:13pt;margin:7px 0}.meta{margin:4px 0 7px}.label-example{text-align:center;font-weight:bold;border:1px solid #000;padding:2px;margin-bottom:5px}table{font-size:8.5pt;table-layout:fixed}th,td{border-color:#000;padding:3px;overflow-wrap:anywhere}thead{display:table-header-group}tr{break-inside:avoid}.narrative{font-size:10.5pt;line-height:1.5;text-align:justify}.ttd{display:flex;justify-content:space-between;gap:30px;margin-top:12px;break-inside:avoid;font-size:10pt}.ttd>div{min-width:205px}.space{height:43px}.land table{font-size:8pt}.land .ttd{margin-top:8px}.land .space{height:30px}}
-</style></head><body>
-<header class="top"><h1>Administrasi Sekolah / Tata Usaha</h1><p>Register siswa, mutasi, agenda surat, dan generator surat — berjalan lokal/offline</p></header>
+</style><style id="desain-sistem">:root{--aksen-tool:#24507a}@media screen and (prefers-color-scheme:dark){:root{--aksen-tool:#8fb8dd}}
+/* ===== Sistem visual Tools Sekolah: buku register =====
+   Kertas hangat, tinta pekat, judul serif dokumen, aksen tinta stempel per tool.
+   Hanya layar (@media screen). Cetak F4 tidak disentuh blok ini. */
+@media screen{
+:root{--kertas:#f7f4ec;--kartu:#fffdf8;--tinta:#1c2430;--tinta-2:#55606e;--garis:#ddd5c2;--garis-kuat:#b9ae94;--aksen:var(--aksen-tool,#24507a);--aksen-lembut:#ece7d8;--fokus:#b45309;--bahaya:#9b1c1c;--baik:#1e6b4a}
+body{background:var(--kertas)!important;color:var(--tinta);font:15px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;margin:0}
+.top,body>header{background:var(--tinta)!important;color:#f3efe3!important;padding:26px max(20px,calc((100% - 1180px)/2)) 22px;border-bottom:4px solid var(--aksen)}
+.top h1,body>header h1{font-family:Georgia,"Times New Roman",serif;font-weight:600;font-size:clamp(24px,4vw,34px);letter-spacing:.2px;margin:0 0 6px;color:#f3efe3}
+.top p,body>header p{margin:0;max-width:72ch;font-size:14.5px;line-height:1.6;color:#d8d2bf;opacity:1}
+.top b,body>header b{color:#fff}
+.app,main{max-width:1180px;margin:0 auto;padding:22px 20px 40px}
+body>.noPrint{max-width:1180px;margin:0 auto;padding:26px 20px 40px}
+body>.noPrint>h1{font-family:Georgia,"Times New Roman",serif;font-weight:600;font-size:clamp(24px,4vw,34px);margin:0 0 6px}
+.card,section.card,main>section{background:var(--kartu)!important;border:1px solid var(--garis)!important;border-radius:10px;padding:20px 22px;margin:0 0 18px;box-shadow:0 1px 0 rgba(28,36,48,.05)}
+.card h2,main>section>h2,h2{font-family:Georgia,"Times New Roman",serif;font-weight:600;font-size:20px;color:var(--tinta)!important;margin:0 0 14px;padding-bottom:9px;border-bottom:2px solid var(--aksen)}
+.card h3,h3{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--aksen)!important;margin:20px 0 9px}
+p{line-height:1.6}
+.small,.hint{font-size:13px;color:var(--tinta-2)!important;line-height:1.6}
+label{font-size:13px;font-weight:600;color:var(--tinta)!important;display:block;margin:0 0 5px}
+input,select,textarea{width:100%;min-height:44px;padding:10px 12px;border:1px solid var(--garis-kuat);border-radius:7px;background:#fff;color:var(--tinta);font:inherit;font-size:15px}
+textarea{min-height:76px}
+input:focus,select:focus,textarea:focus{border-color:var(--aksen);outline:3px solid rgba(180,83,9,.35);outline-offset:1px}
+button{min-height:44px;padding:10px 16px;margin:6px 8px 6px 0;border:1px solid var(--garis-kuat);border-radius:7px;background:#fff;color:var(--tinta);font:inherit;font-size:14.5px;font-weight:600;cursor:pointer;transition:background .12s,border-color .12s}
+button:hover{border-color:var(--tinta);background:var(--aksen-lembut)}
+button.primary,button.utama{background:var(--aksen)!important;border-color:var(--aksen)!important;color:#fff!important}
+button.primary:hover,button.utama:hover{filter:brightness(1.12)}
+button.danger,button.warn{color:var(--bahaya)!important;border-color:#d8a7a7;background:#fff}
+button.danger:hover,button.warn:hover{background:#fdf0f0;border-color:var(--bahaya)}
+button:disabled{opacity:.45;cursor:not-allowed}
+button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--fokus);outline-offset:2px}
+.tabs{display:flex;gap:2px;overflow-x:auto;background:transparent!important;padding:0!important;border-bottom:2px solid var(--garis-kuat);border-radius:0!important;margin:0 0 18px;scrollbar-width:thin}
+.tabs button{margin:0;border:0;border-bottom:3px solid transparent;border-radius:7px 7px 0 0;background:transparent;color:var(--tinta-2);white-space:nowrap;padding:11px 14px}
+.tabs button:hover{background:var(--aksen-lembut);color:var(--tinta)}
+.tabs button.active{background:transparent!important;color:var(--aksen)!important;border-bottom-color:var(--aksen);font-weight:700}
+nav{display:flex;flex-wrap:wrap;gap:4px 18px;margin:0 0 14px}nav a{color:var(--aksen);font-weight:600;display:inline-flex;align-items:center;min-height:44px}
+.notice,.warn{background:#fbf6e3!important;border:1px dashed var(--garis-kuat)!important;border-radius:8px;padding:13px 16px;margin:0 0 16px;font-size:14px;line-height:1.65}
+.example,.contoh{background:#fdf1ec!important;border:1px dashed #c98a76!important;border-radius:8px;padding:13px 16px;margin:0 0 16px;font-size:14px;line-height:1.65}
+.wrap{overflow-x:auto;border:1px solid var(--garis);border-radius:8px;max-width:100%;background:#fff}
+table{width:100%;border-collapse:collapse;background:#fff;font-size:13.5px}
+th,td{border:0;border-bottom:1px solid var(--garis);padding:9px 10px;vertical-align:top}
+th{background:var(--aksen-lembut)!important;color:var(--tinta)!important;font-size:11.5px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;text-align:left}
+tbody tr:nth-child(even) td{background:#faf7ef}
+tbody tr:hover td{background:#f3eedd}
+td.num,.num{text-align:right;font-variant-numeric:tabular-nums}
+td.ctr{text-align:center}
+.pill{display:inline-block;border:1px solid currentColor;border-radius:4px;background:transparent!important;padding:1px 7px;font-size:11.5px;font-weight:700;letter-spacing:.03em;white-space:nowrap;color:var(--aksen)}
+.pill.bad,.bad{color:var(--bahaya)}
+.pill.ok,.ok{color:var(--baik)}
+.summary,.cards{display:flex;gap:14px;flex-wrap:wrap}
+.summary div,.cards .card{border:0!important;border-top:3px solid var(--aksen)!important;background:transparent!important;box-shadow:none;border-radius:0;padding:10px 4px 4px;min-width:150px;flex:1 1 150px;margin:0}
+.summary b,.cards .card b{font-family:Georgia,"Times New Roman",serif;font-size:28px;font-weight:600;display:block;line-height:1.15;font-variant-numeric:tabular-nums}
+.summary .alert{border-top-color:var(--bahaya)!important;background:transparent!important}
+.grid{gap:14px}
+a{color:var(--aksen)}
+::selection{background:#e8d9ae}
+@media(max-width:640px){
+ .app,main{padding:16px 14px 34px}
+ body>.noPrint{padding:18px 14px 34px}
+ .card,section.card,main>section{padding:16px 15px}
+ .top,body>header{padding:20px 16px 17px}
+ .tabs{position:sticky;top:0;z-index:5;background:var(--kertas)!important}
+ .summary div,.cards .card{min-width:calc(50% - 8px);flex-basis:calc(50% - 8px)}
+ button{padding:10px 13px}
+ th,td{padding:8px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+@media(prefers-color-scheme:dark){
+ :root{--kertas:#171a16;--kartu:#20241f;--tinta:#e9e4d3;--tinta-2:#b6b09c;--garis:#3a3f36;--garis-kuat:#5c6257;--aksen-lembut:#2b2f28;--fokus:#e8a33d;--bahaya:#f0a3a3;--baik:#8fd0ae}
+ .top,body>header{background:#101208!important;border-bottom-color:var(--aksen)}
+ input,select,textarea,button,.wrap,table{background:#262b24;color:var(--tinta)}
+ button.primary,button.utama{color:#171a16!important;font-weight:700}
+ tbody tr:nth-child(even) td{background:#232820}
+ tbody tr:hover td{background:#2c322a}
+ .notice,.warn{background:#2a2718!important}
+ .example,.contoh{background:#2e211c!important}
+ .summary .alert{background:transparent!important}
+ .H{background:#274a33!important}.S{background:#4a3f1c!important}.I{background:#24425e!important}.A{background:#5e2a2a!important}.DL{background:#3d2f4d!important}
+}
+}
+</style>
+</head><body>
+<header class="top"><h1>Administrasi Sekolah / Tata Usaha</h1><p>Register siswa, mutasi, agenda surat, dan generator surat: berjalan lokal/offline</p></header>
 <main class="app no-print"><div class="notice"><b>Format GENERIK-WAJAR.</b> Mengikuti praktik umum dan dapat disesuaikan sekolah; bukan klaim format baku nasional atau pengganti Dapodik. Data tersimpan hanya di browser ini. Data anak bersifat pribadi: backup/export dengan aman.</div><div id="exampleBanner"></div>
 <div class="tabs" id="tabs"><button data-tab="profil">Profil</button><button data-tab="siswa">Register Siswa</button><button data-tab="agenda">Agenda Surat</button><button data-tab="mutasi">Mutasi</button><button data-tab="surat">Generator Surat</button><button data-tab="rekap">Rekap TU</button><button data-tab="backup">Backup</button></div>
 <section class="panel card" id="profil"><h2>Profil Sekolah</h2><div class="grid" id="profileForm"></div><p class="small">Pola nomor surat adalah GENERIK-WAJAR dan dapat diedit. Gunakan <code>{no}</code>, <code>{bulan}</code>, <code>{tahun}</code>, <code>{kode}</code>.</p></section>
 <section class="panel card" id="siswa"><h2>Register Siswa</h2><div class="grid"><div><label>Nama</label><input id="sNama"></div><div><label>NIS</label><input id="sNis"></div><div><label>NISN</label><input id="sNisn"></div><div><label>Kelas / rombel</label><input id="sKelas"></div><div><label>Jenis kelamin</label><select id="sJk"><option>L</option><option>P</option></select></div><div><label>Tanggal lahir</label><input id="sLahir" type="date"></div><div><label>Nama orang tua/wali</label><input id="sOrtu"></div><div><label>Status</label><select id="sStatus"><option value="aktif">Aktif</option><option value="pindah">Pindah</option><option value="lulus">Lulus</option></select></div></div><button class="primary" id="saveSiswa">Simpan Siswa</button><button id="cancelSiswa">Bersihkan Form</button>
-<label>Import CSV tempel — urutan: <code>nama;nis;nisn;kelas;jenis kelamin;tanggal lahir;orang tua/wali;status</code>. Koma juga didukung; header dilewati.</label><textarea id="csvSiswa" rows="3" placeholder="Nama;NIS;NISN;Kelas;L/P;YYYY-MM-DD;Orang Tua;aktif"></textarea><button id="importSiswa">Import CSV (tambahkan)</button><span class="small" id="importInfo"></span>
+<label>Import CSV tempel: urutan: <code>nama;nis;nisn;kelas;jenis kelamin;tanggal lahir;orang tua/wali;status</code>. Koma juga didukung; header dilewati.</label><textarea id="csvSiswa" rows="3" placeholder="Nama;NIS;NISN;Kelas;L/P;YYYY-MM-DD;Orang Tua;aktif"></textarea><button id="importSiswa">Import CSV (tambahkan)</button><span class="small" id="importInfo"></span><label>…atau import file Daftar PD Dapodik (.xlsx/.csv): header by-name: Nama, NIPD→NIS, NISN, Rombel Saat Ini→kelas, JK, Tanggal Lahir, Nama Ayah/Ibu→orang tua; duplikat NISN/NIS dilewati, NIK tidak disimpan. (Tool ini tidak punya register guru, jadi file GTK tidak diimpor.)</label><input id="fileSiswa" type="file" accept=".xlsx,.csv,.tsv,.txt">
 <div class="grid"><div><label>Cari nama/NIS/NISN/kelas</label><input id="cariSiswa" placeholder="ketik untuk mencari"></div><div><label>Filter status</label><select id="filterStatus"><option value="">Semua status</option><option value="aktif">Aktif</option><option value="pindah">Pindah</option><option value="lulus">Lulus</option></select></div></div><div id="studentSummary" class="summary"></div><p><button class="primary" id="printSiswa">Cetak Register F4 Landscape</button><button id="csvRegister">Export CSV Register</button></p><div class="wrap" id="studentTable"></div></section>
-<section class="panel card" id="agenda"><h2>Agenda Surat Masuk & Keluar</h2><p class="small">Nomor agenda otomatis per tahun dan arah. Nomor tidak dipakai ulang; hapus menandai entri VOID. Nomor surat keluar dapat digenerate dari profil.</p><div class="grid"><div><label>Arah</label><select id="aArah"><option value="masuk">Surat Masuk</option><option value="keluar">Surat Keluar</option></select></div><div><label>Tanggal</label><input id="aTanggal" type="date"></div><div><label>Asal / tujuan</label><input id="aPihak"></div><div><label>Perihal</label><input id="aPerihal"></div><div><label>Nomor surat</label><input id="aNomor" placeholder="boleh diisi manual"></div><div><label>Disposisi / keterangan</label><input id="aKet"></div></div><button class="primary" id="saveAgenda">Catat Agenda</button><button id="generateNomor">Isi Nomor Surat Keluar</button><p><button class="primary" id="printAgenda">Cetak Agenda F4 Landscape</button><button id="csvAgenda">Export CSV Agenda</button></p><div class="wrap" id="agendaTable"></div></section>
+<section class="panel card" id="agenda"><h2>Agenda Surat Masuk & Keluar</h2><p class="small">Nomor agenda otomatis per tahun dan arah. Nomor tidak dipakai ulang; hapus menandai entri VOID. Nomor surat keluar dapat digenerate dari profil.</p><div class="grid"><div><label>Arah</label><select id="aArah"><option value="masuk">Surat Masuk</option><option value="keluar">Surat Keluar</option></select></div><div><label>Tanggal</label><input id="aTanggal" type="date"></div><div><label>Asal / tujuan</label><input id="aPihak"></div><div><label>Perihal</label><input id="aPerihal"></div><div><label>Nomor surat</label><input id="aNomor" placeholder="boleh diisi manual"></div><div><label>Disposisi / keterangan</label><input id="aKet"></div></div><button class="primary" id="saveAgenda">Catat Agenda</button><button id="generateNomor">Isi Nomor Surat Keluar</button><div class="grid"><div><label>Import agenda lama (.xlsx/.csv): arah file</label><select id="impAgendaArah"><option value="masuk">Surat Masuk</option><option value="keluar">Surat Keluar</option></select></div><div><label>File agenda (no agenda, tanggal terima/surat, no surat, asal/tujuan, perihal, disposisi/keterangan)</label><input id="fileAgenda" type="file" accept=".xlsx,.csv,.tsv,.txt"></div></div><span class="small" id="impAgendaInfo"></span><p><button class="primary" id="printAgenda">Cetak Agenda F4 Landscape</button><button id="csvAgenda">Export CSV Agenda</button></p><div class="wrap" id="agendaTable"></div></section>
 <section class="panel card" id="mutasi"><h2>Register Mutasi Siswa</h2><p class="small">Mutasi keluar mengubah status siswa menjadi Pindah; mutasi masuk mengubah status menjadi Aktif.</p><div class="grid"><div><label>Siswa</label><select id="mSiswa"></select></div><div><label>Jenis</label><select id="mJenis"><option value="keluar">Keluar</option><option value="masuk">Masuk</option></select></div><div><label>Tanggal</label><input id="mTanggal" type="date"></div><div><label>Asal / tujuan sekolah</label><input id="mSekolah"></div><div><label>Alasan</label><input id="mAlasan"></div><div><label>Nomor surat (opsional)</label><input id="mNomor"></div></div><button class="primary" id="saveMutasi">Catat Mutasi</button><div class="wrap" id="mutationTable"></div></section>
 <section class="panel card" id="surat"><h2>Generator Surat</h2><div class="grid"><div><label>Jenis surat</label><select id="letterType"><option value="aktif">Surat Keterangan Siswa Aktif</option><option value="pindah">Surat Keterangan Pindah / Mutasi</option><option value="tugas">Surat Tugas</option></select></div><div><label>Siswa (untuk aktif/pindah)</label><select id="letterStudent"></select></div><div><label>Nomor surat</label><input id="letterNumber"></div><div><label>Tanggal surat</label><input id="letterDate" type="date"></div><div><label id="taskNameLabel">Nama petugas (untuk surat tugas)</label><input id="taskName" placeholder="Nama yang ditugaskan"></div></div><label>Isi surat / templat (dapat diedit sebelum cetak). Penanda: <code>{nama}</code>, <code>{nis}</code>, <code>{nisn}</code>, <code>{kelas}</code>, <code>{sekolah}</code>, <code>{tujuan}</code>, <code>{petugas}</code>.</label><textarea id="letterText" rows="8"></textarea><button id="fillTemplate">Muat Templat</button><button id="letterGenerateNo">Isi Nomor Otomatis</button><button class="primary" id="printLetter">Pratinjau & Cetak Surat F4 Portrait</button></section>
 <section class="panel card" id="rekap"><h2>Rekap TU</h2><div id="recapSummary" class="summary"></div><h3>Siswa per kelas</h3><div class="wrap" id="recapClass"></div><h3>Mutasi per bulan</h3><div class="wrap" id="recapMutation"></div><h3>Surat masuk/keluar per bulan</h3><div class="wrap" id="recapLetters"></div></section>
 <section class="panel card" id="backup"><h2>Backup, Restore & Data Contoh</h2><p class="small">Restore memeriksa aplikasi, versi dan struktur data sebelum mengganti data saat ini.</p><button class="primary" id="backupBtn">Unduh Backup JSON</button><label>Restore dari file JSON</label><input id="restoreFile" type="file" accept=".json,application/json"><label>atau tempel JSON</label><textarea id="restoreText" rows="4"></textarea><button id="restoreBtn">Restore dari Teks</button><p><button class="danger" id="emptyBtn">Mulai Data Kosong</button><button id="seedBtn">Reset DATA CONTOH</button></p></section></main><div class="print" id="printArea"></div>
 <script>
 "use strict";
-var Core={ROMAN:["I","II","III","IV","V","VI","VII","VIII","IX","X","XI","XII"],roman:function(m){return this.ROMAN[Number(m)-1]||"…"},year:function(date){return String(date||"").slice(0,4)||String(new Date().getFullYear())},agendaNo:function(data,arah,tahun){var k=arah+":"+tahun,n=Number(data.counters[k]||0)+1;data.counters[k]=n;return n},suratNo:function(data,profile,date){var y=this.year(date),k="surat:"+y,n=Number(data.counters[k]||0)+1;data.counters[k]=n;return String(profile.polaNomor||"421/{no}/SMP.{kode}/{bulan}/{tahun}").replace("{no}",String(n).padStart(3,"0")).replace("{bulan}",this.roman(String(date||"").slice(5,7))).replace("{tahun}",y).replace("{kode}",profile.kodeSurat||"…")},counts:function(siswa){var out={kelas:{},status:{aktif:0,pindah:0,lulus:0}};(siswa||[]).forEach(function(s){out.kelas[s.kelas||"(tanpa kelas)"]=(out.kelas[s.kelas||"(tanpa kelas)"]||0)+1;out.status[s.status||"aktif"]=(out.status[s.status||"aktif"]||0)+1});return out},applyMutation:function(data,m){var s=data.siswa.find(function(x){return x.id===m.siswaId});if(s)s.status=m.jenis==="keluar"?"pindah":"aktif";data.mutasi.push(m)},validBackup:function(o){return !!(o&&o.app==="administrasi-tu.v1"&&o.version===1&&o.data&&o.data.profil&&Array.isArray(o.data.siswa)&&Array.isArray(o.data.mutasi)&&Array.isArray(o.data.agenda)&&o.data.counters&&typeof o.data.counters==="object")}};
+/* ===IMPORTER-BERSAMA-START=== */
+/* Importer bersama Tools Sekolah — pola dari demo SPJ BOSP.
+   Murni (tanpa DOM) kecuali impPratinjau. Nol library/CDN.
+   API: Imp.parseCSVText, Imp.parseXLSXSheets(buf)->[{name,rows}],
+   Imp.bacaFile(file)->Promise<[{name,rows}]>, Imp.cariHeader(rows,alias,wajib),
+   Imp.barisKeObjek(rows,headerIdx,mapping), Imp.angkaID, Imp.tanggalID,
+   Imp.idTeks, Imp.normHeader, Imp.pratinjau({judul,sheet,mapping,header,contoh,ringkasan},onOk) */
+const Imp=(()=>{
+function normHeader(c){return String(c==null?"":c).trim().toLowerCase().replace(/[\s_]+/g," ").replace(/[.:]+$/,"").trim();}
+function idTeks(v){if(v==null)return "";if(typeof v==="number"){return Number.isInteger(v)?String(v):String(v);}return String(v).trim().replace(/^'/,"");}
+function angkaID(raw){if(raw==null)return null;if(typeof raw==="number")return raw;let s=String(raw).trim();if(!s)return null;const neg=s.startsWith("(")&&s.endsWith(")");s=s.replace(/[()]/g,"").replace(/rp\.?/gi,"").replace(/[^0-9.,-]/g,"");if(!s||s==="-")return null;
+ if(s.includes(",")&&s.includes("."))s=s.replace(/\./g,"").replace(",",".");
+ else if(s.includes(",")){const i=s.lastIndexOf(","),t=s.slice(i+1);s=(t.length===2)?s.slice(0,i).replace(/\./g,"")+"."+t:s.replace(/,/g,"");}
+ else if(s.includes(".")){const p=s.split(".");if(p.slice(1).every(x=>x.length===3))s=p.join("");}
+ const v=parseFloat(s);return isNaN(v)?null:(neg?-v:v);}
+function _iso(y,m,d){if(m<1||m>12||d<1||d>31)return null;const dt=new Date(Date.UTC(y,m-1,d));if(dt.getUTCMonth()!==m-1||dt.getUTCDate()!==d)return null;const p=x=>String(x).padStart(2,"0");return y+"-"+p(m)+"-"+p(d);}
+function tanggalID(raw){if(raw==null)return null;if(typeof raw==="number"){if(raw>=30000&&raw<=60000){const d=new Date(Math.round((raw-25569)*86400000));return _iso(d.getUTCFullYear(),d.getUTCMonth()+1,d.getUTCDate());}return null;}
+ const s=String(raw).trim();if(!s)return null;let m;
+ if(m=s.match(/^(\d{4})-(\d{1,2})-(\d{1,2})/))return _iso(+m[1],+m[2],+m[3]);
+ if(m=s.match(/^(\d{1,2})[\/\-.](\d{1,2})[\/\-.](\d{4})/))return _iso(+m[3],+m[2],+m[1]);
+ if(m=s.match(/^(\d{1,2})[\/\-.](\d{1,2})[\/\-.](\d{2})$/))return _iso(2000+(+m[3]),+m[2],+m[1]);
+ const bln={jan:1,feb:2,mar:3,apr:4,mei:5,jun:6,jul:7,agu:8,sep:9,okt:10,nov:11,des:12};
+ m=s.toLowerCase().match(/^(\d{1,2})[\s\-]([a-z]{3})[a-z]*[\s\-](\d{4})/);if(m&&bln[m[2]])return _iso(+m[3],bln[m[2]],+m[1]);
+ return null;}
+function parseCSVText(text){if(text.charCodeAt(0)===0xFEFF)text=text.slice(1);
+ const counts={",":0,";":0,"\t":0};
+ for(const line of text.split(/\r\n|\r|\n/).filter(l=>l.trim()).slice(0,8)){let q=false;for(const ch of line){if(ch==='"')q=!q;else if(!q&&ch in counts)counts[ch]++;}}
+ let delim=",";for(const k of [";","\t",","])if(counts[k]>counts[delim])delim=k;
+ const rows=[];let row=[],f="",q=false;
+ for(let i=0;i<text.length;i++){const ch=text[i];
+  if(q){if(ch==='"'){if(text[i+1]==='"'){f+='"';i++;}else q=false;}else f+=ch;}
+  else if(ch==='"')q=true;
+  else if(ch===delim){row.push(f);f="";}
+  else if(ch==="\n"||ch==="\r"){if(ch==="\r"&&text[i+1]==="\n")i++;row.push(f);f="";rows.push(row);row=[];}
+  else f+=ch;}
+ row.push(f);rows.push(row);
+ while(rows.length&&rows[rows.length-1].every(c=>String(c).trim()===""))rows.pop();
+ return rows;}
+async function _unzip(buf){const u8=new Uint8Array(buf),dv=new DataView(buf);let eocd=-1;
+ for(let i=u8.length-22;i>=Math.max(0,u8.length-22-65536);i--){if(dv.getUint32(i,true)===0x06054b50){eocd=i;break;}}
+ if(eocd<0)throw new Error("File bukan XLSX valid.");
+ const entries={},count=dv.getUint16(eocd+10,true);let off=dv.getUint32(eocd+16,true);const dec=new TextDecoder("utf-8");
+ for(let n=0;n<count;n++){if(dv.getUint32(off,true)!==0x02014b50)break;
+  const nl=dv.getUint16(off+28,true),el=dv.getUint16(off+30,true),cl=dv.getUint16(off+32,true);
+  entries[dec.decode(u8.subarray(off+46,off+46+nl))]={method:dv.getUint16(off+10,true),csize:dv.getUint32(off+20,true),lho:dv.getUint32(off+42,true)};
+  off+=46+nl+el+cl;}
+ async function extract(name){const e=entries[name];if(!e)return null;
+  const start=e.lho+30+dv.getUint16(e.lho+26,true)+dv.getUint16(e.lho+28,true);
+  const comp=u8.subarray(start,start+e.csize);
+  if(e.method===0)return comp;
+  if(e.method===8){const ds=new DecompressionStream("deflate-raw");return new Uint8Array(await new Response(new Blob([comp]).stream().pipeThrough(ds)).arrayBuffer());}
+  throw new Error("Kompresi ZIP tidak didukung: "+e.method);}
+ return{entries,extract};}
+function _xmlDec(s){return s.replace(/&#x([0-9a-fA-F]+);/g,(_,h)=>String.fromCodePoint(parseInt(h,16))).replace(/&#(\d+);/g,(_,d)=>String.fromCodePoint(+d)).replace(/&lt;/g,"<").replace(/&gt;/g,">").replace(/&quot;/g,'"').replace(/&apos;/g,"'").replace(/&amp;/g,"&");}
+function _shared(xml){const out=[];if(!xml)return out;let m;const re=/<si>([\s\S]*?)<\/si>/g;
+ while((m=re.exec(xml)))out.push([...m[1].matchAll(/<t[^>]*>([\s\S]*?)<\/t>/g)].map(x=>_xmlDec(x[1])).join(""));return out;}
+function _colIdx(l){let n=0;for(const ch of l)n=n*26+(ch.charCodeAt(0)-64);return n-1;}
+function _sheet(xml,shared){const rows=[];let rm;const rowRe=/<row[^>]*>([\s\S]*?)<\/row>/g;
+ while((rm=rowRe.exec(xml))){const cells=[];let max=-1,cm;const cRe=/<c\s+([^>]*?)(?:\/>|>([\s\S]*?)<\/c>)/g;
+  while((cm=cRe.exec(rm[1]))){const attrs=cm[1],inner=cm[2]||"";
+   const rM=attrs.match(/r="([A-Z]+)\d+"/),idx=rM?_colIdx(rM[1]):max+1;
+   const tM=attrs.match(/t="([^"]+)"/),t=tM?tM[1]:"n";let val=null;
+   if(t==="inlineStr"){const parts=[...inner.matchAll(/<t[^>]*>([\s\S]*?)<\/t>/g)].map(x=>_xmlDec(x[1]));val=parts.join("");}
+   else{const vm=inner.match(/<v>([\s\S]*?)<\/v>/);if(vm){const raw=vm[1];
+    if(t==="s")val=shared[+raw]!==undefined?shared[+raw]:"";
+    else if(t==="b")val=raw==="1";
+    else if(t==="str")val=_xmlDec(raw);
+    else{const num=parseFloat(raw);val=isNaN(num)?_xmlDec(raw):num;}}}
+   cells[idx]=val;if(idx>max)max=idx;}
+  const row=[];for(let i=0;i<=max;i++)row.push(cells[i]===undefined?null:cells[i]);rows.push(row);}
+ return rows;}
+async function parseXLSXSheets(buf){const zip=await _unzip(buf),dec=new TextDecoder("utf-8");
+ const ss=await zip.extract("xl/sharedStrings.xml"),shared=ss?_shared(dec.decode(ss)):[];
+ const wb=await zip.extract("xl/workbook.xml"),rels=await zip.extract("xl/_rels/workbook.xml.rels");
+ const sheets=[];
+ if(wb&&rels){const wbX=dec.decode(wb),relX=dec.decode(rels),relMap={};
+  for(const m of relX.matchAll(/<Relationship\b[^>]*>/g)){const id=/Id="([^"]+)"/.exec(m[0]),tg=/Target="([^"]+)"/.exec(m[0]);if(id&&tg)relMap[id[1]]=tg[1];}
+  for(const m of wbX.matchAll(/<sheet\b[^>]*>/g)){const nm=/name="([^"]*)"/.exec(m[0]),id=/r:id="([^"]+)"/.exec(m[0]);
+   if(id&&relMap[id[1]]){let t=relMap[id[1]].replace(/^\//,"");const path=t.startsWith("xl/")?t:"xl/"+t.replace(/^\.\//,"");
+    const bytes=await zip.extract(path);if(bytes)sheets.push({name:nm?_xmlDec(nm[1]):path,rows:_sheet(dec.decode(bytes),shared)});}}}
+ if(!sheets.length){for(const k of Object.keys(zip.entries).filter(k=>/^xl\/worksheets\/[^/]+\.xml$/.test(k)).sort()){
+   const bytes=await zip.extract(k);if(bytes)sheets.push({name:k,rows:_sheet(dec.decode(bytes),shared)});}}
+ if(!sheets.length)throw new Error("Sheet tidak ditemukan di XLSX.");
+ return sheets;}
+async function bacaFile(file){const buf=await file.arrayBuffer();const u8=new Uint8Array(buf);
+ if(u8[0]===0x50&&u8[1]===0x4B)return parseXLSXSheets(buf);
+ return[{name:file.name||"CSV",rows:parseCSVText(new TextDecoder("utf-8").decode(buf))}];}
+function bacaTeks(text){return[{name:"Tempel",rows:parseCSVText(text)}];}
+/* alias: {field:[nama header...]}; wajib: [field...]. Dua putaran exact->prefix.
+   Field boleh punya alias sama? Tidak: field pertama menang exact. */
+function petakanHeader(row,alias){const mapping={},dipakai=new Set();
+ for(const exact of[true,false]){row.forEach((cell,idx)=>{const h=normHeader(cell);if(!h||dipakai.has(idx))return;
+  for(const field of Object.keys(alias)){if(field in mapping)continue;
+   const hit=exact?alias[field].some(a=>normHeader(a)===h):alias[field].some(a=>{const na=normHeader(a);return na.length>=3&&h.startsWith(na);});
+   if(hit){mapping[field]=idx;dipakai.add(idx);break;}}});}
+ return mapping;}
+function cariHeader(rows,alias,wajib,maxScan){maxScan=maxScan||15;let terbaik=null;
+ for(let i=0;i<Math.min(rows.length,maxScan);i++){const m=petakanHeader(rows[i]||[],alias);
+  const skor=Object.keys(m).length;
+  if(wajib.every(f=>f in m))return{headerIdx:i,mapping:m,header:rows[i]};
+  if(!terbaik||skor>terbaik.skor)terbaik={headerIdx:i,mapping:m,header:rows[i],skor};}
+ return null;}
+function barisKeObjek(rows,headerIdx,mapping){const out=[];
+ for(const row of rows.slice(headerIdx+1)){if(!row||row.every(c=>c==null||String(c).trim()===""))continue;
+  const o={_row:row};for(const f of Object.keys(mapping)){const i=mapping[f];o[f]=i<row.length?row[i]:null;}out.push(o);}
+ return out;}
+/* Pilih sheet terbaik: yang headernya ketemu; bila >1 ketemu, yang skor mapping terbesar. */
+function pilihSheet(sheets,alias,wajib){let best=null;
+ for(const s of sheets){const h=cariHeader(s.rows,alias,wajib);if(h){const skor=Object.keys(h.mapping).length;
+  if(!best||skor>best.skor)best={sheet:s,headerIdx:h.headerIdx,mapping:h.mapping,header:h.header,skor};}}
+ return best;}
+function esc(s){return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;");}
+/* Pratinjau pemetaan + konfirmasi. info:{judul,sheetNama,mapping,header,contoh:[objek],ringkasan} */
+function pratinjau(info,onOk){const lama=document.getElementById("impPratinjau");if(lama)lama.remove();
+ const wrap=document.createElement("div");wrap.id="impPratinjau";
+ wrap.style.cssText="position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:9999;display:flex;align-items:center;justify-content:center;padding:12px";
+ const peta=Object.keys(info.mapping).map(f=>"<tr><td style='padding:4px 8px;border:1px solid #ccc'>"+esc(f)+"</td><td style='padding:4px 8px;border:1px solid #ccc'>"+esc(info.header[info.mapping[f]])+"</td></tr>").join("");
+ const contoh=(info.contoh||[]).slice(0,5).map(o=>"<tr>"+Object.keys(info.mapping).map(f=>"<td style='padding:4px 8px;border:1px solid #ccc'>"+esc(idTeks(o[f]))+"</td>").join("")+"</tr>").join("");
+ wrap.innerHTML="<div style='background:#fff;color:#111;max-width:760px;width:100%;max-height:90vh;overflow:auto;border-radius:10px;padding:18px;font-family:system-ui,sans-serif'>"
+  +"<h3 style='margin:0 0 8px'>Pratinjau Import — "+esc(info.judul||"")+"</h3>"
+  +"<p style='margin:0 0 8px'>Sheet: <b>"+esc(info.sheetNama||"-")+"</b>. "+esc(info.ringkasan||"")+"</p>"
+  +"<p style='margin:0 0 4px'><b>Pemetaan kolom</b> (kolom lain diabaikan, tidak disimpan):</p>"
+  +"<table style='border-collapse:collapse;margin-bottom:10px'><tr><th style='padding:4px 8px;border:1px solid #ccc;text-align:left'>Field</th><th style='padding:4px 8px;border:1px solid #ccc;text-align:left'>Kolom file</th></tr>"+peta+"</table>"
+  +(contoh?"<p style='margin:0 0 4px'><b>Contoh baris</b>:</p><div style='overflow:auto'><table style='border-collapse:collapse;margin-bottom:10px'><tr>"+Object.keys(info.mapping).map(f=>"<th style='padding:4px 8px;border:1px solid #ccc;text-align:left'>"+esc(f)+"</th>").join("")+"</tr>"+contoh+"</table></div>":"")
+  +"<div style='display:flex;gap:8px;justify-content:flex-end'><button id='impBatal' style='padding:8px 16px'>Batal</button><button id='impOk' style='padding:8px 16px;font-weight:bold'>Import Sekarang</button></div></div>";
+ document.body.appendChild(wrap);
+ wrap.querySelector("#impBatal").onclick=()=>wrap.remove();
+ wrap.querySelector("#impOk").onclick=()=>{wrap.remove();onOk();};}
+return{normHeader,idTeks,angkaID,tanggalID,parseCSVText,parseXLSXSheets,bacaFile,bacaTeks,petakanHeader,cariHeader,barisKeObjek,pilihSheet,pratinjau,esc};
+})();
+if(typeof module!=="undefined"&&module.exports)module.exports=Imp;
+/* ===IMPORTER-BERSAMA-END=== */
+
+/* ===ADAPTER-IMPORT-TU (murni, dites check.js)=== */
+var AdapterTU=(function(){
+ function teks(v){return Imp.idTeks(v);}
+ function jk(v){var s=teks(v).toLowerCase();
+  if(s==="l"||s.indexOf("laki")===0)return "L";
+  if(s==="p"||s.indexOf("perempuan")===0)return "P";return "";}
+ var aliasSiswa={nama:["nama","nama siswa","nama peserta didik","nama pd"],
+  nisn:["nisn"],nis:["nipd","nis","no induk","nomor induk"],
+  kelas:["rombel saat ini","rombel","kelas","kelas/rombel","rombongan belajar"],
+  jk:["jk","jenis kelamin","l/p"],
+  lahir:["tanggal lahir","tgl lahir"],
+  ortu:["nama orang tua/wali","nama orang tua","orang tua/wali","orang tua",
+        "nama wali","nama ayah","nama ibu","ayah","ibu"],
+  status:["status"]};
+ var aliasAgenda={
+  agenda:["no agenda","no. agenda","nomor agenda","no urut agenda","agenda"],
+  arah:["arah","jenis surat","masuk/keluar"],
+  tglTerima:["tanggal terima","tgl terima","tanggal diterima","tgl diterima"],
+  tglSurat:["tanggal surat","tgl surat"],
+  tanggal:["tanggal","tgl"],
+  pihak:["asal/tujuan","asal / tujuan","asal surat","tujuan surat","asal",
+         "tujuan","pengirim","kepada","pihak"],
+  perihal:["perihal","isi surat","isi ringkas","ringkasan"],
+  nomor:["no surat","no. surat","nomor surat","no. surat masuk","no. surat keluar"],
+  disposisi:["disposisi"],tindak:["tindak lanjut"],
+  ket:["keterangan","ket"]};
+ /* Hanya subset terpetakan yang disimpan; NIK siswa/ortu tidak pernah masuk. */
+ function siapkanSiswa(objs,existing){
+  var sudahNisn={},sudahNis={},baru=[],duplikat=0,rusak=0;
+  (existing||[]).forEach(function(s){
+   if(s.nisn)sudahNisn[teks(s.nisn)]=true;
+   if(s.nis)sudahNis[teks(s.nis)]=true;});
+  (objs||[]).forEach(function(o){
+   var nama=teks(o.nama);
+   if(!nama||Imp.normHeader(nama)==="nama"){rusak++;return;}
+   var st=teks(o.status).toLowerCase();
+   var rec={nama:nama,nis:teks(o.nis),nisn:teks(o.nisn),kelas:teks(o.kelas),
+    jk:jk(o.jk),lahir:Imp.tanggalID(o.lahir)||"",ortu:teks(o.ortu),
+    status:["aktif","pindah","lulus"].indexOf(st)>=0?st:"aktif"};
+   if((rec.nisn&&sudahNisn[rec.nisn])||(rec.nis&&sudahNis[rec.nis])){
+    duplikat++;return;}
+   if(rec.nisn)sudahNisn[rec.nisn]=true;
+   if(rec.nis)sudahNis[rec.nis]=true;
+   baru.push(rec);});
+  return{baru:baru,duplikat:duplikat,rusak:rusak};}
+ /* Agenda masuk/keluar. Duplikat = arah + tahun tanggal + no agenda.
+    Baris tanpa no agenda diberi nomor lanjutan. Counter per arah:tahun
+    disesuaikan ke nomor terbesar agar nomor berikutnya tidak bentrok. */
+ function siapkanAgenda(objs,arahPilihan,existing,counters){
+  var kunciAda={},maks={},countersBaru={};
+  Object.keys(counters||{}).forEach(function(k){
+   countersBaru[k]=Number(counters[k])||0;});
+  (existing||[]).forEach(function(a){
+   var tahun=String(a.tanggal||"").slice(0,4),no=parseInt(a.agenda,10);
+   if(!tahun||isNaN(no))return;
+   kunciAda[a.arah+"|"+tahun+"|"+no]=true;
+   var k=a.arah+":"+tahun;
+   if(no>(maks[k]||0))maks[k]=no;});
+  Object.keys(maks).forEach(function(k){
+   if(maks[k]>(countersBaru[k]||0))countersBaru[k]=maks[k];});
+  var baru=[],duplikat=0,rusak=0;
+  (objs||[]).forEach(function(o){
+   var arahTeks=teks(o.arah).toLowerCase();
+   var arah=arahTeks.indexOf("keluar")>=0?"keluar":
+            arahTeks.indexOf("masuk")>=0?"masuk":arahPilihan;
+   var tglTerima=Imp.tanggalID(o.tglTerima),
+       tglSurat=Imp.tanggalID(o.tglSurat),
+       tglUmum=Imp.tanggalID(o.tanggal);
+   var tanggal=arah==="masuk"?(tglTerima||tglSurat||tglUmum)
+                             :(tglSurat||tglUmum||tglTerima);
+   var pihak=teks(o.pihak),perihal=teks(o.perihal);
+   if(!tanggal||(!pihak&&!perihal)){rusak++;return;}
+   var tahun=tanggal.slice(0,4),ck=arah+":"+tahun;
+   var noTeks=teks(o.agenda),noMatch=noTeks.match(/\d+/),
+       no=noMatch?parseInt(noMatch[0],10):null;
+   if(no!=null&&kunciAda[arah+"|"+tahun+"|"+no]){duplikat++;return;}
+   if(no==null)no=(countersBaru[ck]||0)+1;
+   kunciAda[arah+"|"+tahun+"|"+no]=true;
+   if(no>(countersBaru[ck]||0))countersBaru[ck]=no;
+   var ketBagian=[];
+   if(teks(o.disposisi))ketBagian.push(teks(o.disposisi));
+   if(teks(o.tindak))ketBagian.push("Tindak lanjut: "+teks(o.tindak));
+   if(teks(o.ket))ketBagian.push(teks(o.ket));
+   if(arah==="masuk"&&tglTerima&&tglSurat&&tglTerima!==tglSurat)
+    ketBagian.push("Tgl surat: "+tglSurat);
+   baru.push({arah:arah,agenda:no,tanggal:tanggal,pihak:pihak,
+    perihal:perihal,nomor:teks(o.nomor),ket:ketBagian.join("; "),void:false});});
+  return{baru:baru,duplikat:duplikat,rusak:rusak,countersBaru:countersBaru};}
+
+ /* Pilih sheet+header terkuat: baris judul satu sel (mis. "Nilai Matematika")
+    tidak boleh lolos sebagai header hanya karena satu alias cocok. */
+ function pilihKuat(sheets,alias,wajib,minField,valid){
+  var best=null;
+  (sheets||[]).forEach(function(s){
+   for(var i=0;i<Math.min(s.rows.length,15);i++){
+    var m=Imp.petakanHeader(s.rows[i]||[],alias),skor=Object.keys(m).length;
+    if(skor<minField)continue;
+    if(!wajib.every(function(f){return f in m;}))continue;
+    if(valid&&!valid(s.rows[i],m))continue;
+    if(!best||skor>best.skor)
+     best={sheet:s,headerIdx:i,mapping:m,header:s.rows[i],skor:skor};}});
+  return best;}
+ return{aliasSiswa:aliasSiswa,aliasAgenda:aliasAgenda,pilihKuat:pilihKuat,
+  siapkanSiswa:siapkanSiswa,siapkanAgenda:siapkanAgenda,jk:jk};
+})();
+
+var Core={ROMAN:["I","II","III","IV","V","VI","VII","VIII","IX","X","XI","XII"],roman:function(m){return this.ROMAN[Number(m)-1]||"…"},year:function(date){return String(date||"").slice(0,4)||String(new Date().getFullYear())},agendaNo:function(data,arah,tahun){var k=arah+":"+tahun,n=Number(data.counters[k]||0)+1;data.counters[k]=n;return n},suratNo:function(data,profile,date){var y=this.year(date),k="surat:"+y,n=Number(data.counters[k]||0)+1;data.counters[k]=n;return String(profile.polaNomor||"421/{no}/SMP.{kode}/{bulan}/{tahun}").replace("{no}",String(n).padStart(3,"0")).replace("{bulan}",this.roman(String(date||"").slice(5,7))).replace("{tahun}",y).replace("{kode}",profile.kodeSurat||"…")},counts:function(siswa){var out={kelas:{},status:{aktif:0,pindah:0,lulus:0}};(siswa||[]).forEach(function(s){out.kelas[s.kelas||"(tanpa kelas)"]=(out.kelas[s.kelas||"(tanpa kelas)"]||0)+1;out.status[s.status||"aktif"]=(out.status[s.status||"aktif"]||0)+1});return out},applyMutation:function(data,m){var s=data.siswa.find(function(x){return x.id===m.siswaId});if(s)s.status=m.jenis==="keluar"?"pindah":"aktif";data.mutasi.push(m)},validBackup:function(o){if(!(o&&o.app==="administrasi-tu.v1"&&o.version===1&&o.data&&typeof o.data==="object"&&!Array.isArray(o.data)))return false;var d=o.data,obj=function(x){return !!x&&typeof x==="object"&&!Array.isArray(x)};return obj(d.profil)&&obj(d.counters)&&Array.isArray(d.siswa)&&d.siswa.every(function(s){return obj(s)&&typeof s.id==="string"&&typeof s.nama==="string"})&&Array.isArray(d.mutasi)&&d.mutasi.every(function(m){return obj(m)&&typeof m.tanggal==="string"})&&Array.isArray(d.agenda)&&d.agenda.every(function(a){return obj(a)&&typeof a.tanggal==="string"})}};
 if(typeof module!=="undefined"&&module.exports)module.exports=Core;
 if(typeof document!=="undefined"){
-var KEY="administrasi-tu.v1.data",editStudent=null;function $(x){return document.getElementById(x)}function esc(x){return String(x==null?"":x).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;")}function dot(x){return esc(x||"…")}function uid(p){return p+Date.now()+Math.random().toString(36).slice(2,6)}function iso(){return new Date().toISOString().slice(0,10)}function dl(name,text,type){var a=document.createElement("a");a.href=URL.createObjectURL(new Blob([text],{type:type}));a.download=name;a.click();URL.revokeObjectURL(a.href)}function profile(){return{sekolah:"SMP Negeri Contoh 1",npsn:"20100001",alamat:"Jl. Pendidikan No. 1",kecamatan:"Contoh",kabupaten:"Kota Contoh",provinsi:"Contoh",kepala:"Budi Santoso, M.Pd.",nipKepala:"197501012000121001",kepalaTU:"Rina Lestari, S.Pd.",nipTU:"198001012005012001",kota:"Kota Contoh",tahunAjaran:"2026/2027",kodeSurat:"CTH",polaNomor:"421/{no}/SMP.{kode}/{bulan}/{tahun}"}}function empty(){return{profil:profile(),siswa:[],mutasi:[],agenda:[],counters:{},example:false}}function seed(){var d=empty();d.example=true;d.siswa=[['s1','Andi Pratama','1001','0012345678','7A','L','2014-02-10','Bapak Arif','aktif'],['s2','Bunga Lestari','1002','0012345679','7A','P','2014-08-22','Ibu Sari','aktif'],['s3','Citra Dewi','1003','0012345680','7B','P','2014-05-05','Ibu Dewi','aktif'],['s4','Dimas Saputra','1004','0012345681','8A','L','2013-03-11','Bapak Joko','pindah'],['s5','Eka Putri','1005','0012345682','8A','P','2013-12-01','Ibu Eka','lulus']].map(function(x){return{id:x[0],nama:x[1],nis:x[2],nisn:x[3],kelas:x[4],jk:x[5],lahir:x[6],ortu:x[7],status:x[8]}});d.mutasi=[{id:'m1',siswaId:'s4',jenis:'keluar',tanggal:'2026-08-15',sekolah:'SMP Contoh Jaya',alasan:'Mengikuti orang tua',nomor:'421/014/CTH/VIII/2026'}];d.agenda=[{id:'a1',arah:'masuk',agenda:1,tanggal:'2026-07-03',pihak:'Dinas Pendidikan Kota Contoh',perihal:'Undangan rapat',nomor:'005/123/DISDIK/2026',ket:'Untuk kepala sekolah',void:false},{id:'a2',arah:'keluar',agenda:1,tanggal:'2026-07-04',pihak:'Orang Tua/Wali',perihal:'Pemberitahuan awal tahun',nomor:'421/001/SMP.CTH/VII/2026',ket:'Arsip TU',void:false}];d.counters={'masuk:2026':1,'keluar:2026':1,'surat:2026':1};return d}var state;try{state=JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){}if(!state||!state.profil)state=seed();function save(){localStorage.setItem(KEY,JSON.stringify(state))}
+var KEY="administrasi-tu.v1.data",editStudent=null;function $(x){return document.getElementById(x)}function esc(x){return String(x==null?"":x).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;")}function dot(x){return esc(x||"…")}function uid(p){return p+Date.now()+Math.random().toString(36).slice(2,6)}function iso(d){d=d||new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}function dl(name,text,type){var a=document.createElement("a");a.href=URL.createObjectURL(new Blob([text],{type:type}));a.download=name;a.click();URL.revokeObjectURL(a.href)}function profile(){return{sekolah:"SMP Negeri Contoh 1",npsn:"20100001",alamat:"Jl. Pendidikan No. 1",kecamatan:"Contoh",kabupaten:"Kota Contoh",provinsi:"Contoh",kepala:"Budi Santoso, M.Pd.",nipKepala:"197501012000121001",kepalaTU:"Rina Lestari, S.Pd.",nipTU:"198001012005012001",kota:"Kota Contoh",tahunAjaran:"2026/2027",kodeSurat:"CTH",polaNomor:"421/{no}/SMP.{kode}/{bulan}/{tahun}"}}function empty(){return{profil:profile(),siswa:[],mutasi:[],agenda:[],counters:{},example:false}}function seed(){var d=empty();d.example=true;d.siswa=[['s1','Andi Pratama','1001','0012345678','7A','L','2014-02-10','Bapak Arif','aktif'],['s2','Bunga Lestari','1002','0012345679','7A','P','2014-08-22','Ibu Sari','aktif'],['s3','Citra Dewi','1003','0012345680','7B','P','2014-05-05','Ibu Dewi','aktif'],['s4','Dimas Saputra','1004','0012345681','8A','L','2013-03-11','Bapak Joko','pindah'],['s5','Eka Putri','1005','0012345682','8A','P','2013-12-01','Ibu Eka','lulus']].map(function(x){return{id:x[0],nama:x[1],nis:x[2],nisn:x[3],kelas:x[4],jk:x[5],lahir:x[6],ortu:x[7],status:x[8]}});d.mutasi=[{id:'m1',siswaId:'s4',jenis:'keluar',tanggal:'2026-08-15',sekolah:'SMP Contoh Jaya',alasan:'Mengikuti orang tua',nomor:'421/014/CTH/VIII/2026'}];d.agenda=[{id:'a1',arah:'masuk',agenda:1,tanggal:'2026-07-03',pihak:'Dinas Pendidikan Kota Contoh',perihal:'Undangan rapat',nomor:'005/123/DISDIK/2026',ket:'Untuk kepala sekolah',void:false},{id:'a2',arah:'keluar',agenda:1,tanggal:'2026-07-04',pihak:'Orang Tua/Wali',perihal:'Pemberitahuan awal tahun',nomor:'421/001/SMP.CTH/VII/2026',ket:'Arsip TU',void:false}];d.counters={'masuk:2026':1,'keluar:2026':1,'surat:2026':1};return d}var state;try{state=JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){}if(!state||!state.profil)state=seed();function save(){try{localStorage.setItem(KEY,JSON.stringify(state));return true}catch(e){alert('Gagal menyimpan ke localStorage: '+e.message+' — export backup JSON sekarang.');return false}}
 var PF=[['sekolah','Nama sekolah'],['npsn','NPSN'],['alamat','Alamat'],['kecamatan','Kecamatan'],['kabupaten','Kabupaten/Kota'],['provinsi','Provinsi'],['kepala','Kepala sekolah'],['nipKepala','NIP kepala sekolah'],['kepalaTU','Kepala TU'],['nipTU','NIP kepala TU'],['kota','Kota tanda tangan'],['tahunAjaran','Tahun ajaran'],['kodeSurat','Kode sekolah pada nomor surat'],['polaNomor','Pola nomor surat']];function renderProfile(){var b=$('profileForm');b.innerHTML='';PF.forEach(function(f){var d=document.createElement('div');d.innerHTML='<label>'+f[1]+'</label><input>';var i=d.querySelector('input');i.value=state.profil[f[0]]||'';i.oninput=function(){state.profil[f[0]]=i.value;save()};b.appendChild(d)})}function banner(){$('exampleBanner').innerHTML=state.example?'<div class="example"><b>DATA CONTOH.</b> Nama dan isian hanya contoh. Ganti data atau pilih Mulai Data Kosong. <button id="realBtn">Ini data saya</button></div>':'';var b=$('realBtn');if(b)b.onclick=function(){state.example=false;save();banner()}}
-function studentOptions(id){var h='<option value="">— pilih siswa —</option>'+state.siswa.map(function(s){return'<option value="'+s.id+'">'+esc(s.nama)+' — '+esc(s.kelas)+'</option>'}).join('');$(id).innerHTML=h}function resetSiswa(){editStudent=null;['sNama','sNis','sNisn','sKelas','sLahir','sOrtu'].forEach(function(x){$(x).value=''});$('sJk').value='L';$('sStatus').value='aktif'}function renderStudents(){var q=$('cariSiswa').value.toLowerCase(),f=$('filterStatus').value,rows=state.siswa.filter(function(s){return(!f||s.status===f)&&[s.nama,s.nis,s.nisn,s.kelas].join(' ').toLowerCase().indexOf(q)>=0});var c=Core.counts(state.siswa);$('studentSummary').innerHTML=Object.keys(c.status).map(function(k){return'<div><b>'+c.status[k]+'</b>'+k+'</div>'}).join('')+Object.keys(c.kelas).sort().map(function(k){return'<div><b>'+c.kelas[k]+'</b>Kelas '+esc(k)+'</div>'}).join('');$('studentTable').innerHTML='<table><thead><tr><th>No</th><th>Nama / NISN</th><th>NIS</th><th>Kelas</th><th>JK / Lahir</th><th>Orang tua/wali</th><th>Status</th><th>Aksi</th></tr></thead><tbody>'+(rows.length?rows.map(function(s,i){return'<tr><td>'+ (i+1)+'</td><td>'+esc(s.nama)+'<br><span class=small>'+esc(s.nisn||'—')+'</span></td><td>'+esc(s.nis||'—')+'</td><td>'+esc(s.kelas||'—')+'</td><td>'+esc(s.jk||'—')+' / '+esc(s.lahir||'—')+'</td><td>'+esc(s.ortu||'—')+'</td><td class="status-'+esc(s.status)+'">'+esc(s.status)+'</td><td class=action><button data-edit="'+s.id+'">Edit</button></td></tr>'}).join(''):'<tr><td colspan=8>Belum ada siswa.</td></tr>')+'</tbody></table>';document.querySelectorAll('[data-edit]').forEach(function(b){b.onclick=function(){var s=state.siswa.find(function(x){return x.id===b.dataset.edit});editStudent=s;[['sNama','nama'],['sNis','nis'],['sNisn','nisn'],['sKelas','kelas'],['sLahir','lahir'],['sOrtu','ortu']].forEach(function(x){$(x[0]).value=s[x[1]]||''});$('sJk').value=s.jk||'L';$('sStatus').value=s.status||'aktif';show('siswa')}});studentOptions('mSiswa');studentOptions('letterStudent')}function renderAgenda(){$('agendaTable').innerHTML='<table><thead><tr><th>Agenda</th><th>Arah</th><th>Tanggal</th><th>Asal / tujuan</th><th>Perihal</th><th>Nomor surat</th><th>Disposisi / keterangan</th><th>Aksi</th></tr></thead><tbody>'+(state.agenda.length?state.agenda.slice().sort(function(a,b){return b.tanggal.localeCompare(a.tanggal)}).map(function(a){return'<tr class="'+(a.void?'void':'')+'"><td>'+a.agenda+'</td><td>'+a.arah+'</td><td>'+a.tanggal+'</td><td>'+esc(a.pihak)+'</td><td>'+esc(a.perihal)+'</td><td>'+esc(a.nomor||'—')+'</td><td>'+esc(a.ket||'—')+'</td><td>'+(a.void?'VOID':'<button data-void="'+a.id+'">Batalkan / VOID</button>')+'</td></tr>'}).join(''):'<tr><td colspan=8>Belum ada agenda.</td></tr>')+'</tbody></table>';document.querySelectorAll('[data-void]').forEach(function(b){b.onclick=function(){if(confirm('Tandai agenda ini VOID? Nomor tetap tercatat.')){state.agenda.find(function(x){return x.id===b.dataset.void}).void=true;save();renderAgenda();renderRecap()}}})}function renderMutasi(){$('mutationTable').innerHTML='<table><thead><tr><th>Tanggal</th><th>Siswa</th><th>Jenis</th><th>Asal / tujuan</th><th>Alasan</th><th>Nomor surat</th></tr></thead><tbody>'+(state.mutasi.length?state.mutasi.slice().sort(function(a,b){return b.tanggal.localeCompare(a.tanggal)}).map(function(m){var s=state.siswa.find(function(x){return x.id===m.siswaId})||{};return'<tr><td>'+esc(m.tanggal)+'</td><td>'+esc(s.nama||'Siswa dihapus')+'</td><td>'+esc(m.jenis)+'</td><td>'+esc(m.sekolah)+'</td><td>'+esc(m.alasan||'—')+'</td><td>'+esc(m.nomor||'—')+'</td></tr>'}).join(''):'<tr><td colspan=6>Belum ada mutasi.</td></tr>')+'</tbody></table>'}function renderRecap(){var c=Core.counts(state.siswa),by=function(arr,key){var o={};arr.forEach(function(x){var k=(x[key]||'').slice(0,7)||'tanpa tanggal';o[k]=(o[k]||0)+1});return o},mut=by(state.mutasi,'tanggal'),ag={};state.agenda.filter(function(a){return!a.void}).forEach(function(a){var k=(a.tanggal||'').slice(0,7)||'tanpa tanggal';ag[k]=ag[k]||{masuk:0,keluar:0};ag[k][a.arah]++});$('recapSummary').innerHTML='<div><b>'+state.siswa.length+'</b>Total siswa</div><div><b>'+state.agenda.filter(function(x){return!x.void}).length+'</b>Agenda aktif</div><div><b>'+state.mutasi.length+'</b>Mutasi tercatat</div>';$('recapClass').innerHTML='<table><thead><tr><th>Kelas</th><th>Jumlah siswa</th></tr></thead><tbody>'+Object.keys(c.kelas).sort().map(function(k){return'<tr><td>'+esc(k)+'</td><td class=num>'+c.kelas[k]+'</td></tr>'}).join('')+'</tbody></table>';$('recapMutation').innerHTML='<table><thead><tr><th>Bulan</th><th>Jumlah mutasi</th></tr></thead><tbody>'+Object.keys(mut).sort().map(function(k){return'<tr><td>'+k+'</td><td class=num>'+mut[k]+'</td></tr>'}).join('')+'</tbody></table>';$('recapLetters').innerHTML='<table><thead><tr><th>Bulan</th><th>Masuk</th><th>Keluar</th></tr></thead><tbody>'+Object.keys(ag).sort().map(function(k){return'<tr><td>'+k+'</td><td class=num>'+ag[k].masuk+'</td><td class=num>'+ag[k].keluar+'</td></tr>'}).join('')+'</tbody></table>'}function renderAll(){banner();renderProfile();renderStudents();renderAgenda();renderMutasi();renderRecap()}
-function csv(rows){return '\ufeff'+rows.map(function(r){return r.map(function(v){return '"'+String(v==null?'':v).replace(/"/g,'""')+'"'}).join(',')}).join('\n')}function kop(){var p=state.profil,a=[p.alamat,p.kecamatan&&'Kec. '+p.kecamatan,p.kabupaten,p.provinsi].filter(Boolean).join(', ');return(state.example?'<div class=label-example>DATA CONTOH — GANTI DENGAN DATA SEKOLAH ANDA</div>':'')+'<div class=kop><b>'+dot(p.sekolah)+'</b>'+dot(a)+(p.npsn?' | NPSN: '+esc(p.npsn):'')+'</div>'}function sign(role){var p=state.profil;return'<div class=ttd><div>Mengetahui,<br>Kepala Sekolah<div class=space></div><b><u>'+dot(p.kepala)+'</u></b><br>NIP. '+dot(p.nipKepala)+'</div><div>'+dot(p.kota)+', '+new Date().toLocaleDateString('id-ID',{day:'numeric',month:'long',year:'numeric'})+'<br>'+role+'<div class=space></div><b><u>'+dot(role==='Kepala TU'?p.kepalaTU:'')+'</u></b>'+ (role==='Kepala TU'?'<br>NIP. '+dot(p.nipTU):'')+'</div></div>'}function print(html){$('printArea').innerHTML=html;window.print()}function show(x){document.querySelectorAll('.panel').forEach(function(p){p.classList.toggle('active',p.id===x)});document.querySelectorAll('#tabs button').forEach(function(b){b.classList.toggle('active',b.dataset.tab===x)})}
-$('tabs').onclick=function(e){if(e.target.dataset.tab)show(e.target.dataset.tab)};$('saveSiswa').onclick=function(){var name=$('sNama').value.trim();if(!name)return alert('Nama siswa wajib diisi.');var s=editStudent||{id:uid('s')};Object.assign(s,{nama:name,nis:$('sNis').value.trim(),nisn:$('sNisn').value.trim(),kelas:$('sKelas').value.trim(),jk:$('sJk').value,lahir:$('sLahir').value,ortu:$('sOrtu').value.trim(),status:$('sStatus').value});if(!editStudent)state.siswa.push(s);save();resetSiswa();renderAll()};$('cancelSiswa').onclick=resetSiswa;$('cariSiswa').oninput=renderStudents;$('filterStatus').onchange=renderStudents;$('importSiswa').onclick=function(){var n=0,skip=0,dupe=0;$('csvSiswa').value.split(/\r?\n/).filter(Boolean).forEach(function(line){var p=(line.indexOf(';')>=0?line.split(';'):line.split(',')).map(function(x){return x.trim()});if(!p[0]||/^nama$/i.test(p[0])){skip++;return}if(state.siswa.some(function(s){return(p[2]&&s.nisn===p[2])||(p[1]&&s.nis===p[1])})){dupe++;return}state.siswa.push({id:uid('s'),nama:p[0],nis:p[1]||'',nisn:p[2]||'',kelas:p[3]||'',jk:p[4]||'',lahir:p[5]||'',ortu:p[6]||'',status:['aktif','pindah','lulus'].indexOf((p[7]||'aktif').toLowerCase())>=0?(p[7]||'aktif').toLowerCase():'aktif'});n++});save();$('importInfo').textContent='Masuk '+n+', duplikat '+dupe+', dilewati '+skip+'.';renderAll()};$('saveAgenda').onclick=function(){if(!$('aTanggal').value||!$('aPihak').value.trim()||!$('aPerihal').value.trim())return alert('Isi tanggal, asal/tujuan, dan perihal.');var ar=$('aArah').value,dt=$('aTanggal').value,y=Core.year(dt),n=Core.agendaNo(state,ar,y);state.agenda.push({id:uid('a'),arah:ar,agenda:n,tanggal:dt,pihak:$('aPihak').value.trim(),perihal:$('aPerihal').value.trim(),nomor:$('aNomor').value.trim(),ket:$('aKet').value.trim(),void:false});save();['aPihak','aPerihal','aNomor','aKet'].forEach(function(x){$(x).value=''});renderAgenda();renderRecap()};$('generateNomor').onclick=function(){if($('aArah').value!=='keluar')return alert('Generator nomor dipakai untuk surat keluar.');$('aNomor').value=Core.suratNo({counters:Object.assign({},state.counters)},state.profil,$('aTanggal').value||iso())};$('saveMutasi').onclick=function(){if(!$('mSiswa').value||!$('mTanggal').value||!$('mSekolah').value.trim())return alert('Pilih siswa, isi tanggal dan asal/tujuan sekolah.');Core.applyMutation(state,{id:uid('m'),siswaId:$('mSiswa').value,jenis:$('mJenis').value,tanggal:$('mTanggal').value,sekolah:$('mSekolah').value.trim(),alasan:$('mAlasan').value.trim(),nomor:$('mNomor').value.trim()});save();['mSekolah','mAlasan','mNomor'].forEach(function(x){$(x).value=''});renderAll()};function template(){var s=state.siswa.find(function(x){return x.id===$('letterStudent').value})||{},t=$('letterType').value;if(t==='tugas')return'Yang bertanda tangan di bawah ini Kepala '+(state.profil.sekolah||'{sekolah}')+' menugaskan kepada:\n\nNama: {petugas}\n\nUntuk melaksanakan tugas sesuai keperluan sekolah. Surat tugas ini dibuat untuk dipergunakan sebagaimana mestinya.';return t==='pindah'?'Menerangkan bahwa {nama}, NIS {nis}, NISN {nisn}, siswa kelas {kelas}, tercatat sebagai peserta didik di {sekolah}. Yang bersangkutan meneruskan pendidikan ke {tujuan}. Surat keterangan ini dibuat untuk dipergunakan sebagaimana mestinya.':'Menerangkan bahwa {nama}, NIS {nis}, NISN {nisn}, adalah benar siswa aktif kelas {kelas} di {sekolah}. Surat keterangan ini dibuat untuk dipergunakan sebagaimana mestinya.'}function fill(){var s=state.siswa.find(function(x){return x.id===$('letterStudent').value})||{},m=state.mutasi.filter(function(x){return x.siswaId===s.id&&x.jenis==='keluar'}).slice(-1)[0]||{};return $('letterText').value.replace(/\{nama\}/g,s.nama||'…').replace(/\{nisn\}/g,s.nisn||'…').replace(/\{nis\}/g,s.nis||'…').replace(/\{kelas\}/g,s.kelas||'…').replace(/\{sekolah\}/g,state.profil.sekolah||'…').replace(/\{tujuan\}/g,m.sekolah||'…').replace(/\{petugas\}/g,$('taskName').value||'…')} $('fillTemplate').onclick=function(){$('letterText').value=template()};$('letterGenerateNo').onclick=function(){$('letterNumber').value=Core.suratNo({counters:Object.assign({},state.counters)},state.profil,$('letterDate').value||iso())};$('printLetter').onclick=function(){var title=$('letterType').value==='aktif'?'SURAT KETERANGAN SISWA AKTIF':$('letterType').value==='pindah'?'SURAT KETERANGAN PINDAH / MUTASI':'SURAT TUGAS',p=state.profil;print('<div class="sheet port">'+kop()+'<div class=judul>'+title+'</div><div class=meta>Nomor: '+dot($('letterNumber').value)+'<br>Lampiran: —<br>Perihal: '+title+'</div><div class=narrative>'+fill().split('\n').map(esc).join('<br>')+'</div>'+sign('')+'</div>')};$('printSiswa').onclick=function(){var r=state.siswa;print('<div class="sheet land">'+kop()+'<div class=judul>Register Siswa Ringkas</div><div class=meta>Tahun Ajaran: '+dot(state.profil.tahunAjaran)+'</div><table><thead><tr><th>No</th><th>Nama</th><th>NIS</th><th>NISN</th><th>Kelas</th><th>JK</th><th>Tgl Lahir</th><th>Orang Tua/Wali</th><th>Status</th></tr></thead><tbody>'+r.map(function(s,i){return'<tr><td>'+(i+1)+'</td><td>'+esc(s.nama)+'</td><td>'+esc(s.nis)+'</td><td>'+esc(s.nisn)+'</td><td>'+esc(s.kelas)+'</td><td>'+esc(s.jk)+'</td><td>'+esc(s.lahir)+'</td><td>'+esc(s.ortu)+'</td><td>'+esc(s.status)+'</td></tr>'}).join('')+'</tbody></table>'+sign('Kepala TU')+'</div>')};$('printAgenda').onclick=function(){var r=state.agenda;print('<div class="sheet land">'+kop()+'<div class=judul>Buku Agenda Surat</div><table><thead><tr><th>Agenda</th><th>Arah</th><th>Tanggal</th><th>Asal/Tujuan</th><th>Perihal</th><th>Nomor Surat</th><th>Keterangan</th></tr></thead><tbody>'+r.map(function(a){return'<tr><td>'+a.agenda+(a.void?' (VOID)':'')+'</td><td>'+a.arah+'</td><td>'+a.tanggal+'</td><td>'+esc(a.pihak)+'</td><td>'+esc(a.perihal)+'</td><td>'+esc(a.nomor)+'</td><td>'+esc(a.ket)+'</td></tr>'}).join('')+'</tbody></table>'+sign('Kepala TU')+'</div>')};$('csvRegister').onclick=function(){dl('register-siswa.csv',csv([['Nama','NIS','NISN','Kelas','JK','Tanggal Lahir','Orang Tua/Wali','Status']].concat(state.siswa.map(function(s){return[s.nama,s.nis,s.nisn,s.kelas,s.jk,s.lahir,s.ortu,s.status]}))),'text/csv')};$('csvAgenda').onclick=function(){dl('agenda-surat.csv',csv([['Agenda','Arah','Tanggal','Asal/Tujuan','Perihal','Nomor Surat','Keterangan','VOID']].concat(state.agenda.map(function(a){return[a.agenda,a.arah,a.tanggal,a.pihak,a.perihal,a.nomor,a.ket,a.void?'YA':'TIDAK']}))),'text/csv')};$('backupBtn').onclick=function(){dl('backup-administrasi-tu-'+iso()+'.json',JSON.stringify({app:'administrasi-tu.v1',version:1,exportedAt:new Date().toISOString(),data:state},null,2),'application/json')};function restore(t){var o;try{o=JSON.parse(t)}catch(e){return alert('JSON tidak terbaca.')}if(!Core.validBackup(o))return alert('Backup ditolak: format atau versi tidak cocok.');if(confirm('Restore akan mengganti data saat ini ('+o.data.siswa.length+' siswa, '+o.data.agenda.length+' agenda). Lanjut?')){state=o.data;save();location.reload()}}$('restoreBtn').onclick=function(){restore($('restoreText').value)};$('restoreFile').onchange=function(){var f=this.files[0];if(f){var r=new FileReader();r.onload=function(){restore(r.result)};r.readAsText(f)}};$('emptyBtn').onclick=function(){if(confirm('Hapus data aplikasi ini dan mulai data kosong?')){state=empty();save();location.reload()}};$('seedBtn').onclick=function(){if(confirm('Ganti semua data dengan DATA CONTOH?')){state=seed();save();location.reload()}};$('aTanggal').value=$('mTanggal').value=$('letterDate').value=iso();$('letterText').value=template();show('profil');renderAll();}
+function studentOptions(id){var h='<option value="">— pilih siswa —</option>'+state.siswa.map(function(s){return'<option value="'+esc(s.id)+'">'+esc(s.nama)+' — '+esc(s.kelas)+'</option>'}).join('');$(id).innerHTML=h}function resetSiswa(){editStudent=null;['sNama','sNis','sNisn','sKelas','sLahir','sOrtu'].forEach(function(x){$(x).value=''});$('sJk').value='L';$('sStatus').value='aktif'}function renderStudents(){var q=$('cariSiswa').value.toLowerCase(),f=$('filterStatus').value,rows=state.siswa.filter(function(s){return(!f||s.status===f)&&[s.nama,s.nis,s.nisn,s.kelas].join(' ').toLowerCase().indexOf(q)>=0});var c=Core.counts(state.siswa);$('studentSummary').innerHTML=Object.keys(c.status).map(function(k){return'<div><b>'+c.status[k]+'</b>'+esc(k)+'</div>'}).join('')+Object.keys(c.kelas).sort().map(function(k){return'<div><b>'+c.kelas[k]+'</b>Kelas '+esc(k)+'</div>'}).join('');$('studentTable').innerHTML='<table><thead><tr><th>No</th><th>Nama / NISN</th><th>NIS</th><th>Kelas</th><th>JK / Lahir</th><th>Orang tua/wali</th><th>Status</th><th>Aksi</th></tr></thead><tbody>'+(rows.length?rows.map(function(s,i){return'<tr><td>'+ (i+1)+'</td><td>'+esc(s.nama)+'<br><span class=small>'+esc(s.nisn||'—')+'</span></td><td>'+esc(s.nis||'—')+'</td><td>'+esc(s.kelas||'—')+'</td><td>'+esc(s.jk||'—')+' / '+esc(s.lahir||'—')+'</td><td>'+esc(s.ortu||'—')+'</td><td class="status-'+esc(s.status)+'">'+esc(s.status)+'</td><td class=action><button data-edit="'+esc(s.id)+'">Edit</button></td></tr>'}).join(''):'<tr><td colspan=8>Belum ada siswa.</td></tr>')+'</tbody></table>';document.querySelectorAll('[data-edit]').forEach(function(b){b.onclick=function(){var s=state.siswa.find(function(x){return x.id===b.dataset.edit});editStudent=s;[['sNama','nama'],['sNis','nis'],['sNisn','nisn'],['sKelas','kelas'],['sLahir','lahir'],['sOrtu','ortu']].forEach(function(x){$(x[0]).value=s[x[1]]||''});$('sJk').value=s.jk||'L';$('sStatus').value=s.status||'aktif';show('siswa')}});studentOptions('mSiswa');studentOptions('letterStudent')}function renderAgenda(){$('agendaTable').innerHTML='<table><thead><tr><th>Agenda</th><th>Arah</th><th>Tanggal</th><th>Asal / tujuan</th><th>Perihal</th><th>Nomor surat</th><th>Disposisi / keterangan</th><th>Aksi</th></tr></thead><tbody>'+(state.agenda.length?state.agenda.slice().sort(function(a,b){return b.tanggal.localeCompare(a.tanggal)}).map(function(a){return'<tr class="'+(a.void?'void':'')+'"><td>'+esc(a.agenda)+'</td><td>'+esc(a.arah)+'</td><td>'+esc(a.tanggal)+'</td><td>'+esc(a.pihak)+'</td><td>'+esc(a.perihal)+'</td><td>'+esc(a.nomor||'—')+'</td><td>'+esc(a.ket||'—')+'</td><td>'+(a.void?'VOID':'<button data-void="'+esc(a.id)+'">Batalkan / VOID</button>')+'</td></tr>'}).join(''):'<tr><td colspan=8>Belum ada agenda.</td></tr>')+'</tbody></table>';document.querySelectorAll('[data-void]').forEach(function(b){b.onclick=function(){if(confirm('Tandai agenda ini VOID? Nomor tetap tercatat.')){state.agenda.find(function(x){return x.id===b.dataset.void}).void=true;save();renderAgenda();renderRecap()}}})}function renderMutasi(){$('mutationTable').innerHTML='<table><thead><tr><th>Tanggal</th><th>Siswa</th><th>Jenis</th><th>Asal / tujuan</th><th>Alasan</th><th>Nomor surat</th></tr></thead><tbody>'+(state.mutasi.length?state.mutasi.slice().sort(function(a,b){return b.tanggal.localeCompare(a.tanggal)}).map(function(m){var s=state.siswa.find(function(x){return x.id===m.siswaId})||{};return'<tr><td>'+esc(m.tanggal)+'</td><td>'+esc(s.nama||'Siswa dihapus')+'</td><td>'+esc(m.jenis)+'</td><td>'+esc(m.sekolah)+'</td><td>'+esc(m.alasan||'—')+'</td><td>'+esc(m.nomor||'—')+'</td></tr>'}).join(''):'<tr><td colspan=6>Belum ada mutasi.</td></tr>')+'</tbody></table>'}function renderRecap(){var c=Core.counts(state.siswa),by=function(arr,key){var o={};arr.forEach(function(x){var k=(x[key]||'').slice(0,7)||'tanpa tanggal';o[k]=(o[k]||0)+1});return o},mut=by(state.mutasi,'tanggal'),ag={};state.agenda.filter(function(a){return!a.void}).forEach(function(a){var k=(a.tanggal||'').slice(0,7)||'tanpa tanggal';ag[k]=ag[k]||{masuk:0,keluar:0};ag[k][a.arah]++});$('recapSummary').innerHTML='<div><b>'+state.siswa.length+'</b>Total siswa</div><div><b>'+state.agenda.filter(function(x){return!x.void}).length+'</b>Agenda aktif</div><div><b>'+state.mutasi.length+'</b>Mutasi tercatat</div>';$('recapClass').innerHTML='<table><thead><tr><th>Kelas</th><th>Jumlah siswa</th></tr></thead><tbody>'+Object.keys(c.kelas).sort().map(function(k){return'<tr><td>'+esc(k)+'</td><td class=num>'+c.kelas[k]+'</td></tr>'}).join('')+'</tbody></table>';$('recapMutation').innerHTML='<table><thead><tr><th>Bulan</th><th>Jumlah mutasi</th></tr></thead><tbody>'+Object.keys(mut).sort().map(function(k){return'<tr><td>'+esc(k)+'</td><td class=num>'+mut[k]+'</td></tr>'}).join('')+'</tbody></table>';$('recapLetters').innerHTML='<table><thead><tr><th>Bulan</th><th>Masuk</th><th>Keluar</th></tr></thead><tbody>'+Object.keys(ag).sort().map(function(k){return'<tr><td>'+esc(k)+'</td><td class=num>'+ag[k].masuk+'</td><td class=num>'+ag[k].keluar+'</td></tr>'}).join('')+'</tbody></table>'}function renderAll(){banner();renderProfile();renderStudents();renderAgenda();renderMutasi();renderRecap()}
+function parseCsvLine(line){var semi=0,comma=0,q=false;for(var i=0;i<line.length;i++){var c=line[i];if(c==='"'){if(q&&line[i+1]==='"')i++;else q=!q}else if(!q&&c===';')semi++;else if(!q&&c===',')comma++}var d=semi>0?';':',',out=[],cur='',quoted=false;for(var j=0;j<line.length;j++){var ch=line[j];if(quoted){if(ch==='"'){if(line[j+1]==='"'){cur+='"';j++}else quoted=false}else cur+=ch}else if(ch==='"'&&cur.trim()===''){quoted=true;cur=''}else if(ch===d){out.push(cur.trim());cur=''}else cur+=ch}out.push(cur.trim());return out}function csv(rows){return '\ufeff'+rows.map(function(r){return r.map(function(v){return '"'+String(v==null?'':v).replace(/"/g,'""')+'"'}).join(',')}).join('\n')}function kop(){var p=state.profil,a=[p.alamat,p.kecamatan&&'Kec. '+p.kecamatan,p.kabupaten,p.provinsi].filter(Boolean).join(', ');return(state.example?'<div class=label-example>DATA CONTOH — GANTI DENGAN DATA SEKOLAH ANDA</div>':'')+'<div class=kop><b>'+dot(p.sekolah)+'</b>'+dot(a)+(p.npsn?' | NPSN: '+esc(p.npsn):'')+'</div>'}function sign(role){var p=state.profil;return'<div class=ttd><div>Mengetahui,<br>Kepala Sekolah<div class=space></div><b><u>'+dot(p.kepala)+'</u></b><br>NIP. '+dot(p.nipKepala)+'</div><div>'+dot(p.kota)+', '+new Date().toLocaleDateString('id-ID',{day:'numeric',month:'long',year:'numeric'})+'<br>'+role+'<div class=space></div><b><u>'+dot(role==='Kepala TU'?p.kepalaTU:'')+'</u></b>'+ (role==='Kepala TU'?'<br>NIP. '+dot(p.nipTU):'')+'</div></div>'}function print(html){$('printArea').innerHTML=html;window.print()}function show(x){document.querySelectorAll('.panel').forEach(function(p){p.classList.toggle('active',p.id===x)});document.querySelectorAll('#tabs button').forEach(function(b){b.classList.toggle('active',b.dataset.tab===x)})}
+$('tabs').onclick=function(e){if(e.target.dataset.tab)show(e.target.dataset.tab)};$('saveSiswa').onclick=function(){var name=$('sNama').value.trim();if(!name)return alert('Nama siswa wajib diisi.');var nis=$('sNis').value.trim(),nisn=$('sNisn').value.trim();if(state.siswa.some(function(x){return x!==editStudent&&((nis&&x.nis===nis)||(nisn&&x.nisn===nisn))}))return alert('NIS/NISN sudah dipakai siswa lain.');var s=editStudent||{id:uid('s')};Object.assign(s,{nama:name,nis:$('sNis').value.trim(),nisn:$('sNisn').value.trim(),kelas:$('sKelas').value.trim(),jk:$('sJk').value,lahir:$('sLahir').value,ortu:$('sOrtu').value.trim(),status:$('sStatus').value});if(!editStudent)state.siswa.push(s);save();resetSiswa();renderAll()};$('cancelSiswa').onclick=resetSiswa;$('cariSiswa').oninput=renderStudents;$('filterStatus').onchange=renderStudents;$('importSiswa').onclick=function(){var n=0,skip=0,dupe=0;$('csvSiswa').value.split(/\r?\n/).filter(Boolean).forEach(function(line){var p=parseCsvLine(line);if(!p[0]||/^nama$/i.test(p[0])){skip++;return}if(state.siswa.some(function(s){return(p[2]&&s.nisn===p[2])||(p[1]&&s.nis===p[1])})){dupe++;return}state.siswa.push({id:uid('s'),nama:p[0],nis:p[1]||'',nisn:p[2]||'',kelas:p[3]||'',jk:p[4]||'',lahir:p[5]||'',ortu:p[6]||'',status:['aktif','pindah','lulus'].indexOf((p[7]||'aktif').toLowerCase())>=0?(p[7]||'aktif').toLowerCase():'aktif'});n++});if(save())$('importInfo').textContent='Masuk '+n+', duplikat '+dupe+', dilewati '+skip+'.';renderAll()};$('saveAgenda').onclick=function(){if(!$('aTanggal').value||!$('aPihak').value.trim()||!$('aPerihal').value.trim())return alert('Isi tanggal, asal/tujuan, dan perihal.');var ar=$('aArah').value,dt=$('aTanggal').value,y=Core.year(dt),n=Core.agendaNo(state,ar,y);state.agenda.push({id:uid('a'),arah:ar,agenda:n,tanggal:dt,pihak:$('aPihak').value.trim(),perihal:$('aPerihal').value.trim(),nomor:$('aNomor').value.trim(),ket:$('aKet').value.trim(),void:false});save();['aPihak','aPerihal','aNomor','aKet'].forEach(function(x){$(x).value=''});renderAgenda();renderRecap()};$('generateNomor').onclick=function(){if($('aArah').value!=='keluar')return alert('Generator nomor dipakai untuk surat keluar.');$('aNomor').value=Core.suratNo(state,state.profil,$('aTanggal').value||iso());save()};$('saveMutasi').onclick=function(){if(!$('mSiswa').value||!$('mTanggal').value||!$('mSekolah').value.trim())return alert('Pilih siswa, isi tanggal dan asal/tujuan sekolah.');Core.applyMutation(state,{id:uid('m'),siswaId:$('mSiswa').value,jenis:$('mJenis').value,tanggal:$('mTanggal').value,sekolah:$('mSekolah').value.trim(),alasan:$('mAlasan').value.trim(),nomor:$('mNomor').value.trim()});save();['mSekolah','mAlasan','mNomor'].forEach(function(x){$(x).value=''});renderAll()};function template(){var s=state.siswa.find(function(x){return x.id===$('letterStudent').value})||{},t=$('letterType').value;if(t==='tugas')return'Yang bertanda tangan di bawah ini Kepala '+(state.profil.sekolah||'{sekolah}')+' menugaskan kepada:\n\nNama: {petugas}\n\nUntuk melaksanakan tugas sesuai keperluan sekolah. Surat tugas ini dibuat untuk dipergunakan sebagaimana mestinya.';return t==='pindah'?'Menerangkan bahwa {nama}, NIS {nis}, NISN {nisn}, siswa kelas {kelas}, tercatat sebagai peserta didik di {sekolah}. Yang bersangkutan meneruskan pendidikan ke {tujuan}. Surat keterangan ini dibuat untuk dipergunakan sebagaimana mestinya.':'Menerangkan bahwa {nama}, NIS {nis}, NISN {nisn}, adalah benar siswa aktif kelas {kelas} di {sekolah}. Surat keterangan ini dibuat untuk dipergunakan sebagaimana mestinya.'}function fill(){var s=state.siswa.find(function(x){return x.id===$('letterStudent').value})||{},m=state.mutasi.filter(function(x){return x.siswaId===s.id&&x.jenis==='keluar'}).slice(-1)[0]||{};return $('letterText').value.replace(/\{nama\}/g,s.nama||'…').replace(/\{nisn\}/g,s.nisn||'…').replace(/\{nis\}/g,s.nis||'…').replace(/\{kelas\}/g,s.kelas||'…').replace(/\{sekolah\}/g,state.profil.sekolah||'…').replace(/\{tujuan\}/g,m.sekolah||'…').replace(/\{petugas\}/g,$('taskName').value||'…')} $('fillTemplate').onclick=function(){$('letterText').value=template()};$('letterGenerateNo').onclick=function(){$('letterNumber').value=Core.suratNo(state,state.profil,$('letterDate').value||iso());save()};$('printLetter').onclick=function(){var title=$('letterType').value==='aktif'?'SURAT KETERANGAN SISWA AKTIF':$('letterType').value==='pindah'?'SURAT KETERANGAN PINDAH / MUTASI':'SURAT TUGAS',p=state.profil;print('<div class="sheet port">'+kop()+'<div class=judul>'+title+'</div><div class=meta>Nomor: '+dot($('letterNumber').value)+'<br>Lampiran: —<br>Perihal: '+title+'</div><div class=narrative>'+fill().split('\n').map(esc).join('<br>')+'</div>'+sign('')+'</div>')};$('printSiswa').onclick=function(){var r=state.siswa;print('<div class="sheet land">'+kop()+'<div class=judul>Register Siswa Ringkas</div><div class=meta>Tahun Ajaran: '+dot(state.profil.tahunAjaran)+'</div><table><thead><tr><th>No</th><th>Nama</th><th>NIS</th><th>NISN</th><th>Kelas</th><th>JK</th><th>Tgl Lahir</th><th>Orang Tua/Wali</th><th>Status</th></tr></thead><tbody>'+r.map(function(s,i){return'<tr><td>'+(i+1)+'</td><td>'+esc(s.nama)+'</td><td>'+esc(s.nis)+'</td><td>'+esc(s.nisn)+'</td><td>'+esc(s.kelas)+'</td><td>'+esc(s.jk)+'</td><td>'+esc(s.lahir)+'</td><td>'+esc(s.ortu)+'</td><td>'+esc(s.status)+'</td></tr>'}).join('')+'</tbody></table>'+sign('Kepala TU')+'</div>')};$('printAgenda').onclick=function(){var r=state.agenda;print('<div class="sheet land">'+kop()+'<div class=judul>Buku Agenda Surat</div><table><thead><tr><th>Agenda</th><th>Arah</th><th>Tanggal</th><th>Asal/Tujuan</th><th>Perihal</th><th>Nomor Surat</th><th>Keterangan</th></tr></thead><tbody>'+r.map(function(a){return'<tr><td>'+esc(a.agenda)+(a.void?' (VOID)':'')+'</td><td>'+esc(a.arah)+'</td><td>'+esc(a.tanggal)+'</td><td>'+esc(a.pihak)+'</td><td>'+esc(a.perihal)+'</td><td>'+esc(a.nomor)+'</td><td>'+esc(a.ket)+'</td></tr>'}).join('')+'</tbody></table>'+sign('Kepala TU')+'</div>')};$('csvRegister').onclick=function(){dl('register-siswa.csv',csv([['Nama','NIS','NISN','Kelas','JK','Tanggal Lahir','Orang Tua/Wali','Status']].concat(state.siswa.map(function(s){return[s.nama,s.nis,s.nisn,s.kelas,s.jk,s.lahir,s.ortu,s.status]}))),'text/csv')};$('csvAgenda').onclick=function(){dl('agenda-surat.csv',csv([['Agenda','Arah','Tanggal','Asal/Tujuan','Perihal','Nomor Surat','Keterangan','VOID']].concat(state.agenda.map(function(a){return[a.agenda,a.arah,a.tanggal,a.pihak,a.perihal,a.nomor,a.ket,a.void?'YA':'TIDAK']}))),'text/csv')};$('backupBtn').onclick=function(){dl('backup-administrasi-tu-'+iso()+'.json',JSON.stringify({app:'administrasi-tu.v1',version:1,exportedAt:new Date().toISOString(),data:state},null,2),'application/json')};function restore(t){var o;try{o=JSON.parse(t)}catch(e){return alert('JSON tidak terbaca.')}if(!Core.validBackup(o))return alert('Backup ditolak: format atau versi tidak cocok.');if(confirm('Restore akan mengganti data saat ini ('+o.data.siswa.length+' siswa, '+o.data.agenda.length+' agenda). Lanjut?')){state=o.data;if(save())location.reload()}}$('restoreBtn').onclick=function(){restore($('restoreText').value)};$('restoreFile').onchange=function(){var f=this.files[0];if(f){var r=new FileReader();r.onload=function(){restore(r.result)};r.readAsText(f)}};$('emptyBtn').onclick=function(){if(confirm('Hapus data aplikasi ini dan mulai data kosong?')){state=empty();if(save())location.reload()}};$('seedBtn').onclick=function(){if(confirm('Ganti semua data dengan DATA CONTOH?')){state=seed();if(save())location.reload()}};
+/* ---------- import file Dapodik + agenda (importer bersama) ---------- */
+$('fileSiswa').onchange=function(){var f=this.files[0];this.value='';if(!f)return;
+ Imp.bacaFile(f).then(function(sheets){
+  var pilih=AdapterTU.pilihKuat(sheets,AdapterTU.aliasSiswa,['nama'],2);
+  if(!pilih)return alert('Header nama tidak ditemukan. Pastikan file Daftar PD Dapodik (.xlsx/.csv) atau CSV berheader nama.');
+  var objs=Imp.barisKeObjek(pilih.sheet.rows,pilih.headerIdx,pilih.mapping);
+  var siap=AdapterTU.siapkanSiswa(objs,state.siswa);
+  Imp.pratinjau({judul:'Daftar PD (register siswa)',sheetNama:pilih.sheet.name,
+   mapping:pilih.mapping,header:pilih.header,contoh:siap.baru,
+   ringkasan:siap.baru.length+' masuk, '+siap.duplikat+' duplikat NISN/NIS dilewati, '+
+    siap.rusak+' baris rusak dilewati. Kolom lain (NIK siswa/orang tua) tidak disimpan.'},
+  function(){
+   siap.baru.forEach(function(rec){rec.id=uid('s');state.siswa.push(rec);});
+   if(save())$('importInfo').textContent='Import file: '+siap.baru.length+
+    ' masuk, '+siap.duplikat+' duplikat dilewati, '+siap.rusak+' rusak dilewati.';
+   renderAll();});
+ }).catch(function(e){alert('Gagal membaca file: '+e.message+
+   ' (.xls lama tidak didukung — simpan sebagai .xlsx/CSV.)');});};
+$('fileAgenda').onchange=function(){var f=this.files[0];this.value='';if(!f)return;
+ var arah=$('impAgendaArah').value;
+ Imp.bacaFile(f).then(function(sheets){
+  var pilih=AdapterTU.pilihKuat(sheets,AdapterTU.aliasAgenda,['perihal'],3);
+  if(!pilih)return alert('Header perihal agenda tidak ditemukan. Pastikan file agenda surat (.xlsx/.csv) berheader no agenda/tanggal/asal-tujuan/perihal.');
+  var objs=Imp.barisKeObjek(pilih.sheet.rows,pilih.headerIdx,pilih.mapping);
+  var siap=AdapterTU.siapkanAgenda(objs,arah,state.agenda,state.counters);
+  Imp.pratinjau({judul:'Agenda surat '+arah,sheetNama:pilih.sheet.name,
+   mapping:pilih.mapping,header:pilih.header,contoh:objs,
+   ringkasan:siap.baru.length+' agenda masuk, '+siap.duplikat+
+    ' duplikat (arah+tahun+no agenda) dilewati, '+siap.rusak+
+    ' baris rusak (tanggal/perihal kosong) dilewati. Nomor agenda berikutnya disesuaikan agar tidak bentrok.'},
+  function(){
+   siap.baru.forEach(function(rec){rec.id=uid('a');state.agenda.push(rec);});
+   state.counters=siap.countersBaru;
+   if(save())$('impAgendaInfo').textContent='Import agenda '+arah+': '+
+    siap.baru.length+' masuk, '+siap.duplikat+' duplikat dilewati, '+
+    siap.rusak+' rusak dilewati.';
+   renderAgenda();renderRecap();});
+ }).catch(function(e){alert('Gagal membaca file: '+e.message+
+   ' (.xls lama tidak didukung — simpan sebagai .xlsx/CSV.)');});};
+$('aTanggal').value=$('mTanggal').value=$('letterDate').value=iso();$('letterText').value=template();show('profil');renderAll();}
 </script></body></html>
