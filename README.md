@@ -18,8 +18,9 @@ Video cara pakai: https://youtu.be/taxJCsSxAPo
 | `README.md` | Dokumen ini |
 
 Demo gratis bersifat read-only: kesebelas alat bisa dibuka dan dijelajahi
-dengan data contoh, tetapi tidak bisa mengisi atau mengubah data sendiri,
-mengimpor file, mencetak, atau mengunduh dokumen. Aplikasi penuh
+dengan data contoh, dan contoh dokumennya bisa dipratinjau berwatermark
+DEMO. Demo tidak bisa mengisi atau mengubah data sendiri, mengimpor file,
+mencetak bersih, atau mengunduh dokumen. Aplikasi penuh
 tidak ada di repo ini; file versi penuh dikirim penjual sesudah pembayaran
 dan dibuka dengan kode aktivasi per perangkat atas nama pembeli.
 
@@ -31,10 +32,11 @@ dan dibuka dengan kode aktivasi per perangkat atas nama pembeli.
   Rp450.000): 11 alat, 2 perangkat, 1 nama, pembaruan kecil 12 bulan,
   bantuan aktivasi 30 hari.
 - **Paket Sekolah Rp600.000** sekali bayar: semua isi Paket Guru
-  (11 alat inti sama), 5 perangkat di satu sekolah,
-  nama lisensi nama sekolah.
+  (11 alat inti sama), 5 perangkat terdaftar di satu sekolah,
+  nama lisensi nama sekolah, aktivasi prioritas, onboarding 30 menit.
 - **Sekolah + Akreditasi Rp999.000**: semua isi Paket Sekolah
-  (11 alat inti) + modul akreditasi sebagai tambahan; daftar minat dulu, modul akreditasi
+  (11 alat inti, 5 perangkat) + modul akreditasi sebagai tambahan,
+  onboarding 60 menit; daftar minat dulu, modul akreditasi
   belum selesai dibangun dan belum dijual.
 
 ## Syarat penting
@@ -43,7 +45,10 @@ dan dibuka dengan kode aktivasi per perangkat atas nama pembeli.
   datanya sendiri; pindah data memakai file cadangan.
 - Sekali bayar untuk versi yang dibeli. Ganti perangkat gratis 1 kali
   dalam 12 bulan dengan bukti pembelian.
-- Uang kembali bila aktivasi gagal dan tidak bisa diperbaiki penjual.
+- Garansi kompatibilitas 7 hari sejak file diterima: uang kembali bila
+  aplikasi tidak bisa dibuka, aktivasi gagal, atau fungsi inti tidak jalan
+  di perangkat pembeli dan penjual tidak bisa memperbaikinya. Bukan untuk
+  berubah pikiran sesudah aplikasi aktif dan dipakai.
 - Data ada di perangkat pembeli, tidak dikirim ke server penjual. Unduh
   file cadangan berkala.
 - Alat bantu administrasi, bukan pengganti Dapodik, e-Rapor, atau ARKAS.

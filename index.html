@@ -62,7 +62,9 @@ h1{font-family:Georgia,"Times New Roman",serif;font-weight:600;font-size:clamp(3
 .strip b{color:var(--tinta)}
 .strip .nominal{font-size:19px;color:var(--aksen);font-weight:800}
 .strip s{color:var(--tinta-2)}
-.strip a{margin-left:auto;font-weight:700}
+.strip a{margin-left:auto;font-weight:700;display:inline-flex;align-items:center;min-height:44px}
+footer a{display:inline-flex;align-items:center;min-height:44px}
+.merek{min-height:44px}
 /* isi */
 main{padding:8px 0 10px}
 section{padding:34px 0 6px;scroll-margin-top:64px}
@@ -170,6 +172,9 @@ dialog.pratinjau::backdrop{background:rgba(20,24,32,.62)}
  section{padding:24px 0 6px}
  .in{padding:0 16px}
  .paket,.langkah,.galeri{grid-template-columns:1fr}
+ table.biaya{min-width:0;font-size:13.5px}
+ table.biaya th,table.biaya td{padding:9px 10px}
+ table.biaya td:last-child,table.biaya th:last-child{white-space:normal}
  .hero .aksi .btn{flex:1 1 100%}
  .merek{font-size:15.5px}
 }
@@ -277,7 +282,7 @@ dialog.pratinjau::backdrop{background:rgba(20,24,32,.62)}
 <a class="btn alt" href="#beli">Beli paket ini</a></article>
 <article><h3>Sekolah + Akreditasi</h3><p class="untuk">Sekolah yang menyiapkan akreditasi.</p>
 <p class="harga"><b>Rp999.000</b><span class="sekali">daftar minat dulu</span></p>
-<ul><li><b>Semua isi Paket Sekolah (11 alat inti), ditambah:</b></li><li>Modul akreditasi (tambahan di luar 11 alat inti): bukti per butir, penyusun DKA</li><li>Onboarding 60 menit bersama penjual</li><li>Modul belum selesai, belum dijual</li><li>Nanti naik dari Paket Sekolah cukup bayar selisih Rp399.000</li></ul>
+<ul><li><b>Semua isi Paket Sekolah (11 alat inti), ditambah:</b></li><li>Modul akreditasi (tambahan di luar 11 alat inti): bukti per butir, penyusun DKA</li><li>Lisensi satu sekolah: 5 perangkat terdaftar, sama seperti Paket Sekolah</li><li>Onboarding 60 menit bersama penjual</li><li>Modul belum selesai, belum dijual</li><li>Nanti naik dari Paket Sekolah cukup bayar selisih Rp399.000</li></ul>
 <p class="catatan">Belum bisa dibeli. Sampaikan minat lewat penjual, Anda dikabari saat modulnya jadi.</p></article>
 </div>
 
@@ -346,16 +351,16 @@ dialog.pratinjau::backdrop{background:rgba(20,24,32,.62)}
 <section id="faq">
 <h2>Pertanyaan yang sering muncul</h2>
 <details class="faq"><summary>Apakah harus selalu ada internet?</summary><p>Tidak. Internet hanya untuk mengunduh file dan bertukar kode aktivasi lewat WhatsApp. Sesudah aktif, semua alat jalan offline.</p></details>
-<details class="faq"><summary>Data saya disimpan di mana?</summary><p>Di browser perangkat Anda sendiri, tidak dikirim ke penjual. Karena itu unduh file cadangan berkala dan simpan di tempat lain. Rinciannya di bagian Privasi dan data sekolah di bawah.</p></details>
+<details class="faq"><summary>Data saya disimpan di mana?</summary><p>Di browser perangkat Anda sendiri, tidak dikirim ke penjual. Karena itu unduh cadangan terkunci kata sandi berkala dan simpan di tempat lain. Rinciannya di bagian Privasi dan data sekolah di bawah.</p></details>
 <details class="faq"><summary>Laptop dan HP saya datanya sama?</summary><p>Tidak otomatis. Lisensi 2 perangkat berarti boleh aktif di dua perangkat, datanya tetap terpisah. Samakan lewat file cadangan.</p></details>
 <details class="faq"><summary>Ganti HP atau laptop, lisensi hangus?</summary><p>Tidak. Ganti perangkat gratis 1 kali dalam 12 bulan. Kirim kode perangkat baru ke penjual dengan bukti pembelian.</p></details>
 <details class="faq"><summary>Sudah beli Paket Guru, bisa naik ke Paket Sekolah?</summary><p>Bisa, cukup bayar selisih Rp300.000. Perangkat yang sudah aktif tetap jalan, penjual menerbitkan kode untuk perangkat tambahan sampai total 5 perangkat terdaftar atas nama sekolah. Nanti naik dari Paket Sekolah ke Sekolah + Akreditasi selisihnya Rp399.000 saat modul akreditasi jadi.</p></details>
-<details class="faq"><summary>Format dokumennya resmi?</summary><p>Format mengikuti praktik umum administrasi sekolah dan peraturan terbaru yang relevan, dan bisa disesuaikan. Dana BOS mengikuti format cetakan ARKAS. Paket ini pendamping kerja, bukan pengganti Dapodik, e-Rapor, atau ARKAS.</p></details>
+<details class="faq"><summary>Format dokumennya resmi?</summary><p>Format mengikuti praktik umum administrasi sekolah dan bisa disesuaikan di aplikasi. Tetap periksa format yang diminta dinas atau yayasan Anda sebelum mencetak untuk keperluan resmi. Dana BOS mengikuti format cetakan ARKAS. Paket ini pendamping kerja, bukan pengganti Dapodik, e-Rapor, atau ARKAS.</p></details>
 <details class="faq"><summary>Boleh dibeli pakai Dana BOS?</summary><p>Jangan. Juknis BOSP melarang pembelian perangkat lunak pelaporan dan pendataan dari Dana BOSP. Gunakan dana pribadi atau dana lain yang diperbolehkan.</p></details>
 <details class="faq" id="privasi"><summary>Privasi dan data sekolah</summary>
 <p><b>Data apa yang diproses?</b> Yang Anda isi sendiri: nama sekolah dan pejabatnya, nama siswa dan guru, NIS/NISN, kelas, kehadiran, nilai, surat, inventaris, tabungan, dan transaksi Dana BOS. Kolom NIK dari file Dapodik tidak disimpan. Nama dan nilai siswa adalah data pribadi anak, jadi isilah seperlunya dan jangan masukkan data asli ke demo gratis.</p>
 <p><b>Disimpan di mana?</b> Di browser perangkat Anda. Aplikasi ini tidak mengirim data sekolah ke server penjual dan tidak punya akun. Kode aktivasi diperiksa di dalam file itu sendiri, tanpa internet.</p>
-<p><b>Apa risikonya?</b> Karena datanya hanya di perangkat Anda, data bisa hilang bila data browser dihapus, browser diganti, atau perangkat rusak. Aplikasi memberi tahu bila penyimpanan browser bermasalah atau mulai penuh, dan file cadangan bisa dikunci dengan kata sandi. Tetap unduh cadangan berkala dan simpan di tempat lain.</p>
+<p><b>Apa risikonya?</b> Karena datanya hanya di perangkat Anda, data bisa hilang bila data browser dihapus, browser diganti, atau perangkat rusak. Aplikasi memberi tahu bila penyimpanan browser bermasalah atau mulai penuh, dan cadangan terkunci kata sandi adalah pilihan utama di aplikasi; cadangan tanpa kata sandi diberi peringatan keras karena bisa dibaca siapa pun yang mendapatkan file-nya. Tetap unduh cadangan terkunci berkala dan simpan di tempat lain.</p>
 <p><b>Siapa bertanggung jawab?</b> Sekolah atau pembeli yang mengisi data bertanggung jawab atas izin dan ketepatan data yang dimasukkan, termasuk persetujuan orang tua/wali bila diperlukan. Penjual hanya menerima keterangan yang Anda kirim saat membeli dan aktivasi, misalnya nama lisensi dan kode perangkat.</p>
 <p><b>Ada keluhan atau pertanyaan?</b> Hubungi penjual lewat WhatsApp di nomor yang diumumkan penjual di kanal tempat Anda menemukan halaman ini. Jangan kirim file berisi data siswa untuk urusan aktivasi; tombol Minta Bantuan Aktivasi di aplikasi sudah menyiapkan teks yang aman dikirim.</p>
 </details>
