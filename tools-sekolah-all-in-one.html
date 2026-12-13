@@ -106,7 +106,7 @@ footer{max-width:1080px;margin:18px auto 0;font-size:13px;color:var(--tinta-2)}
 @media(max-width:680px){.grid,.form{grid-template-columns:1fr}.view{padding:16px 12px 28px}header{padding:8px 10px}header h1{font-size:13.5px}.merek-sub{display:none}.logo-slot{flex-basis:34px;width:34px;height:22px}header .baris,header .kiri{gap:6px}#btnMenu{padding:8px;font-size:0;line-height:1}#btnMenu::before{content:'\2630';font-size:18px}#statusLisensi{font-size:10.5px;padding:4px 7px;flex:0 0 auto}header .kiri{flex:1 1 auto}header .kiri>div{min-width:0}}
 @media(prefers-reduced-motion:reduce){aside#samping{transition:none}}
 @media(prefers-color-scheme:dark){:root{--kertas:#171a16;--kartu:#20241f;--tinta:#e9e4d3;--tinta-2:#b6b09c;--garis:#3a3f36;--garis-kuat:#5c6257;--fokus:#e8a33d;--aksen:#f0a35e;--ok:#4ade80;--bahaya:#f87171}
-header{background:#101208}.note{background:#2a2718}.kunci{background:#2e2018;color:#f5c9a8}button.utama{background:#e9e4d3;color:#171a16;border-color:#e9e4d3}}
+header{background:#101208}.note{background:#2a2718}.kunci{background:#2e2018;color:#f5c9a8}.peran button.aktif{background:#2e2018}#statusBackup{background:#2a2718}#statusBackup.aman,#statusSimpan.aman{background:#1d2b1d;border-color:#4d6b4d}#statusSimpan.peringatan{background:#2e2718}#statusSimpan.bahaya{background:#331d1d;color:#fecaca}button.utama{background:#e9e4d3;color:#171a16;border-color:#e9e4d3}}
 @media print{header,aside#samping,#toolBar,#tirai{display:none!important}}
 </style></head><body>
 <header>
@@ -114,13 +114,13 @@ header{background:#101208}.note{background:#2a2718}.kunci{background:#2e2018;col
 </header>
 <div class="tata">
 <aside id="samping">
- <label class="cari">Cari alat<input id="cariAlat" type="search" placeholder="mis. absensi, surat, bos" autocomplete="off"></label>
+ <label class="cari">Cari alat<input id="cariAlat" type="search" placeholder="Cari: absensi, surat, BOS…" autocomplete="off"></label>
  <nav id="menu" aria-label="Menu utama"></nav>
 </aside>
 <div id="tirai" aria-hidden="true"></div>
 <main>
  <div id="toolBar"><a class="btn" href="#/beranda">Kembali ke Beranda</a><b id="toolJudul"></b><span class="info" id="toolInfo"></span><span class="info">Tombol Cetak ada di dalam alat ini.</span></div>
- <iframe id="bingkai" title="Tool aktif"></iframe>
+ <iframe id="bingkai" title="Alat yang sedang dibuka"></iframe>
 
  <section class="view" id="view-beranda"><div class="wrap">
   <h2 class="judul">Mau mengerjakan apa?</h2>
@@ -152,7 +152,7 @@ header{background:#101208}.note{background:#2a2718}.kunci{background:#2e2018;col
   <section class="blok"><h3>1. Data sekolah</h3>
    <p class="ket">Nama sekolah dan pejabatnya dipakai di kop dan tanda tangan dokumen semua alat, termasuk Dana BOS dan Sarpras. Data transaksi Dana BOS tidak disentuh.</p>
    <form id="formProfil"><fieldset id="fsProfil"><div class="form" id="profilFields"></div>
-   <div class="aksi"><button type="submit" class="utama">Simpan profil bersama</button><span class="pesan" id="pesanProfil"></span></div>
+   <div class="aksi"><button type="submit" class="utama">Simpan profil bersama</button><span class="pesan" id="pesanProfil" role="status" aria-live="polite"></span></div>
    </fieldset></form>
   </section>
 
@@ -163,7 +163,7 @@ header{background:#101208}.note{background:#2a2718}.kunci{background:#2e2018;col
     <div class="aksi" style="margin-top:0">
      <label class="btn">Impor Daftar PD (siswa)<input type="file" id="filePD" accept=".xlsx,.csv,.txt" class="sembunyi"></label>
      <label class="btn">Impor Daftar GTK (guru)<input type="file" id="fileGTK" accept=".xlsx,.csv,.txt" class="sembunyi"></label>
-     <span class="pesan" id="pesanImpor"></span>
+     <span class="pesan" id="pesanImpor" role="status" aria-live="polite"></span>
     </div>
    </fieldset>
    <div id="masterRingkasan"></div>
@@ -183,7 +183,7 @@ header{background:#101208}.note{background:#2a2718}.kunci{background:#2e2018;col
     <button type="button" class="utama" id="btnBackup">Unduh file cadangan</button>
     <button type="button" id="btnBackupTerkunci">Unduh cadangan terkunci kata sandi</button>
     <label class="btn">Pulihkan dari file cadangan<input type="file" id="fileRestore" accept=".json,application/json" class="sembunyi"></label>
-    <span class="pesan" id="pesanBackup"></span>
+    <span class="pesan" id="pesanBackup" role="status" aria-live="polite"></span>
    </div></fieldset>
   </section>
  </div></section>
@@ -194,12 +194,13 @@ header{background:#101208}.note{background:#2a2718}.kunci{background:#2e2018;col
   <section class="blok">
    <p class="harga">Harga promo <s>Rp450.000</s> <b>Rp300.000</b></p>
    <p id="aktivasiStatus"></p>
-   <p>ID instalasi perangkat ini (kode permintaan, kirim ke penjual sesudah bayar):</p>
+   <p>ID instalasi perangkat ini (kode permintaan, kirim ke penjual sesudah bayar). Selalu buka file yang sama di browser yang sama; jangan mode privat dan jangan hapus data situs, ID bisa berubah.</p>
    <p class="mono" id="aktivasiId" style="background:var(--kertas);border:1px solid var(--garis);border-radius:8px;padding:10px"></p>
    <div class="aksi" style="margin:0 0 16px"><button type="button" id="btnSalinId">Salin ID instalasi</button></div>
    <label for="kodeAktivasi"><b>Kode aktivasi dari penjual</b></label>
    <textarea class="kode" id="kodeAktivasi" placeholder="Tempel kode TS1.… di sini"></textarea>
-   <div class="aksi"><button type="button" class="utama" id="btnAktifkan">Aktifkan</button><span class="pesan" id="pesanAktivasi"></span></div>
+   <div class="aksi"><button type="button" class="utama" id="btnAktifkan">Aktifkan</button><button type="button" id="btnTempelKode">Tempel kode</button><span class="pesan" id="pesanAktivasi" aria-live="polite"></span></div>
+   <p class="ket">Kode boleh ditempel utuh beserta teks WhatsApp di sekitarnya; spasi dan baris baru tidak masalah. Jangan ubah hurufnya, termasuk huruf besar/kecil.</p>
    <div class="aksi"><button type="button" id="btnBantuanAktivasi">Minta Bantuan Aktivasi</button></div>
    <textarea class="kode sembunyi" id="teksBantuanAktivasi" readonly aria-label="Teks bantuan aktivasi siap kirim"></textarea>
    <p class="ket" style="margin-top:14px">Yang terbuka sesudah aktivasi: edit profil bersama, impor data master Dapodik, backup/restore gabungan, isi data sendiri, dan cetak tanpa watermark. Di mode gratis semua tool bisa dijelajahi dengan data contoh dan contoh dokumen berwatermark DEMO.</p>
@@ -371,7 +372,13 @@ if(typeof module!=="undefined"&&module.exports)module.exports=Imp;
  *   (migrasi: tidak ada kode lama yang tiba-tiba ditolak).
  *
  * API: window.ToolsSekolahGate = { instalasiId(), status(), aktifkan(kode),
- *        verifikasiKode(kode, instalasiId) }
+ *        verifikasiKode(kode, instalasiId), normalisasiKode(kode) }
+ * Kode dari WhatsApp boleh ditempel utuh beserta teks di sekitarnya,
+ * tanda kutip/backtick, spasi, dan baris baru; yang diverifikasi tetap
+ * tanda tangannya, jadi normalisasi tidak pernah menerima kode rusak.
+ * Error verifikasi membawa e.sebab (kosong/format/terpotong/ganda/rusak/
+ * tidak-sah/perangkat-lain/produk-lain/versi/paket/browser) agar UI bisa
+ * memberi langkah berikutnya yang spesifik.
  * status() -> { aktif, nama, instalasi, paket, maksPerangkat,
  *   perangkatKe, terbit, diaktifkanPada, penyimpanan, peringatan }
  * Event: document.dispatchEvent(new CustomEvent('toolssekolah:aktivasi',
@@ -437,11 +444,14 @@ if(typeof module!=="undefined"&&module.exports)module.exports=Imp;
 
   function instalasiId() {
     var id = baca(KUNCI_INSTALASI);
-    if (!id || !/^TS-[A-Z0-9-]{4,}$/i.test(id)) {
+    if (!id || !/^TS-[A-Z0-9-]{4,}$/i.test(String(id).trim())) {
       id = buatIdInstalasi();
       simpan(KUNCI_INSTALASI, id);
+      return id;
     }
-    return id.toUpperCase();
+    id = String(id).trim().toUpperCase();
+    if (baca(KUNCI_INSTALASI) !== id) simpan(KUNCI_INSTALASI, id);
+    return id;
   }
 
   function b64uKeBytes(s) {
@@ -451,6 +461,12 @@ if(typeof module!=="undefined"&&module.exports)module.exports=Imp;
     var bytes = new Uint8Array(bin.length);
     for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
     return bytes;
+  }
+
+  function bytesKeB64u(bytes) {
+    var bin = '';
+    for (var i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+    return global.btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
   }
 
   var kunciPublikPromise = null;
@@ -463,68 +479,180 @@ if(typeof module!=="undefined"&&module.exports)module.exports=Imp;
     return kunciPublikPromise;
   }
 
-  // Verifikasi murni (tanpa DOM): kembalikan payload bila sah, lempar Error
-  // berbahasa Indonesia bila tidak. instalasiDiharapkan = ID perangkat ini.
-  function verifikasiKode(kode, instalasiDiharapkan) {
-    if (!global.crypto || !global.crypto.subtle) {
-      return Promise.reject(new Error('Browser ini tidak mendukung verifikasi kode (WebCrypto). Coba browser yang lebih baru.'));
+  function galat(sebab, pesan, detail) {
+    var e = new Error(pesan);
+    e.sebab = sebab;
+    if (detail) e.detail = detail;
+    return e;
+  }
+
+  // Ekstrak kandidat kode dari teks tempelan apa adanya (pesan WhatsApp
+  // utuh, tanda kutip/backtick/bintang di sekelilingnya, spasi dan baris
+  // baru di tengah kode, awalan "ts1." huruf kecil). Ini hanya soal
+  // bentuk: kandidat tetap harus lulus verifikasi tanda tangan, jadi
+  // kode yang berubah satu huruf pun tetap ditolak. Huruf di dalam kode
+  // peka besar/kecil (base64url) dan tidak pernah diubah di sini.
+  function ekstrakKandidat(input) {
+    var teks = String(input == null ? '' : input)
+      .replace(/[\u200b-\u200d\ufeff]/g, '');
+    if (!teks.trim()) {
+      return { kandidat: [], sebab: 'kosong',
+        pesan: 'Kotak kode masih kosong. Tempel kode aktivasi dari penjual (diawali TS1.) lalu tekan Aktifkan.' };
     }
-    var bersih = String(kode || '').trim().replace(/\s+/g, '');
-    var bagian = bersih.split('.');
-    if (bagian.length !== 3 || bagian[0] !== 'TS1' || !bagian[1] || !bagian[2]) {
-      return Promise.reject(new Error('Format kode salah. Tempel kode lengkap yang diawali TS1.'));
+    var pola = /TS1\s*\.\s*([A-Za-z0-9_-]+(?:\s+(?!TS1\s*\.)[A-Za-z0-9_-]+)*?)\s*\.\s*([A-Za-z0-9_-]+(?:\s+(?!TS1\s*\.)[A-Za-z0-9_-]+)*)/gi;
+    var kandidat = [], terlihat = {}, adaTs1 = /TS1\s*\./i.test(teks);
+    var sebabGagal = null, m;
+    while ((m = pola.exec(teks)) !== null) {
+      var payloadSeg = m[1].replace(/\s+/g, '');
+      // Segmen tanda tangan sah selalu 86 karakter (64 byte). Kata-kata
+      // sesudah kode dalam pesan yang sama tidak ikut tertelan: akumulasi
+      // berhenti tepat di 86; token yang melompati batas = kode rusak/
+      // terpotong, bukan kode yang diam-diam dipotong di sini.
+      var token = m[2].split(/\s+/), sigSeg = '', pas = false;
+      for (var i = 0; i < token.length; i++) {
+        if (sigSeg.length + token[i].length === 86) { sigSeg += token[i]; pas = true; break; }
+        if (sigSeg.length + token[i].length > 86) break;
+        sigSeg += token[i];
+      }
+      if (!pas) { sebabGagal = sebabGagal || 'terpotong'; continue; }
+      if (payloadSeg.length < 20 || payloadSeg.length % 4 === 1) {
+        sebabGagal = sebabGagal || 'rusak'; continue;
+      }
+      var kode = 'TS1.' + payloadSeg + '.' + sigSeg;
+      if (!terlihat[kode]) { terlihat[kode] = 1; kandidat.push(kode); }
     }
+    if (!kandidat.length) {
+      if (sebabGagal === 'terpotong' || adaTs1) {
+        return { kandidat: [], sebab: 'terpotong',
+          pesan: 'Kode tampak terpotong atau belum lengkap. Salin ulang kode utuh dari penjual (tekan lama pesannya, pilih Salin), tempel tanpa mengubah hurufnya, lalu tekan Aktifkan.' };
+      }
+      if (sebabGagal === 'rusak') {
+        return { kandidat: [], sebab: 'rusak',
+          pesan: 'Kode terbaca rusak. Tempel ulang kode lengkap dari penjual, jangan diketik manual.' };
+      }
+      return { kandidat: [], sebab: 'format',
+        pesan: 'Format kode belum benar. Kode aktivasi adalah teks panjang yang diawali TS1. Tempel kode lengkap dari penjual lalu tekan Aktifkan.' };
+    }
+    return { kandidat: kandidat };
+  }
+
+  // Bentuk kanonik satu kode dari tempelan; melempar galat bersebab bila
+  // tidak ada kandidat utuh atau ada lebih dari satu kode berbeda.
+  function normalisasiKode(input) {
+    var hasil = ekstrakKandidat(input);
+    if (!hasil.kandidat.length) throw galat(hasil.sebab, hasil.pesan);
+    if (hasil.kandidat.length > 1) {
+      throw galat('ganda',
+        'Ada lebih dari satu kode aktivasi di tempelan itu. Tempel satu kode saja, yaitu kode terbaru dari penjual untuk perangkat ini.');
+    }
+    return hasil.kandidat[0];
+  }
+
+  function verifikasiSatu(kode, instalasiDiharapkan) {
+    var bagian = kode.split('.');
     var payloadBytes, sigBytes;
     try {
       payloadBytes = b64uKeBytes(bagian[1]);
       sigBytes = b64uKeBytes(bagian[2]);
     } catch (e) {
-      return Promise.reject(new Error('Kode rusak (tidak terbaca). Tempel ulang kode lengkap dari penjual.'));
+      return Promise.reject(galat('rusak',
+        'Kode terbaca rusak. Tempel ulang kode lengkap dari penjual, jangan diketik manual.'));
     }
     if (sigBytes.length !== 64) {
-      return Promise.reject(new Error('Kode rusak (tanda tangan tidak lengkap). Tempel ulang kode lengkap dari penjual.'));
+      return Promise.reject(galat('terpotong',
+        'Kode tampak terpotong. Salin ulang kode utuh dari penjual lalu tempel tanpa mengubah hurufnya.'));
     }
     return kunciPublik().then(function (key) {
       return global.crypto.subtle.verify(
         { name: 'ECDSA', hash: 'SHA-256' }, key, sigBytes, payloadBytes
       );
     }).then(function (sah) {
-      if (!sah) throw new Error('Kode tidak sah. Periksa lagi kode dari penjual, jangan diubah satu huruf pun.');
+      if (!sah) throw galat('tidak-sah',
+        'Kode ditolak karena isinya tidak cocok dengan tanda tangan penjual. Biasanya ada huruf yang berubah, hilang, atau huruf besar/kecilnya berubah saat menyalin. Jangan ketik ulang manual: salin kode persis seperti dikirim penjual lalu tempel. Bila tetap ditolak, minta penjual mengirim ulang kodenya.');
       var data;
       try { data = JSON.parse(new TextDecoder().decode(payloadBytes)); }
-      catch (e) { throw new Error('Kode rusak (isi tidak terbaca).'); }
+      catch (e) { throw galat('rusak', 'Kode terbaca rusak (isinya tidak terbaca). Minta penjual mengirim ulang kodenya.'); }
       if (!data || typeof data !== 'object' || Array.isArray(data)) {
-        throw new Error('Kode rusak (isi tidak terbaca).');
+        throw galat('rusak', 'Kode terbaca rusak (isinya tidak terbaca). Minta penjual mengirim ulang kodenya.');
       }
-      if (data.v !== 1) throw new Error('Kode versi lama/tidak dikenal. Minta kode baru ke penjual.');
-      if (data.produk !== PRODUK) throw new Error('Kode ini untuk produk lain, bukan aplikasi ini.');
+      if (data.v !== 1) throw galat('versi', 'Kode ini versi lama atau tidak dikenal aplikasi ini. Minta kode baru ke penjual lewat WhatsApp, sertakan ID instalasi perangkat ini.');
+      if (data.produk !== PRODUK) throw galat('produk-lain', 'Kode ini untuk produk lain, bukan DewantoroLABS. Periksa lagi kode dari penjual, mungkin tertukar dengan kode produk lain. Bila tetap gagal, kirim ID instalasi perangkat ini ke penjual lewat WhatsApp.');
       // Paket: kode lama tanpa paket = Paket Guru (migrasi diterima).
       var paket = data.paket === undefined ? 'guru' : data.paket;
-      if (!PAKET[paket]) throw new Error('Kode rusak (paket tidak dikenal). Minta kode baru ke penjual.');
+      if (!PAKET[paket]) throw galat('paket', 'Kode terbaca rusak (paketnya tidak dikenal). Minta kode baru ke penjual lewat WhatsApp.');
       var maks = PAKET[paket].maks;
       if (data.maksPerangkat !== undefined && data.maksPerangkat !== maks) {
-        throw new Error('Kode rusak (batas perangkat tidak cocok dengan paket). Minta kode baru ke penjual.');
+        throw galat('paket', 'Kode terbaca rusak (batas perangkat tidak cocok dengan paketnya). Minta kode baru ke penjual lewat WhatsApp.');
       }
       if (data.perangkatKe !== undefined &&
           (!Number.isInteger(data.perangkatKe) || data.perangkatKe < 1 || data.perangkatKe > maks)) {
-        throw new Error('Kode rusak (nomor perangkat tidak masuk akal). Minta kode baru ke penjual.');
+        throw galat('paket', 'Kode terbaca rusak (nomor perangkatnya tidak masuk akal). Minta kode baru ke penjual lewat WhatsApp.');
       }
       if (typeof data.nama !== 'string' || !data.nama.trim() || data.nama.length > 120) {
-        throw new Error('Kode rusak (nama lisensi kosong/tidak wajar).');
+        throw galat('rusak', 'Kode terbaca rusak (nama lisensinya kosong atau tidak wajar). Minta kode baru ke penjual lewat WhatsApp.');
       }
       if (typeof data.terbit !== 'string' ||
           !/^\d{4}-\d{2}-\d{2}$/.test(data.terbit) ||
           isNaN(Date.parse(data.terbit + 'T00:00:00Z'))) {
-        throw new Error('Kode rusak (tanggal terbit tidak terbaca). Minta kode baru ke penjual.');
+        throw galat('rusak', 'Kode terbaca rusak (tanggal terbitnya tidak terbaca). Minta kode baru ke penjual lewat WhatsApp.');
       }
-      if (String(data.instalasi || '').toUpperCase() !== String(instalasiDiharapkan || '').toUpperCase()) {
-        throw new Error('Kode ini untuk perangkat lain. Kirim ID instalasi perangkat ini ke penjual untuk diterbitkan kode perangkat ini (' +
-          PAKET[paket].label + ' mencakup ' + maks + ' perangkat).');
+      var idKode = String(data.instalasi || '').toUpperCase();
+      var idIni = String(instalasiDiharapkan || '').toUpperCase();
+      if (idKode !== idIni) {
+        throw galat('perangkat-lain',
+          'Kode ini diterbitkan untuk perangkat lain (' + (idKode || 'ID tidak terbaca') +
+          '), sedangkan ID instalasi perangkat ini ' + (idIni || '-') +
+          '. Salin ID instalasi perangkat ini, kirim ke penjual lewat WhatsApp, lalu tempel kode baru yang diterbitkan untuk ID tersebut. ' +
+          PAKET[paket].label + ' mencakup ' + maks + ' perangkat, tiap perangkat memakai ID-nya sendiri.',
+          { instalasiKode: idKode, instalasiIni: idIni, paket: paket, maksPerangkat: maks });
       }
       data.paket = paket;
       data.maksPerangkat = maks;
       data.nama = data.nama.trim();
+      // Bentuk kanonik: bit padding di karakter terakhir segmen tidak
+      // boleh melahirkan banyak ejaan untuk kode yang sama.
+      data.kodeBersih = 'TS1.' + bytesKeB64u(payloadBytes) + '.' + bytesKeB64u(sigBytes);
       return data;
+    });
+  }
+
+  // Verifikasi murni (tanpa DOM): kembalikan payload bila sah, lempar galat
+  // bersebab bila tidak. Tempelan boleh memuat teks lain di sekitar kode;
+  // bila ada beberapa kandidat, yang diterima hanya yang tanda tangannya
+  // sah untuk perangkat ini, dan hanya bila tepat satu yang sah.
+  function verifikasiKode(kode, instalasiDiharapkan) {
+    if (!global.crypto || !global.crypto.subtle) {
+      return Promise.reject(galat('browser',
+        'Browser ini tidak bisa memeriksa kode aktivasi. Buka file ini dengan Chrome atau Edge versi terbaru, di browser biasa (bukan mode privat).'));
+    }
+    var hasil = ekstrakKandidat(kode);
+    if (!hasil.kandidat.length) {
+      return Promise.reject(galat(hasil.sebab, hasil.pesan));
+    }
+    var sah = [], galatList = [];
+    var rantai = Promise.resolve();
+    hasil.kandidat.forEach(function (k) {
+      rantai = rantai.then(function () {
+        return verifikasiSatu(k, instalasiDiharapkan).then(
+          function (data) { sah.push(data); },
+          function (e) { galatList.push(e); });
+      });
+    });
+    return rantai.then(function () {
+      if (sah.length === 1) return sah[0];
+      if (sah.length > 1) {
+        throw galat('ganda',
+          'Ada lebih dari satu kode sah di tempelan itu. Tempel satu kode saja, yaitu kode terbaru dari penjual untuk perangkat ini.');
+      }
+      // Laporkan sebab paling informatif, bukan sekadar yang pertama.
+      var urutan = ['perangkat-lain', 'produk-lain', 'versi', 'paket',
+                    'tidak-sah', 'terpotong', 'rusak', 'format', 'kosong'];
+      for (var i = 0; i < urutan.length; i++) {
+        for (var j = 0; j < galatList.length; j++) {
+          if (galatList[j].sebab === urutan[i]) throw galatList[j];
+        }
+      }
+      throw galatList[0] || galat('rusak', 'Kode terbaca rusak. Tempel ulang kode lengkap dari penjual.');
     });
   }
 
@@ -562,7 +690,8 @@ if(typeof module!=="undefined"&&module.exports)module.exports=Imp;
   function aktifkan(kode) {
     var urutan = ++urutanCek;
     return verifikasiKode(kode, instalasiId()).then(function (data) {
-      var tersimpan = simpan(KUNCI_LISENSI, String(kode).trim().replace(/\s+/g, ''));
+      var tersimpan = simpan(KUNCI_LISENSI, data.kodeBersih) &&
+        baca(KUNCI_LISENSI) === data.kodeBersih;
       var hariIni = new Date().toISOString().slice(0, 10);
       simpan(KUNCI_META, JSON.stringify({ diaktifkanPada: hariIni }));
       hapus(KUNCI_PERINGATAN);
@@ -573,10 +702,7 @@ if(typeof module!=="undefined"&&module.exports)module.exports=Imp;
         umumkan();
       }
       if (!tersimpan) {
-        data.peringatanPenyimpanan = 'Kode sah, tetapi browser menolak menyimpan ' +
-          'aktivasi (mode privat / penyimpanan diblokir). Aktivasi ini hilang ' +
-          'saat halaman dimuat ulang. Buka file ini di browser biasa, lalu ' +
-          'tempel kode yang sama sekali lagi.';
+        data.peringatanPenyimpanan = 'Kode sah dan aplikasi aktif sekarang, tetapi browser menolak menyimpan aktivasi (mode privat, penyimpanan diblokir, atau ruang simpan penuh). Aktivasi ini hilang saat halaman dimuat ulang. Buka file yang sama di browser biasa, lalu tempel kode yang sama sekali lagi. ID instalasi bisa berubah di browser lain, jadi bila kode ditolak sebagai kode perangkat lain, kirim ID instalasi yang tampil di sana ke penjual.';
       }
       return data;
     });
@@ -638,7 +764,8 @@ if(typeof module!=="undefined"&&module.exports)module.exports=Imp;
     el.panelStatus = buatEl('p');
     el.panel.appendChild(el.panelStatus);
     el.panel.appendChild(buatEl('p', null,
-      'ID instalasi perangkat ini (kode permintaan — kirim ke penjual sesudah bayar):'));
+      'ID instalasi perangkat ini (kode permintaan, kirim ke penjual sesudah bayar). ' +
+      'Selalu buka file yang sama di browser yang sama; jangan mode privat dan jangan hapus data situs, ID bisa berubah.'));
     el.panelId = buatEl('p', 'ts-gate-id');
     el.panel.appendChild(el.panelId);
     var label = buatEl('label', null, 'Kode aktivasi dari penjual');
@@ -653,13 +780,17 @@ if(typeof module!=="undefined"&&module.exports)module.exports=Imp;
     el.btnAktifkan.type = 'button';
     el.btnSalin = buatEl('button', 'ts-gate-ringan', 'Salin ID instalasi');
     el.btnSalin.type = 'button';
+    el.btnTempel = buatEl('button', 'ts-gate-ringan', 'Tempel kode');
+    el.btnTempel.type = 'button';
     el.btnTutup = buatEl('button', 'ts-gate-ringan', 'Tutup');
     el.btnTutup.type = 'button';
     aksi.appendChild(el.btnAktifkan);
+    aksi.appendChild(el.btnTempel);
     aksi.appendChild(el.btnSalin);
     aksi.appendChild(el.btnTutup);
     el.panel.appendChild(aksi);
     el.msg = buatEl('p', 'ts-gate-msg');
+    el.msg.setAttribute('aria-live', 'polite');
     el.panel.appendChild(el.msg);
     el.panel.appendChild(buatEl('p', null,
       'Paket Guru mencakup 2 perangkat, Paket Sekolah 5 perangkat. Aktivasi sekali per perangkat, sesudah itu aplikasi jalan offline penuh.'));
@@ -670,14 +801,36 @@ if(typeof module!=="undefined"&&module.exports)module.exports=Imp;
     });
     el.btnSalin.addEventListener('click', function () {
       var id = instalasiId();
-      function selesai() { tampilPesan('ID instalasi disalin: ' + id, 'ok'); }
-      if (global.navigator && global.navigator.clipboard && global.navigator.clipboard.writeText) {
-        global.navigator.clipboard.writeText(id).then(selesai, function () {
-          tampilPesan('Salin manual ID ini: ' + id, '');
-        });
-      } else {
-        tampilPesan('Salin manual ID ini: ' + id, '');
+      function selesai() { tampilPesan('ID instalasi disalin: ' + id + '. Kirim ke penjual lewat WhatsApp.', 'ok'); }
+      function manual() {
+        var ok = false;
+        try {
+          var r = document.createRange();
+          r.selectNodeContents(el.panelId);
+          var sel = global.getSelection();
+          sel.removeAllRanges(); sel.addRange(r);
+          ok = document.execCommand && document.execCommand('copy');
+        } catch (e) { ok = false; }
+        if (ok) selesai();
+        else tampilPesan('ID instalasi sudah ditandai di atas. Tekan lama lalu Salin, atau salin manual: ' + id, '');
       }
+      if (global.navigator && global.navigator.clipboard && global.navigator.clipboard.writeText) {
+        global.navigator.clipboard.writeText(id).then(selesai, manual);
+      } else manual();
+    });
+    el.btnTempel.addEventListener('click', function () {
+      function gagal() {
+        el.input.focus();
+        tampilPesan('Browser tidak mengizinkan tempel otomatis. Tekan lama kotak kode lalu pilih Tempel, atau tekan Ctrl+V.', '');
+      }
+      if (global.navigator && global.navigator.clipboard && global.navigator.clipboard.readText) {
+        global.navigator.clipboard.readText().then(function (teks) {
+          if (!teks) { gagal(); return; }
+          el.input.value = teks;
+          tampilPesan('Kode ditempel. Tekan Aktifkan.', 'ok');
+          el.btnAktifkan.focus();
+        }, gagal);
+      } else gagal();
     });
     el.btnAktifkan.addEventListener('click', function () {
       tampilPesan('Memeriksa kode…', '');
@@ -721,6 +874,10 @@ if(typeof module!=="undefined"&&module.exports)module.exports=Imp;
     var kodeDicek = tersimpan;
     verifikasiKode(tersimpan, instalasiId()).then(function (data) {
       if (urutan !== urutanCek) return; // sudah ada aktivasi yang lebih baru
+      if (data.kodeBersih && tersimpan !== data.kodeBersih) {
+        simpan(KUNCI_LISENSI, data.kodeBersih);
+      }
+      hapus(KUNCI_PERINGATAN);
       terapkanData(data);
       gambarUlang();
       umumkan();
@@ -730,14 +887,18 @@ if(typeof module!=="undefined"&&module.exports)module.exports=Imp;
       // karena data browser terhapus / ganti browser, atau storage tersalin
       // dari perangkat lain). Buang kodenya TAPI tinggalkan penjelasan yang
       // tampil di halaman aktivasi — jangan diam-diam kembali belum aktif.
-      if (baca(KUNCI_LISENSI) === kodeDicek) {
+      if (e && e.sebab === 'browser') {
+        // Browser tidak bisa memeriksa kode bukan berarti kodenya mati:
+        // jangan hapus lisensi tersimpan, cukup beri tahu jalan keluarnya.
+        simpan(KUNCI_PERINGATAN, e.message +
+          ' Kode aktivasi Anda tidak dihapus.');
+      } else if (baca(KUNCI_LISENSI) === kodeDicek) {
         hapus(KUNCI_LISENSI);
         hapus(KUNCI_META);
         simpan(KUNCI_PERINGATAN,
-          'Aktivasi lama tidak berlaku di perangkat/browser ini (' +
-          (e && e.message ? e.message : 'kode tidak sah') + ') ' +
-          'Bila Anda sudah membeli: kirim ID instalasi perangkat ini ke ' +
-          'penjual untuk diterbitkan kode pengganti (reset perangkat).');
+          'Aktivasi lama tidak berlaku di perangkat/browser ini. ' +
+          (e && e.message ? e.message : 'Kode tidak sah.') + ' ' +
+          'Bila Anda sudah membeli, ini biasanya karena ganti perangkat/browser, file dibuka dari tempat lain, atau data browser terhapus. Kirim ID instalasi perangkat ini ke penjual untuk diterbitkan kode pengganti.');
       }
       statusSekarang = { aktif: false, nama: null, instalasi: instalasiId(),
         paket: null, maksPerangkat: null, perangkatKe: null, terbit: null,
@@ -752,6 +913,7 @@ if(typeof module!=="undefined"&&module.exports)module.exports=Imp;
     status: status,
     aktifkan: aktifkan,
     verifikasiKode: verifikasiKode,
+    normalisasiKode: normalisasiKode,
     PRODUK: PRODUK
   };
   global.ToolsSekolahGate = api;
@@ -1392,7 +1554,7 @@ $("formProfil").addEventListener("submit",function(e){
   });
   try{simpanProfilBersama(p);$("pesanProfil").textContent="Profil bersama tersimpan. Tool menerima salinannya saat dibuka.";
     $("pesanProfil").className="pesan ok";}
-  catch(err){$("pesanProfil").textContent="Gagal menyimpan: "+err.message;$("pesanProfil").className="pesan err";}
+  catch(err){$("pesanProfil").textContent="Profil belum tersimpan. Penyimpanan browser mungkin penuh atau diblokir: unduh file cadangan, lalu coba lagi. (Detail: "+err.message+")";$("pesanProfil").className="pesan err";}
 });
 
 /* ---------- impor master Dapodik ---------- */
@@ -1465,18 +1627,46 @@ function imporMaster(file,jenis){
           }else{m.guru.push(g);tambah++}
         });
       }
-      try{simpanMaster(m)}catch(e){pesan.textContent="Gagal menyimpan master: "+e.message;pesan.className="pesan err";return}
+      try{simpanMaster(m)}catch(e){pesan.textContent="Data belum tersimpan, penyimpanan browser mungkin penuh. Unduh file cadangan dan hapus data lama, lalu impor lagi. (Detail: "+e.message+")";pesan.className="pesan err";return}
       pesan.textContent="Impor selesai: "+tambah+" ditambah, "+diperbarui+" diperbarui. Total master: "+m.siswa.length+" siswa, "+m.guru.length+" guru.";
       pesan.className="pesan ok";
       gambarMaster();
     });
   }).catch(function(e){
-    pesan.textContent="Gagal membaca file: "+e.message;pesan.className="pesan err";
+    pesan.textContent="File belum bisa dibaca. Pastikan file cadangan/impor yang dipilih benar, lalu coba lagi. (Detail: "+e.message+")";pesan.className="pesan err";
   });
 }
 $("filePD").addEventListener("change",function(e){if(e.target.files[0])imporMaster(e.target.files[0],"pd");e.target.value=""});
 $("fileGTK").addEventListener("change",function(e){if(e.target.files[0])imporMaster(e.target.files[0],"gtk");e.target.value=""});
 
+
+/* Dialog kata sandi: input type=password (prompt browser menampilkan
+   kata sandi polos saat diketik). Mengembalikan Promise<string|null>. */
+function mintaSandi(judul,ket){
+  return new Promise(function(selesai){
+    var lama=document.getElementById("dialogSandi");if(lama)lama.remove();
+    var d=document.createElement("dialog");d.id="dialogSandi";
+    d.setAttribute("aria-label",judul);
+    d.style.cssText="border:1px solid var(--garis-kuat);border-radius:12px;background:var(--kartu);color:var(--tinta);padding:20px;max-width:min(400px,92vw);font:inherit";
+    var h=document.createElement("h3");h.textContent=judul;h.style.margin="0 0 6px";d.appendChild(h);
+    if(ket){var k=document.createElement("p");k.textContent=ket;k.style.cssText="margin:0 0 12px;font-size:14px;color:var(--tinta-2)";d.appendChild(k)}
+    var inp=document.createElement("input");inp.type="password";inp.autocomplete="off";
+    inp.setAttribute("aria-label","Kata sandi");
+    inp.style.cssText="width:100%;min-height:44px;padding:9px 11px;border:1px solid var(--garis-kuat);border-radius:8px;background:var(--kartu);color:var(--tinta);font:inherit;box-sizing:border-box";
+    d.appendChild(inp);
+    var baris=document.createElement("div");baris.className="aksi";
+    var ok=document.createElement("button");ok.type="button";ok.className="utama";ok.textContent="Lanjut";
+    var batal=document.createElement("button");batal.type="button";batal.textContent="Batal";
+    baris.appendChild(ok);baris.appendChild(batal);d.appendChild(baris);
+    document.body.appendChild(d);
+    function tutup(nilai){d.close();d.remove();selesai(nilai)}
+    ok.addEventListener("click",function(){tutup(inp.value)});
+    batal.addEventListener("click",function(){tutup(null)});
+    inp.addEventListener("keydown",function(e){if(e.key==="Enter"){e.preventDefault();tutup(inp.value)}});
+    d.addEventListener("cancel",function(){d.remove();selesai(null)});
+    d.showModal();inp.focus();
+  });
+}
 /* ---------- backup / restore gabungan ---------- */
 function buatBackup(){
   var tools={};
@@ -1535,10 +1725,11 @@ $("btnBackupTerkunci").addEventListener("click",function(){
   if(!gateAktif)return;
   var pesan=$("pesanBackup");
   if(!window.crypto||!crypto.subtle){pesan.textContent="Browser ini tidak mendukung cadangan terkunci. Pakai Chrome atau Edge terbaru, atau unduh cadangan biasa.";pesan.className="pesan err";return}
-  var sandi=prompt("Buat kata sandi untuk file cadangan ini (minimal 8 karakter). Catat di tempat aman: kata sandi hilang berarti file tidak bisa dibuka lagi.");
+  mintaSandi("Buat kata sandi cadangan","Minimal 8 karakter. Catat di tempat aman: kata sandi hilang berarti file tidak bisa dibuka lagi.").then(function(sandi){
   if(sandi===null)return;
   if(sandi.length<8){pesan.textContent="Kata sandi terlalu pendek, minimal 8 karakter. File belum dibuat.";pesan.className="pesan err";return}
-  if(prompt("Ulangi kata sandi yang sama:")!==sandi){pesan.textContent="Kata sandi tidak sama. File belum dibuat.";pesan.className="pesan err";return}
+  mintaSandi("Ulangi kata sandi","Ketik sekali lagi kata sandi yang sama.").then(function(ulang){
+  if(ulang!==sandi){pesan.textContent="Kata sandi tidak sama. File belum dibuat.";pesan.className="pesan err";return}
   pesan.textContent="Mengunci file cadangan…";pesan.className="pesan";
   enkripsiCadangan(buatBackup(),sandi).then(function(isi){
     unduhTeks("backup-tools-sekolah-terkunci-"+new Date().toISOString().slice(0,10)+".json",isi);
@@ -1546,7 +1737,8 @@ $("btnBackupTerkunci").addEventListener("click",function(){
     statusBackupGambar();
     pesan.textContent="Cadangan terkunci terunduh ("+Math.round(isi.length/1024)+" KB). Simpan file dan kata sandinya di tempat berbeda.";
     pesan.className="pesan ok";
-  }).catch(function(e){pesan.textContent="Gagal membuat cadangan terkunci: "+e.message;pesan.className="pesan err"});
+  }).catch(function(e){pesan.textContent="Cadangan terkunci belum terbuat. Coba lagi, atau unduh cadangan biasa. (Detail: "+e.message+")";pesan.className="pesan err"});
+  });});
 });
 var KOLEKSI={
  "perangkat-pembelajaran":["students","tps","modules","journals","assessments"],
@@ -1651,16 +1843,17 @@ function restoreBackup(file){
       if(o.app!=="tools-sekolah-all-in-one"||!o.salt||!o.iv||!o.isi){
         pesan.textContent="Restore ditolak: file terkunci tidak dikenal. Data lama utuh.";pesan.className="pesan err";return;
       }
-      var sandi=prompt("File ini terkunci. Masukkan kata sandi cadangannya:");
+      mintaSandi("File cadangan terkunci","Masukkan kata sandi yang dibuat saat file ini diunduh.").then(function(sandi){
       if(sandi===null){pesan.textContent="Restore dibatalkan.";pesan.className="pesan";return}
       pesan.textContent="Membuka file terkunci…";pesan.className="pesan";
       dekripsiCadangan(o,sandi).then(function(terbuka){lanjutRestore(terbuka)})
         .catch(function(){pesan.textContent="Kata sandi salah atau file rusak. Data lama utuh.";pesan.className="pesan err"});
+      });
       return;
     }
     lanjutRestore(o);
   }).catch(function(e){
-    pesan.textContent="Gagal membaca file: "+e.message;pesan.className="pesan err";
+    pesan.textContent="File belum bisa dibaca. Pastikan file cadangan/impor yang dipilih benar, lalu coba lagi. (Detail: "+e.message+")";pesan.className="pesan err";
   });
 }
 function lanjutRestore(o){
@@ -1668,7 +1861,7 @@ function lanjutRestore(o){
   {
     var salah;try{salah=validasiRestore(o)}catch(e){salah=e.message}
     if(salah){pesan.textContent="Restore ditolak: "+salah+". Data lama utuh.";pesan.className="pesan err";return}
-    if(!confirm("Restore backup gabungan ini?\n\n"+ringkasanBackup(o)+"\n\nData tool yang ada di file akan diganti. Tool yang tidak ada di file tidak disentuh.")){
+    if(!confirm("Restore backup gabungan ini?\n\n"+ringkasanBackup(o)+"\n\nData tool yang ada di file akan diganti. Tool yang tidak ada di file tidak disentuh.\n\nFile cadangan tidak memuat lisensi: aktivasi dan ID instalasi perangkat ini tidak berubah.")){
       pesan.textContent="Restore dibatalkan.";pesan.className="pesan";return;
     }
     /* atomik: snapshot -> tulis -> rollback bila gagal */
@@ -1702,7 +1895,7 @@ function lanjutRestore(o){
         :"Restore gagal ("+e.message+") dan pengembalian data lama tidak terverifikasi. Pakai file cadangan-sebelum-pulihkan yang baru terunduh untuk memulihkan.";
       pesan.className="pesan err";return;
     }
-    pesan.textContent="Restore selesai: "+rencana.length+" kunci ditulis dan terbaca kembali. Cadangan data sebelumnya juga terunduh sebagai pengaman. Buka tool untuk melihat datanya.";
+    pesan.textContent="Restore selesai: "+rencana.length+" kunci ditulis dan terbaca kembali. Lisensi dan ID instalasi perangkat ini tidak berubah. Cadangan data sebelumnya juga terunduh sebagai pengaman. Buka tool untuk melihat datanya.";
     pesan.className="pesan ok";
     gambarProfil();gambarBeranda();
   }
@@ -1710,21 +1903,80 @@ function lanjutRestore(o){
 $("fileRestore").addEventListener("change",function(e){if(e.target.files[0])restoreBackup(e.target.files[0]);e.target.value=""});
 
 /* ---------- aktivasi UI ---------- */
-$("btnSalinId").addEventListener("click",function(){
-  var id=ToolsSekolahGate.instalasiId(),pesan=$("pesanAktivasi");
-  function selesai(){pesan.textContent="ID instalasi disalin: "+id;pesan.className="pesan ok"}
+function salinTeksAktivasi(teks,berhasil,gagal){
+  function manual(){
+    var ok=false;
+    try{
+      var ta=document.createElement("textarea");
+      ta.value=teks;ta.style.position="fixed";ta.style.opacity="0";
+      document.body.appendChild(ta);ta.focus();ta.select();
+      ok=document.execCommand&&document.execCommand("copy");
+      ta.remove();
+    }catch(e){ok=false}
+    if(ok)berhasil();else gagal();
+  }
   if(navigator.clipboard&&navigator.clipboard.writeText)
-    navigator.clipboard.writeText(id).then(selesai,function(){pesan.textContent="Salin manual ID ini: "+id;pesan.className="pesan"});
-  else{pesan.textContent="Salin manual ID ini: "+id;pesan.className="pesan"}
-});
+    navigator.clipboard.writeText(teks).then(berhasil,manual);
+  else manual();
+}
+function pasangSalinId(){
+  var btn=$("btnSalinId");
+  if(!btn||btn.dataset.terpasang)return;btn.dataset.terpasang="1";
+  btn.addEventListener("click",function(){
+    var id=ToolsSekolahGate.instalasiId(),pesan=$("pesanAktivasi");
+    salinTeksAktivasi(id,function(){
+      pesan.textContent="ID instalasi disalin: "+id+". Kirim ke penjual lewat WhatsApp.";
+      pesan.className="pesan ok";
+    },function(){
+      try{
+        var r=document.createRange();r.selectNodeContents($("aktivasiId"));
+        var sel=window.getSelection();sel.removeAllRanges();sel.addRange(r);
+      }catch(e){}
+      pesan.textContent="ID instalasi sudah ditandai di atas. Tekan lama lalu Salin, atau salin manual: "+id;
+      pesan.className="pesan";
+    });
+  });
+}
+function pasangTempelKode(){
+  var btn=$("btnTempelKode");
+  if(!btn||btn.dataset.terpasang)return;btn.dataset.terpasang="1";
+  btn.addEventListener("click",function(){
+    var pesan=$("pesanAktivasi"),kotak=$("kodeAktivasi");
+    function gagal(){
+      kotak.focus();
+      pesan.textContent="Browser tidak mengizinkan tempel otomatis. Tekan lama kotak kode lalu pilih Tempel, atau tekan Ctrl+V.";
+      pesan.className="pesan";
+    }
+    if(navigator.clipboard&&navigator.clipboard.readText){
+      navigator.clipboard.readText().then(function(teks){
+        if(!teks){gagal();return}
+        kotak.value=teks;
+        pesan.textContent="Kode ditempel. Tekan Aktifkan.";
+        pesan.className="pesan ok";
+        $("btnAktifkan").focus();
+      },gagal);
+    }else gagal();
+  });
+}
+pasangSalinId();
+pasangTempelKode();
 var errorAktivasiTerakhir="";
 function teksBantuanAktivasi(){
-  var id=window.ToolsSekolahGate?ToolsSekolahGate.instalasiId():"-";
+  /* Info cukup untuk penjual mendiagnosis, tanpa data sekolah: tidak
+     membaca profil/master/tool sama sekali. */
+  var st=window.ToolsSekolahGate?ToolsSekolahGate.status():{};
+  var id=st.instalasi||"-";
+  var paket=st.aktif?(st.paket==="sekolah"?"Paket Sekolah (maks 5 perangkat)":"Paket Guru (maks 2 perangkat)"):"belum aktif, paket belum terbaca";
+  var sebab=errorAktivasiTerakhir||st.peringatan||"(belum ada, aktivasi belum dicoba)";
   return "Halo, saya butuh bantuan aktivasi DewantoroLABS.\n"+
     "Nama lisensi: "+(gateNama||"(belum aktif / isi nama pembelian)")+"\n"+
+    "Status: "+(st.aktif?"AKTIF":"BELUM AKTIF")+"\n"+
+    "Paket: "+paket+(st.perangkatKe?" (perangkat ke-"+st.perangkatKe+")":"")+"\n"+
     "ID instalasi: "+id+"\n"+
     "Versi aplikasi: "+VERSI_APLIKASI+"\n"+
-    "Pesan error terakhir: "+(errorAktivasiTerakhir||"(belum ada, aktivasi belum dicoba)")+"\n"+
+    "Penyimpanan browser: "+(st.penyimpanan===false?"DITOLAK (mode privat / diblokir)":"bisa menyimpan")+"\n"+
+    "Browser: "+String(navigator.userAgent||"-").slice(0,140)+"\n"+
+    "Pesan error terakhir: "+sebab+"\n"+
     "Saya tidak mengirim data sekolah, hanya keterangan di atas.";
 }
 function pasangBantuanAktivasi(){
@@ -1733,10 +1985,13 @@ function pasangBantuanAktivasi(){
   btn.addEventListener("click",function(){
     kotak.value=teksBantuanAktivasi();kotak.classList.remove("sembunyi");kotak.focus();kotak.select();
     var pesan=$("pesanAktivasi");
-    function selesai(){pesan.textContent="Teks bantuan disalin. Tempel ke WhatsApp penjual.";pesan.className="pesan ok"}
-    if(navigator.clipboard&&navigator.clipboard.writeText)
-      navigator.clipboard.writeText(kotak.value).then(selesai,function(){pesan.textContent="Teks bantuan tampil di kotak. Salin lalu kirim ke penjual.";pesan.className="pesan"});
-    else{pesan.textContent="Teks bantuan tampil di kotak. Salin lalu kirim ke penjual.";pesan.className="pesan"}
+    salinTeksAktivasi(kotak.value,function(){
+      pesan.textContent="Teks bantuan disalin. Tempel ke WhatsApp penjual.";
+      pesan.className="pesan ok";
+    },function(){
+      pesan.textContent="Teks bantuan tampil di kotak dan sudah ditandai. Salin lalu kirim ke penjual.";
+      pesan.className="pesan";
+    });
   });
 }
 pasangBantuanAktivasi();
@@ -1745,7 +2000,8 @@ $("btnAktifkan").addEventListener("click",function(){
   pesan.textContent="Memeriksa kode…";pesan.className="pesan";
   ToolsSekolahGate.aktifkan($("kodeAktivasi").value).then(function(data){
     errorAktivasiTerakhir="";
-    pesan.textContent="Aktivasi berhasil. Lisensi: "+data.nama;pesan.className="pesan ok";
+    pesan.textContent=data.peringatanPenyimpanan||("Aktivasi berhasil. Lisensi: "+data.nama);
+    pesan.className=data.peringatanPenyimpanan?"pesan err":"pesan ok";
     $("kodeAktivasi").value="";
   }).catch(function(e){
     errorAktivasiTerakhir=e.message;
@@ -2104,7 +2360,17 @@ panen=function(){};
    dan lisensi lama di origin yang sama tidak membuka demo ini. */
 if(window.ToolsSekolahGate){
   ToolsSekolahGate.aktifkan=function(){
-    return Promise.reject(new Error("Aktivasi dilakukan di file versi berbayar, bukan di demo ini."));
+    var e=new Error("Aktivasi dilakukan di file versi berbayar, bukan di demo ini. ID instalasi yang dikirim ke penjual adalah ID dari file versi berbayar, bukan ID demo ini.");
+    e.sebab="demo";
+    return Promise.reject(e);
+  };
+  /* Lisensi lama di origin yang sama tidak boleh membuka demo ini:
+     status yang dibaca shell selalu belum aktif di demo. */
+  var statusAsliDemo=ToolsSekolahGate.status;
+  ToolsSekolahGate.status=function(){
+    var st=statusAsliDemo();
+    st.aktif=false;st.nama=null;st.paket=null;st.demo=true;
+    return st;
   };
 }
 document.addEventListener("DOMContentLoaded",function(){
@@ -2131,6 +2397,14 @@ function kunciShell(){
   var kode=$("kodeAktivasi"),btn=$("btnAktifkan");
   if(kode){kode.disabled=true;kode.placeholder="Aktivasi dilakukan di file versi berbayar, bukan di demo ini."}
   if(btn){btn.disabled=true;btn.title=PESAN}
+  /* ID demo jangan sampai terkirim ke penjual: kode yang diterbitkan
+     untuk ID demo tidak akan bekerja di file berbayar. */
+  ["btnSalinId","btnTempelKode","btnBantuanAktivasi"].forEach(function(id){
+    var b=$(id);if(b){b.disabled=true;b.title="Aktivasi dilakukan di file versi berbayar, bukan di demo ini."}
+  });
+  var statusAkt=$("aktivasiStatus");
+  if(statusAkt)statusAkt.innerHTML="Status: <b>MODE GRATIS</b> — aktivasi dilakukan di file versi berbayar. ID instalasi yang dikirim ke penjual adalah ID dari file itu, bukan dari demo ini.";
+  gateAktif=false;gateNama=null;
   var bar=$("toolBar");
   if(bar){var info=bar.querySelectorAll(".info");if(info.length)info[info.length-1].textContent="Data contoh \u00b7 hanya lihat"}
   var alur=document.querySelectorAll(".alur li");
