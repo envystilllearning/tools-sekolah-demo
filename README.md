@@ -30,9 +30,11 @@ dan dibuka dengan kode aktivasi per perangkat atas nama pembeli.
   pertama atau sampai 31 Januari 2027, mana yang lebih dulu, sesudah itu
   Rp450.000): 11 alat, 2 perangkat, 1 nama, pembaruan kecil 12 bulan,
   bantuan aktivasi 30 hari.
-- **Paket Sekolah Rp600.000** sekali bayar: 5 perangkat di satu sekolah,
+- **Paket Sekolah Rp600.000** sekali bayar: semua isi Paket Guru
+  (11 alat inti sama), 5 perangkat di satu sekolah,
   nama lisensi nama sekolah.
-- **Sekolah + Akreditasi Rp999.000**: daftar minat dulu, modul akreditasi
+- **Sekolah + Akreditasi Rp999.000**: semua isi Paket Sekolah
+  (11 alat inti) + modul akreditasi sebagai tambahan; daftar minat dulu, modul akreditasi
   belum selesai dibangun dan belum dijual.
 
 ## Syarat penting
