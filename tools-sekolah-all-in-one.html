@@ -225,7 +225,8 @@ textarea.kode{min-height:96px}
 
  <section class="view sembunyi" id="view-aktivasi"><div class="wrap">
   <h2 class="judul">Aktivasi lisensi</h2>
-  <p class="sub">Paket Guru mencakup <b>2 perangkat</b>, Paket Sekolah <b>5 perangkat</b>. Aktivasi sekali per perangkat dengan kode dari penjual, sesudah itu aplikasi jalan offline penuh dan nama lisensi tampil di kepala aplikasi.</p>
+  <p class="sub">Paket Guru mencakup <b>2 perangkat terdaftar</b>, Paket Sekolah <b>5 perangkat terdaftar</b>. Aktivasi sekali per perangkat dengan kode dari penjual, sesudah itu aplikasi jalan offline penuh dan nama lisensi tampil di kepala aplikasi. Data tiap perangkat tersimpan sendiri-sendiri dan tidak sinkron otomatis antar komputer; pindah data lewat file cadangan.</p>
+  <div class="note">Pembeli menerima <b>aplikasi desktop Windows (.exe)</b> sebagai format utama, plus <b>file HTML sebagai cadangan</b>. Aplikasi desktop menyimpan data di folder aplikasi; file HTML menyimpan datanya sendiri. Data keduanya tidak otomatis sama, jadi pakai satu format saja di tiap perangkat. Naik paket dihitung dari yang sudah dibayar: beli Paket Guru promo Rp300.000 naik ke Paket Sekolah tambah Rp300.000; beli harga normal Rp450.000 naik tambah Rp150.000; total tidak pernah lebih dari Rp600.000.</div>
   <section class="blok">
    <p class="harga">Harga promo <s>Rp450.000</s> <b>Rp300.000</b></p>
    <p id="aktivasiStatus"></p>
@@ -253,6 +254,7 @@ textarea.kode{min-height:96px}
   </section>
   <section class="blok"><h3>Apa risikonya?</h3>
    <p class="ket">Karena datanya hanya ada di perangkat ini, data bisa hilang bila data browser dihapus, berganti browser, atau perangkat rusak. Selalu buka file yang sama di browser yang sama. Di komputer bersama, siapa pun yang membuka browser yang sama bisa melihat data yang tersimpan, jadi kunci perangkat Anda dan jangan tinggalkan aplikasi terbuka. Aplikasi memberi tahu bila penyimpanan bermasalah atau mulai penuh.</p>
+   <p class="ket">Enkripsi hanya melindungi lisensi tersimpan dan cadangan terkunci kata sandi, bukan seluruh data yang sedang dipakai di aplikasi, jadi kunci perangkat Anda dan jangan tinggalkan aplikasi terbuka di komputer bersama.</p>
    <p class="ket">File cadangan tanpa kata sandi bisa dibaca siapa pun yang mendapatkan file-nya. Karena itu unduh <b>cadangan terkunci kata sandi</b> secara berkala di menu <a href="#/profil">Profil &amp; Data Master</a> bagian 5, simpan file dan kata sandinya di tempat terpisah, dan jangan kirim file berisi data siswa lewat WhatsApp, email, atau grup.</p>
   </section>
   <section class="blok"><h3>Siapa bertanggung jawab?</h3>
@@ -3356,10 +3358,10 @@ function kunciShell(){
     "<p class=\"sub\">Ini demo gratis dengan data contoh. Tidak ada kode yang perlu dimasukkan di sini.</p>"+
     "<section class=\"blok\"><p>Status: <b>MODE GRATIS</b> — hanya lihat data contoh.</p>"+
     "<ol class=\"alur\">"+
-    "<li><b>Pilih paket.</b> Paket Guru Rp300.000 promo (2 perangkat) atau Paket Sekolah Rp600.000 (5 perangkat), sekali bayar.</li>"+
+    "<li><b>Pilih paket.</b> Paket Guru Rp300.000 promo (2 perangkat terdaftar) atau Paket Sekolah Rp600.000 (5 perangkat terdaftar), sekali bayar. Data tiap perangkat terpisah dan tidak sinkron otomatis antar komputer; pindah data lewat file cadangan. Naik paket dihitung dari yang sudah dibayar: beli promo tambah Rp300.000, beli harga normal Rp450.000 tambah Rp150.000, total tidak pernah lebih dari Rp600.000.</li>"+
     "<li><b>Hubungi penjual Siswa Telatan</b> lewat WhatsApp +62 877-8725-5806 dengan tombol di bawah (pesan sudah terisi paket dan harga), lalu bayar sesuai petunjuk penjual di chat itu.</li>"+
-    "<li><b>Terima file versi berbayar</b> beserta panduan aktivasi dan panduan mulai 15 menit.</li>"+
-    "<li><b>Aktifkan di file itu:</b> salin ID instalasi yang tampil di sana, kirim ke penjual, tempel kode balasannya. ID dan kode dari demo ini tidak dipakai.</li></ol>"+
+    "<li><b>Terima aplikasi versi berbayar:</b> installer Windows (.exe) sebagai format utama, file HTML sebagai cadangan, plus panduan aktivasi dan panduan mulai 15 menit. Aplikasi desktop menyimpan data di folder aplikasi; file HTML menyimpan datanya sendiri. Data keduanya tidak otomatis sama, jadi pakai satu format saja di tiap perangkat.</li>"+
+    "<li><b>Aktifkan di aplikasi itu:</b> salin ID instalasi yang tampil di sana, kirim ke penjual, tempel kode balasannya. ID dan kode dari demo ini tidak dipakai.</li></ol>"+
     "<div class=\"aksi\"><a class=\"btn utama\" href=\"https://wa.me/6287787255806?text=Halo%20Siswa%20Telatan%2C%20saya%20mau%20beli%20DewantoroLABS%20Paket%20Guru%20Rp300.000%20%28promo%2C%202%20perangkat%29.%20Nama%20lisensi%3A%20...%20Mohon%20info%20pembayaran%20dan%20pengiriman%20filenya.\" target=\"_blank\" rel=\"noopener\">Beli Paket Guru Rp300.000 via WhatsApp</a><a class=\"btn\" href=\"https://wa.me/6287787255806?text=Halo%20Siswa%20Telatan%2C%20saya%20mau%20beli%20DewantoroLABS%20Paket%20Sekolah%20Rp600.000%20%285%20perangkat%20terdaftar%2C%20satu%20sekolah%29.%20Nama%20sekolah%2Flisensi%3A%20...%20Mohon%20info%20pembayaran%20dan%20pengiriman%20filenya.\" target=\"_blank\" rel=\"noopener\">Beli Paket Sekolah Rp600.000 via WhatsApp</a><a class=\"btn\" href=\"#/beranda\">Kembali mencoba demo</a></div></section></div>";
   }
   gateAktif=false;gateNama=null;

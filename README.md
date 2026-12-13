@@ -1,10 +1,9 @@
 # DewantoroLABS
 
-Aplikasi administrasi sekolah — sebelas alat administrasi sekolah dalam satu file versi berbayar: perangkat
+Aplikasi administrasi sekolah — sebelas alat administrasi sekolah dalam aplikasi desktop Windows (.exe) sebagai format utama plus file HTML sebagai cadangan: perangkat
 pembelajaran, absensi, administrasi TU, Dana BOS (SPJ), sarpras, waka
 kurikulum, kepala sekolah, wali kelas, perpustakaan, laboratorium, dan
-tabungan siswa. Berjalan offline, data tersimpan di browser perangkat
-sendiri, dokumen siap cetak F4.
+tabungan siswa. Berjalan offline. Aplikasi desktop menyimpan data di folder aplikasi, file HTML di browser; data tiap perangkat dan tiap format terpisah, tidak sinkron otomatis. Dokumen siap cetak F4.
 
 Video cara pakai: https://youtu.be/taxJCsSxAPo
 
@@ -31,11 +30,14 @@ dan dibuka dengan kode aktivasi per perangkat atas nama pembeli.
 - **Demo Gratis Rp0**: jelajahi 11 alat dengan data contoh (read-only) dan tonton video.
 - **Paket Guru Rp300.000** sekali bayar (coret Rp450.000; promo 20 pembeli
   pertama atau sampai 31 Januari 2027, mana yang lebih dulu, sesudah itu
-  Rp450.000): 11 alat, 2 perangkat, 1 nama, pembaruan kecil 12 bulan,
-  bantuan aktivasi 30 hari.
+  Rp450.000): 11 alat (aplikasi Windows .exe + file HTML cadangan), 2 perangkat
+  terdaftar, 1 nama, pembaruan kecil 12 bulan, bantuan aktivasi 30 hari.
+  Data 2 perangkat terpisah, tidak sinkron otomatis.
 - **Paket Sekolah Rp600.000** sekali bayar: semua isi Paket Guru
   (11 alat inti sama), 5 perangkat terdaftar di satu sekolah,
   nama lisensi nama sekolah, aktivasi prioritas, onboarding 30 menit.
+  5 perangkat = 5 lisensi terdaftar, bukan data bersama: data tiap perangkat
+  tersimpan sendiri-sendiri, tidak sinkron otomatis antar komputer.
 - **Sekolah + Akreditasi Rp999.000**: semua isi Paket Sekolah
   (11 alat inti, 5 perangkat) + modul akreditasi sebagai tambahan,
   onboarding 60 menit; daftar minat dulu, modul akreditasi
@@ -43,8 +45,15 @@ dan dibuka dengan kode aktivasi per perangkat atas nama pembeli.
 
 ## Syarat penting
 
-- 2 perangkat bukan berarti data tersambung. Tiap perangkat menyimpan
-  datanya sendiri; pindah data memakai file cadangan.
+- Perangkat terdaftar bukan berarti data tersambung. Paket Guru 2 perangkat
+  dan Paket Sekolah 5 perangkat menyimpan data sendiri-sendiri, tidak sinkron
+  otomatis; pindah data memakai file cadangan. Aplikasi desktop menyimpan data
+  di folder aplikasi, file HTML cadangan di browser, dan data keduanya tidak
+  otomatis sama — pakai satu format saja di tiap perangkat.
+- Naik paket dihitung dari yang sudah dibayar: beli Guru promo Rp300.000 naik
+  ke Sekolah tambah Rp300.000; beli Guru normal Rp450.000 naik tambah
+  Rp150.000. Total tidak pernah lebih dari harga Sekolah Rp600.000. Nanti
+  Sekolah ke Akreditasi tambah Rp399.000 saat modulnya jadi.
 - Sekali bayar untuk versi yang dibeli. Ganti perangkat gratis 1 kali
   dalam 12 bulan dengan bukti pembelian.
 - Garansi kompatibilitas 7 hari sejak file diterima: uang kembali bila
@@ -53,7 +62,9 @@ dan dibuka dengan kode aktivasi per perangkat atas nama pembeli.
   berubah pikiran sesudah aplikasi aktif dan dipakai.
 - Data ada di perangkat pembeli, tidak dikirim ke server penjual. Unduh
   file cadangan berkala.
-- Alat bantu administrasi, bukan pengganti Dapodik, e-Rapor, atau ARKAS.
+- Alat bantu administrasi, bukan pengganti Dapodik, e-Rapor, ARKAS, atau SLiMS.
+- Enkripsi hanya melindungi lisensi tersimpan dan cadangan terkunci kata
+  sandi, bukan seluruh data yang sedang dipakai di aplikasi.
   Format dokumen mengikuti praktik umum administrasi sekolah dan dapat
   disesuaikan.
 - Jangan beli memakai Dana BOSP. Juknis BOSP melarang pembelian perangkat
