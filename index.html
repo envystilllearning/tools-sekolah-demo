@@ -30,6 +30,19 @@ a{color:var(--aksen)}
 .bar nav{display:flex;gap:16px}
 .bar nav a{color:var(--tinta-2);text-decoration:none;font-size:14px;font-weight:600;display:inline-flex;align-items:center;min-height:44px;padding:0 2px}
 .bar nav a:hover{color:var(--tinta)}
+/* Menu HP (spec 3.3 kepala): nav masuk tombol berlabel "Menu", bukan
+   disembunyikan. Tombol asli supaya Enter/Space jalan, Escape menutup
+   dan fokus kembali ke tombol: rule/navigation-vs-action,
+   rule/keyboard-complete-flow, rule/accessible-name-required.
+   Label terlihat, bukan ikon hamburger telanjang (antislop-layoutmobile
+   The Bare Hamburger). Target minimum 44px: R-03. */
+.sembunyi-hp{margin-left:.28em}
+.bar .menu-btn{display:none;align-items:center;gap:6px;min-width:44px;min-height:44px;padding:8px 12px;border:1.5px solid var(--garis-kuat);border-radius:6px;background:var(--kartu);color:var(--tinta);font:inherit;font-size:14px;font-weight:700;cursor:pointer}
+.bar .menu-btn:hover{border-color:var(--aksen);color:var(--aksen)}
+.bar .menu-btn[aria-expanded="true"]{border-color:var(--aksen);color:var(--aksen)}
+.bar .menu-btn .panah{display:inline-block}
+.bar .menu-btn[aria-expanded="true"] .panah{transform:rotate(180deg)}
+@media(prefers-reduced-motion:no-preference){.bar .menu-btn .panah{transition:transform .18s ease}}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;background:var(--aksen);color:#fffdf8;text-decoration:none;font-weight:700;padding:11px 22px;border-radius:8px;border:1.5px solid var(--aksen)}
 .btn:hover{background:var(--aksen-gelap)}
 .btn.kecil{min-height:44px;padding:7px 16px;font-size:14px}
@@ -54,7 +67,6 @@ h1{font-family:Georgia,"Times New Roman",serif;font-weight:600;font-size:clamp(3
 .strip p{margin:0;font-size:14.5px;color:var(--tinta-2)}
 .strip b{color:var(--tinta)}
 .strip .nominal{font-size:19px;color:var(--aksen);font-weight:800}
-.strip s{color:var(--tinta-2)}
 .strip a{margin-left:auto;font-weight:700;display:inline-flex;align-items:center;min-height:44px}
 footer a{display:inline-flex;align-items:center;min-height:44px}
 .merek{min-height:44px}
@@ -86,7 +98,6 @@ details.faq p{color:var(--tinta-2);margin:0 0 16px;max-width:72ch}
 .paket h3{font-family:Georgia,serif;font-weight:600;font-size:19px;margin:0 0 2px}
 .paket .untuk{color:var(--tinta-2);font-size:13.5px;margin:0 0 12px}
 .harga{margin:0 0 4px}
-.harga s{color:var(--tinta-2);font-size:14px}
 .harga b{display:block;font-size:27px;line-height:1.15;color:var(--aksen)}
 .harga .sekali{font-size:13px;color:var(--tinta-2)}
 .paket ul{margin:12px 0 18px;padding:0;list-style:none;font-size:14px}
@@ -157,10 +168,30 @@ dialog.pratinjau::backdrop{background:rgba(20,24,32,.62)}
 .pratinjau-kepala button{margin-left:auto;min-height:44px;padding:8px 16px;border:1px solid var(--garis-kuat);border-radius:6px;background:var(--kartu);color:var(--tinta);font:inherit;font-weight:700;cursor:pointer}
 .pratinjau-isi{overflow:auto;max-height:calc(94vh - 74px);background:#e9e2d0;padding:16px}
 .pratinjau-isi img{display:block;width:100%;height:auto;background:#fff;box-shadow:0 8px 28px rgba(0,0,0,.22)}
-@media(max-width:760px){.bar .btn{white-space:nowrap;padding:7px 10px;font-size:13px}.bar .in{gap:8px}.bar nav{display:none}.merek{font-size:15px}.logo-slot{flex-basis:40px;width:40px}.spek{grid-template-columns:1fr}.pratinjau-isi{padding:8px}.pratinjau-kepala span{display:none}}
+@media(max-width:760px){
+ .bar .btn{white-space:nowrap;padding:7px 10px;font-size:13px}
+ .bar .in{flex-wrap:wrap;gap:6px;padding-top:6px;padding-bottom:6px}
+ .bar .menu-btn{display:inline-flex;order:2}
+ .bar .btn.kecil{order:1}
+ /* Panel nav: baris penuh di bawah merek/demo/Menu, tiap tautan
+    setinggi 48px supaya jempol tidak menekan tetangganya (R-03). */
+ .bar nav{display:none;order:3;flex:1 1 100%;flex-direction:column;gap:0;border-top:1px solid var(--garis);padding:6px 0 2px}
+ .bar nav.terbuka{display:flex}
+ .bar nav a{display:flex;min-height:48px;padding:10px 4px;font-size:15px;border-bottom:1px solid var(--garis)}
+ .bar nav a:last-child{border-bottom:0}
+ .sembunyi-hp{display:none}
+ .merek{font-size:14.5px;gap:7px}.logo-slot{flex-basis:34px;width:34px}
+ .spek{grid-template-columns:1fr}.pratinjau-isi{padding:8px}.pratinjau-kepala span{display:none}
+}
+/* HP sempit: merek + demo + Menu harus tetap sebaris, bar lengket
+   dua baris memakan layar (antislop-layoutmobile Sticky Nav). */
+@media(max-width:420px){
+ .merek{font-size:13.5px;gap:6px}.logo-slot{flex-basis:28px;width:28px}
+ .bar .btn{font-size:12.5px;padding:7px 8px}
+ .bar .menu-btn{font-size:13.5px;padding:8px 9px}
+}
 @media(max-width:960px){.paket{grid-template-columns:1fr 1fr}.langkah{grid-template-columns:1fr 1fr}.galeri{grid-template-columns:1fr 1fr}}
 @media(max-width:760px){
- .bar nav a{display:none}.bar nav a[href="#paket"]{display:inline-flex}
  .hero{grid-template-columns:1fr;gap:28px;padding:36px 0 34px}
  /* HP: dokumen dipotong ke bagian kiri atas yang terbaca (nama dan
     tanda hadir), bukan diperkecil utuh; pratinjau utuh tetap satu ketukan. */
@@ -175,6 +206,23 @@ dialog.pratinjau::backdrop{background:rgba(20,24,32,.62)}
     .hero .aksi .btn{flex:1 1 100%}
  .merek{font-size:15.5px}
 }
+
+/* Adegan per peran ringkas (spec 3.3 butir 3, rancangan 3.4): pembeli
+   mengenali pekerjaannya sebelum membandingkan alat. Pemilih peran
+   berupa tab asli, tanpa putar otomatis. Terpilih ditandai tebal +
+   bingkai aksen + latar, bukan warna saja (R-39). */
+.adegan-pilih{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+.adegan-pilih button{min-height:48px;padding:10px 16px;border:1.5px solid var(--garis-kuat);border-radius:6px;background:var(--kartu);color:var(--tinta-2);font:inherit;font-size:15px;font-weight:600;cursor:pointer}
+.adegan-pilih button:hover{color:var(--tinta);border-color:var(--aksen)}
+.adegan-pilih button[aria-selected="true"]{color:var(--tinta);font-weight:800;border:2px solid var(--aksen);background:#f3e9dc;padding:9px 15px}
+.adegan-panel{background:var(--kartu);border:1px solid var(--garis);border-radius:8px;padding:20px 22px}
+.adegan-panel .label-paket{margin:0 0 12px;font-size:13px;font-weight:800;letter-spacing:.03em;text-transform:uppercase;color:var(--aksen)}
+.adegan-panel ol{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.adegan-panel li{color:var(--tinta-2);font-size:15px;min-width:0}
+.adegan-panel li b{display:block;color:var(--tinta);margin-bottom:3px}
+.adegan-panel .ke-paket{display:inline-flex;align-items:center;min-height:44px;margin-top:10px;font-weight:700}
+@media(max-width:760px){.adegan-panel ol{grid-template-columns:1fr;gap:12px}.adegan-pilih button{flex:1 1 42%}}
+@media(prefers-color-scheme:dark){.adegan-pilih button[aria-selected="true"]{background:#2a2e26}}
 
 /* Alur pilih paket: pertanyaan penentu -> rekomendasi -> tombol beli.
    Ditambah 14 Des 2026 karena 4 kartu sejajar membuat user bingung. */
@@ -210,10 +258,14 @@ dialog.pratinjau::backdrop{background:rgba(20,24,32,.62)}
 
 <div class="bar"><div class="in">
 <a class="merek" href="#"><span class="logo-slot" data-logo><svg viewBox="0 0 112 72" role="img" aria-label="Logo DewantoroLABS" focusable="false"><path d="M57 7 50 21l11 15-10 14 6 15" fill="none" stroke="var(--logo-aksen)" stroke-width="6"/><g fill="var(--logo-ink)"><path d="M15 7h37l-7 14 11 15-10 14 6 15H15a9 9 0 0 1-9-9V16a9 9 0 0 1 9-9Z"/><path d="M63 7h34a9 9 0 0 1 9 9v40a9 9 0 0 1-9 9H60l7-15-10-14 9-15-3-14Z"/></g><g fill="var(--logo-latar)"><rect x="13" y="13" width="10" height="8" rx="2"/><rect x="13" y="24" width="10" height="8" rx="2"/><rect x="13" y="35" width="10" height="8" rx="2"/><rect x="26" y="13" width="10" height="8" rx="2"/><rect x="26" y="24" width="10" height="8" rx="2"/><rect x="26" y="35" width="10" height="8" rx="2"/><rect x="39" y="13" width="10" height="8" rx="2"/><rect x="39" y="24" width="10" height="8" rx="2"/><rect x="39" y="35" width="10" height="8" rx="2"/><rect x="64" y="13" width="10" height="8" rx="2"/><rect x="64" y="24" width="10" height="8" rx="2"/><rect x="64" y="35" width="10" height="8" rx="2"/><rect x="77" y="13" width="10" height="8" rx="2"/><rect x="77" y="24" width="10" height="8" rx="2"/><rect x="77" y="35" width="10" height="8" rx="2"/><rect x="90" y="13" width="10" height="8" rx="2"/><rect x="90" y="24" width="10" height="8" rx="2"/><rect x="90" y="35" width="10" height="8" rx="2"/><rect x="24" y="47" width="24" height="8" rx="3"/><rect x="65" y="47" width="24" height="8" rx="3"/></g></svg></span>DewantoroLABS</a>
-<nav>
+<!-- Tombol Menu hanya tampil di HP (spec 3.3): merek dan tombol demo
+     tetap terlihat, nav dibuka dari sini. Di desktop tombol ini
+     disembunyikan dan nav tampil sebaris seperti semula. -->
+<button type="button" class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="navUtama">Menu <span class="panah" aria-hidden="true">▾</span></button>
+<nav id="navUtama" aria-label="Bagian halaman">
 <!-- Cara membeli ditambah (spec 3.3): sesudah harga, pertanyaan berikutnya cara bayar. rule/navigation-vs-action: tautan untuk pindah bagian. --><a href="#isi">Isinya</a><a href="#contoh">Contoh cetak</a><a href="#paket">Harga</a><a href="#beli">Cara membeli</a><a href="#faq">Tanya jawab</a>
 </nav>
-<a class="btn kecil" href="tools-sekolah-all-in-one.html">Coba demo gratis</a>
+<a class="btn kecil" href="tools-sekolah-all-in-one.html" aria-label="Coba demo gratis">Coba demo<span class="sembunyi-hp">gratis</span></a>
 </div></div>
 
 <header><div class="in"><div class="hero">
@@ -240,6 +292,58 @@ dialog.pratinjau::backdrop{background:rgba(20,24,32,.62)}
 </div></div></header>
 
 <main class="in">
+
+<!-- Adegan per peran ringkas (spec 3.3 butir 3): tiga langkah yang sama
+     bentuknya, keadaan pagi, yang dikerjakan aplikasi, dokumen jadi.
+     Naskah dari tabel adegan spec 3.4, isinya data contoh. Tanpa putar
+     otomatis, pemilihnya tab yang bisa dioperasikan keyboard panah:
+     rule/keyboard-complete-flow, rule/cover-reachable-states. -->
+<section id="adegan">
+<h2>Pekerjaan siapa yang mau Anda lihat beres?</h2>
+<p class="sub">Empat pekerjaan yang paling sering menentukan paket. Isinya data contoh, sama seperti di demo gratis. Pilih peran untuk melihat pagi harinya, yang dikerjakan aplikasi, dan dokumen jadinya.</p>
+<div class="adegan-pilih" role="tablist" aria-label="Pilih peran">
+<button type="button" role="tab" id="tab-guru" aria-controls="adegan-guru" aria-selected="true" data-adegan="adegan-guru">Guru dan Wali Kelas</button>
+<button type="button" role="tab" id="tab-tu" aria-controls="adegan-tu" aria-selected="false" tabindex="-1" data-adegan="adegan-tu">Tata Usaha</button>
+<button type="button" role="tab" id="tab-bendahara" aria-controls="adegan-bendahara" aria-selected="false" tabindex="-1" data-adegan="adegan-bendahara">Bendahara</button>
+<button type="button" role="tab" id="tab-kepsek" aria-controls="adegan-kepsek" aria-selected="false" tabindex="-1" data-adegan="adegan-kepsek">Kepala Sekolah</button>
+</div>
+<div class="adegan-panel" role="tabpanel" id="adegan-guru" aria-labelledby="tab-guru">
+<p class="label-paket">Paket Guru, data contoh</p>
+<ol>
+<li><b>Pagi hari</b>Kelas 5A, 28 siswa. Dua sakit, satu izin, sisanya hadir, dan rekap bulan ini belum dibuat.</li>
+<li><b>Yang dikerjakan aplikasi</b>Rekap hadir H/S/I/A terhitung dari absensi harian. Nilai dan tabungan memakai nama siswa yang sama, tidak diketik ulang.</li>
+<li><b>Dokumen jadi</b>Daftar hadir sebulan penuh, leger nilai kelas, dan buku tabungan siswa, siap cetak.</li>
+</ol>
+<a class="ke-paket" href="#paket">Lihat paket untuk peran ini</a>
+</div>
+<div class="adegan-panel" role="tabpanel" id="adegan-tu" aria-labelledby="tab-tu" hidden>
+<p class="label-paket">Paket Sekolah, data contoh</p>
+<ol>
+<li><b>Pagi hari</b>Surat keluar butuh nomor agenda sebelum ditandatangani, dan nama siswa tidak boleh salah ketik.</li>
+<li><b>Yang dikerjakan aplikasi</b>Nomor agenda urut dan tidak dobel. Nama diambil dari data master, bukan diketik ulang tiap surat.</li>
+<li><b>Dokumen jadi</b>Surat berkop sekolah dan buku agenda surat masuk dan keluar.</li>
+</ol>
+<a class="ke-paket" href="#paket">Lihat paket untuk peran ini</a>
+</div>
+<div class="adegan-panel" role="tabpanel" id="adegan-bendahara" aria-labelledby="tab-bendahara" hidden>
+<p class="label-paket">Paket Sekolah, data contoh</p>
+<ol>
+<li><b>Pagi hari</b>Transaksi Dana BOS bulan ini masuk dan keluar, buktinya harus rapi sebelum pemeriksaan.</li>
+<li><b>Yang dikerjakan aplikasi</b>Buku kas umum terhitung dari transaksi, saldo bank dan saldo tunai terpisah.</li>
+<li><b>Dokumen jadi</b>Buku Kas Umum dan bukti kas pengeluaran. Alat bantu internal, bukan aplikasi pelaporan resmi. Jangan dibeli memakai Dana BOSP.</li>
+</ol>
+<a class="ke-paket" href="#paket">Lihat paket untuk peran ini</a>
+</div>
+<div class="adegan-panel" role="tabpanel" id="adegan-kepsek" aria-labelledby="tab-kepsek" hidden>
+<p class="label-paket">Paket Sekolah, data contoh</p>
+<ol>
+<li><b>Pagi hari</b>Supervisi guru dan rencana kerja sekolah menunggu dibaca dan ditandatangani.</li>
+<li><b>Yang dikerjakan aplikasi</b>Skor supervisi, catatan fakta, dan indeks bukti dasar terkumpul di satu tempat.</li>
+<li><b>Dokumen jadi</b>Instrumen supervisi guru dan lembar pengesahan rencana kerja.</li>
+</ol>
+<a class="ke-paket" href="#paket">Lihat paket untuk peran ini</a>
+</div>
+</section>
 
 <!-- Contoh dokumen naik sebelum daftar isi (spec 3.3): bukti mendahului katalog alat. -->
 <section id="contoh">
@@ -285,14 +389,17 @@ dialog.pratinjau::backdrop{background:rgba(20,24,32,.62)}
 <!-- Strip promo pindah dari bawah hero ke bagian paket (spec 2.1/3.3):
      harga tampil sesudah nilai dipahami, tidak diduplikasi di hero. -->
 <div class="strip"><div class="in">
-<p><b>Promo Paket Guru, 4 alat kelas, 2 perangkat</b> <s>Rp450.000</s> <span class="nominal">Rp300.000</span> sekali bayar, untuk 20 pembeli pertama atau sampai 31 Januari 2027.</p>
+<!-- Tanpa harga coret: Rp450.000 belum pernah jadi harga transaksi
+     nyata (spec 1.5 dan 2.1). Harga normal sesudah promo disebut
+     sebagai teks biasa di kartu paket, bukan dicoret. -->
+<p><b>Promo Paket Guru, 4 alat kelas, 2 perangkat</b> <span class="nominal">Rp300.000</span> sekali bayar, untuk 20 pembeli pertama atau sampai 31 Januari 2027.</p>
 <a href="#beli">Cara membeli</a>
 </div></div>
 <div class="pilih">
 <article class="utama"><p class="tanya">Pertanyaan 1</p><h3>Pekerjaan kelas Anda sendiri?</h3>
 <p>Perangkat pembelajaran, absensi kelas, wali kelas, dan tabungan kelas. Untuk guru dan wali kelas yang mengerjakan administrasi kelasnya sendiri.</p>
 <p class="rekomendasi">Pilih <b>Paket Guru</b>: 4 alat kelas, lisensi atas nama Anda, aktif di 2 perangkat terdaftar, belajar mandiri lewat panduan dan video.</p>
-<p class="harga"><s>Rp450.000</s><b>Rp300.000</b><span class="sekali">sekali bayar, promo 20 pembeli pertama atau sampai 31 Januari 2027, sesudah itu Rp450.000</span></p>
+<p class="harga"><b>Rp300.000</b><span class="sekali">sekali bayar, promo untuk 20 pembeli pertama atau sampai 31 Januari 2027. Sesudah promo, harga normalnya Rp450.000.</span></p>
 <a class="btn" href="https://wa.me/6287787255806?text=Halo%20Siswa%20Telatan%2C%20saya%20mau%20beli%20DewantoroLABS%20Paket%20Guru%20Rp300.000%20%28promo%2C%204%20alat%20kelas%2C%202%20perangkat%29.%20Nama%20lisensi%3A%20...%20Mohon%20info%20pembayaran%20dan%20pengiriman%20filenya." target="_blank" rel="noopener">Beli Paket Guru via WhatsApp</a></article>
 <article><p class="tanya">Pertanyaan 2</p><h3>Pekerjaan atas nama sekolah?</h3>
 <p>TU, bendahara Dana BOS, sarpras, waka kurikulum, kepala sekolah, perpustakaan, atau laboratorium. Termasuk guru yang merangkap TU atau bendahara. Berapa pun komputernya, pekerjaan ini masuk Paket Sekolah.</p>
@@ -385,7 +492,7 @@ dialog.pratinjau::backdrop{background:rgba(20,24,32,.62)}
 </main>
 <footer><div class="in">
 <span><b>DewantoroLABS</b> versi 2026.12.14, aplikasi administrasi sekolah: Paket Guru 4 alat kelas, Paket Sekolah 11 alat, aplikasi Windows (.exe) utama plus file HTML cadangan, offline.</span>
-<span data-slot-identitas-penjual="Siswa Telatan">Penjual: <b>Siswa Telatan</b> — WhatsApp <a href="https://wa.me/6287787255806?text=Halo%20Siswa%20Telatan%2C%20saya%20mau%20bertanya%20soal%20DewantoroLABS." target="_blank" rel="noopener">+62 877-8725-5806</a></span>
+<span data-slot-identitas-penjual="Siswa Telatan">Penjual: <b>Siswa Telatan</b>, WhatsApp <a href="https://wa.me/6287787255806?text=Halo%20Siswa%20Telatan%2C%20saya%20mau%20bertanya%20soal%20DewantoroLABS." target="_blank" rel="noopener">+62 877-8725-5806</a></span>
 <a href="tools-sekolah-all-in-one.html">Coba demo gratis</a>
 <a href="#paket">Paket dan harga</a>
 <a href="https://youtu.be/taxJCsSxAPo">Video cara pakai</a>
@@ -409,6 +516,61 @@ dialog.pratinjau::backdrop{background:rgba(20,24,32,.62)}
  });
  document.getElementById("pratinjauTutup").addEventListener("click",function(){dlg.close()});
  dlg.addEventListener("click",function(e){if(e.target===dlg)dlg.close()});
+})();
+/* Menu HP: tombol Menu membuka/menutup nav, Escape menutup dan fokus
+   kembali ke tombol, klik tautan menutup panel dan memindah fokus ke
+   bagian tujuan supaya fokus tidak hilang di tautan yang disembunyikan. */
+(function(){
+ var btn=document.getElementById("menuBtn"),nav=document.getElementById("navUtama");
+ if(!btn||!nav)return;
+ function tutup(kembalikanFokus){
+  nav.classList.remove("terbuka");
+  btn.setAttribute("aria-expanded","false");
+  if(kembalikanFokus)btn.focus();
+ }
+ btn.addEventListener("click",function(){
+  var buka=nav.classList.toggle("terbuka");
+  btn.setAttribute("aria-expanded",buka?"true":"false");
+ });
+ document.addEventListener("keydown",function(e){
+  if(e.key==="Escape"&&nav.classList.contains("terbuka"))tutup(true);
+ });
+ nav.querySelectorAll("a").forEach(function(a){
+  a.addEventListener("click",function(){
+   var tujuan=document.querySelector(a.getAttribute("href"));
+   tutup(false);
+   if(tujuan){tujuan.setAttribute("tabindex","-1");tujuan.focus({preventScroll:true});}
+  });
+ });
+ window.matchMedia("(min-width:761px)").addEventListener("change",function(e){
+  if(e.matches)tutup(false);
+ });
+})();
+/* Tab adegan per peran: klik atau Enter/Space memilih, panah kiri/kanan
+   dan Home/End berpindah antar peran (pola tab WAI-ARIA). */
+(function(){
+ var tabs=[].slice.call(document.querySelectorAll(".adegan-pilih [role=tab]"));
+ if(!tabs.length)return;
+ function pilih(tab,fokus){
+  tabs.forEach(function(t){
+   var aktif=t===tab;
+   t.setAttribute("aria-selected",aktif?"true":"false");
+   t.tabIndex=aktif?0:-1;
+   document.getElementById(t.getAttribute("data-adegan")).hidden=!aktif;
+  });
+  if(fokus)tab.focus();
+ }
+ tabs.forEach(function(tab,i){
+  tab.addEventListener("click",function(){pilih(tab,false)});
+  tab.addEventListener("keydown",function(e){
+   var j=null;
+   if(e.key==="ArrowRight")j=(i+1)%tabs.length;
+   else if(e.key==="ArrowLeft")j=(i-1+tabs.length)%tabs.length;
+   else if(e.key==="Home")j=0;
+   else if(e.key==="End")j=tabs.length-1;
+   if(j!==null){e.preventDefault();pilih(tabs[j],true);}
+  });
+ });
 })();
 </script>
 </body></html>

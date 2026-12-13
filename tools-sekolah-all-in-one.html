@@ -137,6 +137,83 @@ button,.btn{border-radius:6px}
 .aktivasi-kartu h3{margin-bottom:6px}
 textarea.kode{min-height:96px}
 @media(max-width:680px){.view{padding:18px 14px 32px}section.blok{padding:18px 16px}}
+/* Hari Ini (SPESIFIKASI §3.5): satu fokus lanjutkan pekerjaan, strip
+   status manusia, baris alat ringkas. Alasan: beranda aktif adalah
+   hari kerja pemiliknya, bukan katalog (rule/one-primary-action,
+   rule/structure-before-containers: jarak dan garis dulu, kartu
+   hanya untuk lanjutkan dan perlu perhatian). */
+.sapaan{font-family:Georgia,"Times New Roman",serif;font-weight:600;font-size:clamp(24px,3.4vw,32px);margin:0 0 4px;line-height:1.2}
+.konteks-hari{color:var(--tinta-2);margin:0 0 14px;font-size:15px}
+.strip-status{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center;border-top:1px solid var(--garis);border-bottom:1px solid var(--garis);padding:10px 2px;margin:0 0 24px;font-size:14.5px}
+.strip-status .perlu{font-weight:700;color:var(--aksen)}
+.strip-status a{display:inline-flex;align-items:center;min-height:44px;font-weight:700;color:var(--aksen)}
+.hari-grid{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:36px;align-items:start}
+.hari-fokus,.hari-kanan{min-width:0}
+.hari-judul{font-family:Georgia,"Times New Roman",serif;font-weight:600;font-size:19px;margin:0 0 10px}
+.lanjut{display:block;background:var(--kartu);border:1px solid var(--garis-kuat);border-radius:8px;padding:20px 22px;text-decoration:none;color:inherit;margin:0 0 28px}
+.lanjut:hover{border-color:var(--aksen)}
+.lanjut .kecil{display:block;font-size:13px;font-weight:700;color:var(--aksen);margin:0 0 4px}
+.lanjut b{font-family:Georgia,"Times New Roman",serif;font-weight:600;font-size:21px;line-height:1.3}
+.lanjut p{margin:6px 0 0;color:var(--tinta-2);font-size:14.5px}
+.lanjut .btn{margin-top:14px}
+.perhatian{margin:0 0 8px}
+.baris-perhatian{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between;border-bottom:1px solid var(--garis);padding:8px 0}
+.baris-perhatian p{margin:0;font-size:15px;flex:1 1 260px;min-width:0}
+.baris-perhatian a{flex:0 0 auto}
+.tenang{color:var(--tinta-2);margin:0;font-size:15px}
+.angka-peran{display:grid;grid-template-columns:1fr;gap:0;margin:0 0 28px;border-top:1px solid var(--garis)}
+.angka-peran div{padding:12px 0;border-bottom:1px solid var(--garis)}
+.angka-peran b{display:block;font-size:24px;font-variant-numeric:tabular-nums;line-height:1.2}
+.angka-peran span{color:var(--tinta-2);font-size:13.5px}
+.cek-langkah{list-style:none;margin:0 0 28px;padding:0}
+.cek-langkah li{border-bottom:1px solid var(--garis);padding:12px 0}
+.cek-langkah .cek-kepala{display:flex;gap:10px;align-items:baseline}
+.cek-langkah .tanda{flex:0 0 22px;width:22px;height:22px;border:1.5px solid var(--garis-kuat);border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;align-self:center}
+.cek-langkah li.selesai .tanda{background:var(--ok);border-color:var(--ok);color:#fff}
+.cek-langkah li.selesai .cek-judul{color:var(--tinta-2)}
+.cek-judul{font-weight:700;font-size:15.5px}
+.cek-langkah p{margin:4px 0 0 32px;color:var(--tinta-2);font-size:14px}
+.cek-langkah .aksi{margin:10px 0 2px 32px}
+.cek-form{display:grid;grid-template-columns:1fr;gap:10px;margin:10px 0 2px 32px}
+.cek-form label{display:block;font-size:13px;font-weight:600;color:var(--tinta-2)}
+.cek-form input,.cek-form select{width:100%;min-height:44px;margin-top:4px;padding:9px 11px;border:1px solid var(--garis-kuat);border-radius:8px;background:var(--kartu);color:var(--tinta);font:inherit;font-size:16px}
+.alat-saya{margin:32px 0 0}
+.alat-baris{display:flex;flex-wrap:wrap;gap:2px 16px;align-items:center;justify-content:space-between;min-height:56px;padding:8px 2px;border-bottom:1px solid var(--garis);text-decoration:none;color:inherit}
+.alat-baris:hover{background:var(--kartu)}
+.alat-baris b{font-size:15.5px}
+.alat-baris .keadaan{color:var(--tinta-2);font-size:13.5px;text-align:right}
+.alat-terkunci{margin:28px 0 0;color:var(--tinta-2)}
+.alat-terkunci .alat-baris{color:var(--tinta-2)}
+nav a.aktif{box-shadow:inset 4px 0 0 var(--aksen);font-weight:800}
+nav .grup-alat{margin:2px 12px 8px 24px;color:var(--tinta-2);font-size:12.5px}
+nav a .grup-kecil{display:block;font-size:12px;font-weight:400;color:var(--tinta-2)}
+nav a.aktif .grup-kecil{color:#cfc8ae}
+#stripAlat{flex:1 1 100%;order:5;font-size:13.5px;color:var(--tinta-2)}
+#stripAlat .perlu{font-weight:700;color:var(--aksen)}
+#stripAlat a{display:inline-flex;align-items:center;min-height:44px;font-weight:700;color:var(--aksen)}
+/* Kepala alat seragam (SPESIFIKASI §3.7 tahap 4): nama pekerjaan,
+   satu kalimat hasil, ringkasan keadaan sebaris, satu tombol utama.
+   Alasan: guru belajar anatomi sekali untuk 11 alat
+   (rule/one-primary-action, rule/name-object-scope-consequence:
+   tombol menyebut pekerjaan yang dibuka). Kepala ganda di dalam
+   alat disembunyikan lapisan RAPIH_ALAT, kalimat tambalan lokasi
+   tombol cetak dibuang. */
+#toolBar{align-items:flex-start;padding:14px 18px;gap:10px 18px}
+#toolBar .kepala-alat{flex:1 1 340px;min-width:0}
+#toolJudul{margin:0;font-family:Georgia,"Times New Roman",serif;font-weight:600;font-size:22px;line-height:1.2}
+#toolHasil{margin:3px 0 0;color:var(--tinta-2);font-size:14.5px;max-width:72ch}
+#toolInfo{display:block;margin-top:5px;font-size:13.5px;font-weight:600;color:var(--tinta)}
+#toolInfo:empty{display:none}
+#toolProfil{margin:2px 0 0;font-size:13px;color:var(--tinta-2)}
+#toolProfil:empty{display:none}
+#toolProfil a{display:inline-flex;align-items:center;min-height:44px;font-weight:700;color:var(--aksen)}
+#toolBar .info:empty{display:none}
+#btnUtamaAlat{min-height:44px;padding:10px 20px;font-size:15px}
+#toolBar .btn{min-height:44px}
+@media(max-width:680px){#toolBar{padding:10px 12px;gap:8px 10px}#toolJudul{font-size:19px}#btnUtamaAlat{flex:1 1 100%;justify-content:center}}
+summary{cursor:pointer}
+@media(max-width:900px){.hari-grid{grid-template-columns:1fr;gap:8px}.angka-peran{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;border-top:0}.angka-peran div{border-top:1px solid var(--garis)}}
+@media(max-width:680px){#btnMenu{font-size:14px;padding:8px 12px}#btnMenu::before{content:none}#statusLisensi{max-width:42vw;overflow:hidden;text-overflow:ellipsis}.merek-sub{display:block;font-size:10.5px;white-space:normal}.angka-peran b{font-size:19px}.alat-baris .keadaan{text-align:left;flex:1 1 100%}}
 @media print{header,aside#samping,#toolBar,#tirai{display:none!important}}
 </style></head><body>
 <header>
@@ -149,35 +226,22 @@ textarea.kode{min-height:96px}
 </aside>
 <div id="tirai" aria-hidden="true"></div>
 <main>
- <div id="toolBar"><a class="btn" href="#/beranda">Kembali ke Beranda</a><b id="toolJudul"></b><span class="info" id="toolInfo"></span><button type="button" id="btnSamakan" class="sembunyi">Samakan dari master</button><span class="info">Tombol Cetak ada di dalam alat ini.</span></div>
+ <div id="toolBar"><a class="btn" href="#/beranda">Kembali ke Beranda</a><div class="kepala-alat"><h2 id="toolJudul"></h2><p id="toolHasil"></p><span class="info" id="toolInfo"></span><p id="toolProfil"></p></div><button type="button" id="btnUtamaAlat" class="utama"></button><button type="button" id="btnSamakan" class="sembunyi">Samakan dari master</button><span class="info" id="toolMode"></span><span id="stripAlat" role="status"></span></div>
  <iframe id="bingkai" title="Alat yang sedang dibuka"></iframe>
 
  <section class="view" id="view-beranda"><div class="wrap">
-  <h2 class="judul">Mau mengerjakan apa?</h2>
-  <p class="sub">Pilih bagian pekerjaan Anda. Alat lain tetap ada di menu samping.</p>
-  <div class="note" id="noteDemo">Ini <b>mode gratis</b>: 11 alat bisa dibuka read-only dengan data contoh berlabel paketnya, isinya tidak bisa diubah. <b>Paket Guru</b> <span class="harga"><s>Rp450.000</s> <b>Rp300.000</b></span> membuka 4 alat kelas untuk 2 perangkat; <b>Paket Sekolah</b> Rp600.000 membuka 11 alat untuk 5 perangkat. <div class="aksi"><a class="btn utama" href="#/aktivasi">Cara membeli &amp; aktivasi</a></div></div>
+  <div id="hariIni"></div>
+  <div class="note" id="noteDemo">Ini <b>mode gratis</b>: 11 alat bisa dibuka hanya untuk melihat data contoh berlabel paketnya, isinya tidak bisa diubah. <b>Paket Guru</b> <span class="harga"><b>Rp300.000</b></span> promo untuk 20 pembeli pertama atau sampai 31 Januari 2027, membuka 4 alat kelas untuk 2 perangkat; <b>Paket Sekolah</b> Rp600.000 membuka 11 alat untuk 5 perangkat. <div class="aksi"><a class="btn utama" href="#/aktivasi">Cara membeli &amp; aktivasi</a></div></div>
   <div id="cepat"></div>
   <div id="kartu"></div>
-  <div id="statusSimpan" role="status"></div>
-  <div id="statusBackup" role="status"></div>
-  <details class="lipat"><summary>Baru pertama kali? Urutan pakainya</summary>
-  <ol class="alur">
-   <li><b>Aktifkan</b> dengan kode dari penjual, sekali per perangkat.</li>
-   <li><b>Isi data sekolah</b> di menu Profil &amp; Data Master.</li>
-   <li><b>Masukkan siswa dan guru</b> dari file Dapodik, atau ketik di tiap alat.</li>
-   <li><b>Buka alatnya</b> dari menu samping, kerjakan, lalu cetak F4.</li>
-   <li><b>Unduh cadangan terkunci kata sandi</b> berkala, simpan di flashdisk atau Drive pribadi.</li>
-  </ol></details>
-  <details class="lipat"><summary>Data saya disimpan di mana?</summary>
-   <p>Di browser perangkat ini, tidak dikirim ke mana pun. Kalau data browser dihapus atau perangkat rusak, data bisa hilang. Itu sebabnya cadangan terkunci kata sandi perlu diunduh berkala. Format dokumen mengikuti praktik umum administrasi sekolah dan bisa disesuaikan di tiap alat. Rincian lengkapnya di halaman <a href="#/privasi">Privasi &amp; data anak</a>.</p>
-   <div class="tblwrap"><table id="tabelStorage"><thead><tr><th>Bagian data</th><th class="angka">Ukuran</th></tr></thead><tbody></tbody></table></div>
-  </details>
+  <div id="statusSimpan" class="sembunyi" role="status"></div>
+  <div id="statusBackup" class="sembunyi" role="status"></div>
  </div></section>
 
  <section class="view sembunyi" id="view-profil"><div class="wrap">
   <h2 class="judul">Data sekolah, siswa, dan guru</h2>
   <p class="sub">Isi sekali di halaman ini. Koreksi di sini langsung merambat ke alat yang isian salinannya belum Anda ubah sendiri. Isian yang sudah Anda ubah di dalam alat tidak ditimpa diam-diam: bedanya ditawarkan di bagian 4 untuk Anda samakan atau pertahankan. Nama yang sudah ada tidak didobel, dan riwayat di alat tidak dihapus.</p>
-  <div class="kunci sembunyi" id="kunciProfil">Mode demo: profil bersama hanya bisa dilihat. <a href="#/aktivasi">Aktifkan lisensi</a> (promo Rp300.000, coret Rp450.000) untuk mengedit profil, impor data master, dan backup gabungan.</div>
+  <div class="kunci sembunyi" id="kunciProfil">Mode demo: profil bersama hanya bisa dilihat. <a href="#/aktivasi">Aktifkan lisensi</a> untuk mengedit profil, impor data master, dan membuat file cadangan.</div>
 
   <section class="blok"><h3>1. Data sekolah</h3>
    <p class="ket">Nama sekolah dan pejabatnya dipakai di kop dan tanda tangan dokumen alat dalam paket Anda, termasuk Dana BOS dan Sarpras di Paket Sekolah. Data transaksi Dana BOS tidak disentuh.</p>
@@ -213,10 +277,10 @@ textarea.kode{min-height:96px}
    <p class="pesan" id="pesanSamakan" role="status" aria-live="polite"></p></fieldset>
   </section>
 
-  <section class="blok"><h3>5. File cadangan semua data</h3>
+  <section class="blok" id="bagianCadangan"><h3>5. File cadangan semua data</h3>
    <p class="ket">Satu file berisi data sekolah, daftar siswa/guru, dan isi kesebelas alat. Unduh berkala dan simpan di tempat lain. Untuk memulihkan atau pindah perangkat, pilih file cadangan itu di sini. Isinya diperiksa dulu dan ditanyakan ke Anda sebelum data lama diganti. Sebelum diganti, aplikasi mengunduh cadangan data yang sekarang sebagai pengaman. <b>Pilihan utama adalah cadangan terkunci kata sandi</b>: file itu hanya bisa dibuka dengan kata sandi yang Anda buat; kata sandi hilang berarti file itu tidak bisa dibuka lagi, jadi catat kata sandinya di tempat aman yang terpisah dari file.</p>
    <div class="peringatan-keras" id="peringatanBackupPolos"><b>Peringatan data anak:</b> cadangan <b>tanpa kata sandi</b> bisa dibuka dan dibaca siapa pun yang mendapatkan file-nya — isinya nama, nilai, dan data pribadi siswa. Jangan kirim file tanpa kata sandi lewat WhatsApp, email, atau grup, dan jangan simpan di komputer bersama. Pakai cadangan terkunci, kecuali Anda benar-benar paham risikonya.</div>
-   <div class="kunci sembunyi" id="kunciBackup">Backup dan restore gabungan terkunci di mode demo. <a href="#/aktivasi">Aktifkan lisensi</a> untuk membuka.</div>
+   <div class="kunci sembunyi" id="kunciBackup">File cadangan dan pulihkan terkunci di mode demo. <a href="#/aktivasi">Aktifkan lisensi</a> untuk membuka.</div>
    <fieldset id="fsBackup"><div class="aksi" style="margin-top:0">
     <button type="button" class="utama" id="btnBackupTerkunci">Unduh cadangan terkunci kata sandi (dianjurkan)</button>
     <button type="button" id="btnBackup">Unduh cadangan tanpa kata sandi</button>
@@ -231,7 +295,7 @@ textarea.kode{min-height:96px}
   <p class="sub">Pilih paket dari <b>pekerjaan</b> Anda: guru/wali kelas cukup <b>Paket Guru</b> (4 alat kelas: Perangkat Pembelajaran, Absensi, Wali Kelas, Tabungan Siswa; 2 perangkat terdaftar). Pekerjaan TU, bendahara, kepala sekolah, waka, perpustakaan, laboratorium, sarpras — atau merangkap jabatan itu — perlu <b>Paket Sekolah</b> (11 alat; 5 perangkat terdaftar). Aktivasi sekali per perangkat dengan kode dari penjual, sesudah itu aplikasi jalan offline penuh dan nama lisensi tampil di kepala aplikasi. Data tiap perangkat tersimpan sendiri-sendiri dan tidak sinkron otomatis antar komputer; pindah data lewat file cadangan.</p>
   <div class="note">Pembeli menerima <b>aplikasi desktop Windows (.exe)</b> sebagai format utama, plus <b>file HTML sebagai cadangan</b>. Aplikasi desktop menyimpan data di folder aplikasi; file HTML menyimpan datanya sendiri. Data keduanya tidak otomatis sama, jadi pakai satu format saja di tiap perangkat. Naik paket dihitung dari yang sudah dibayar: beli Paket Guru promo Rp300.000 naik ke Paket Sekolah tambah Rp300.000; beli harga normal Rp450.000 naik tambah Rp150.000; total tidak pernah lebih dari Rp600.000. Kredit upgrade dihitung dari satu lisensi yang sudah dibayar dan tidak bisa ditumpuk dari beberapa lisensi Guru. Sekolah + Akreditasi belum bisa dibeli — daftar minat saja lewat penjual.</div>
   <section class="blok">
-   <p class="harga">Harga promo <s>Rp450.000</s> <b>Rp300.000</b></p>
+   <p class="harga">Harga promo <b>Rp300.000</b> untuk 20 pembeli pertama atau sampai 31 Januari 2027.</p>
    <p id="aktivasiStatus"></p>
    <p>ID instalasi perangkat ini (kode permintaan, kirim ke penjual sesudah bayar). Selalu buka file yang sama di browser yang sama; jangan mode privat dan jangan hapus data situs, ID bisa berubah.</p>
    <p class="mono" id="aktivasiId" style="background:var(--kertas);border:1px solid var(--garis);border-radius:8px;padding:10px"></p>
@@ -242,7 +306,7 @@ textarea.kode{min-height:96px}
    <p class="ket">Kode boleh ditempel utuh beserta teks WhatsApp di sekitarnya; spasi dan baris baru tidak masalah. Jangan ubah hurufnya, termasuk huruf besar/kecil.</p>
    <div class="aksi"><button type="button" id="btnBantuanAktivasi">Minta Bantuan Aktivasi</button></div>
    <textarea class="kode sembunyi" id="teksBantuanAktivasi" readonly aria-label="Teks bantuan aktivasi siap kirim"></textarea>
-   <p class="ket" style="margin-top:14px">Yang terbuka sesudah aktivasi: alat sesuai paket Anda (Guru 4 alat kelas; Sekolah 11 alat), edit profil bersama, impor data master Dapodik, backup/restore gabungan, isi data sendiri, dan cetak tanpa watermark. Di mode gratis 11 alat bisa dijelajahi read-only dengan data contoh berlabel paketnya dan contoh dokumen berwatermark DEMO.</p>
+   <p class="ket" style="margin-top:14px">Yang terbuka sesudah aktivasi: alat sesuai paket Anda (Guru 4 alat kelas; Sekolah 11 alat), edit profil bersama, impor data master Dapodik, file cadangan dan pulihkan, isi data sendiri, dan cetak bersih. Di mode gratis 11 alat bisa dijelajahi hanya untuk melihat data contoh berlabel paketnya dan contoh dokumen berwatermark DEMO.</p>
   </section>
  </div></section>
 
@@ -1562,17 +1626,17 @@ var K_MASTER = "toolssekolah.master.v1";
 var K_SINKRON = "toolssekolah.sinkron.v1";
 
 var META = [
- {slug:"perangkat-pembelajaran",label:"Perangkat Pembelajaran",aksen:"#9a3b26",desc:"Tujuan pembelajaran, program tahunan dan semester, modul ajar, jurnal mengajar, dan analisis hasil belajar.",kunci:["perangkat-pembelajaran.v1.data"]},
- {slug:"absensi",label:"Absensi Guru & Siswa",aksen:"#1e6b4a",desc:"Kehadiran siswa dan guru, rekap sakit/izin/alpa, jurnal kelas, dan surat izin.",kunci:["absensi.v2.data"]},
- {slug:"administrasi-tu",label:"Administrasi TU",aksen:"#24507a",desc:"Buku induk siswa, mutasi masuk/keluar, agenda surat masuk/keluar, penomoran surat otomatis.",kunci:["administrasi-tu.v1.data"]},
- {slug:"waka-kurikulum",label:"Waka Kurikulum",aksen:"#6b3a5b",desc:"Pembagian tugas mengajar, beban JP per guru, SK pembagian tugas, jadwal pelajaran.",kunci:["wakaKurikulum.v1.data","wakaKurikulum.v1.profile"]},
- {slug:"kepala-sekolah",label:"Kepala Sekolah",aksen:"#7a5a10",desc:"RKJM/RKT, supervisi guru, bukti akreditasi, notulen rapat.",kunci:["kepala-sekolah.v1.data"]},
- {slug:"wali-kelas",label:"Wali Kelas",aksen:"#14666b",desc:"Daftar murid, nilai per mapel, kehadiran, catatan wali kelas, leger dan rapor ringkas.",kunci:["wali-kelas.v1.data","wali-kelas.v1.profile"]},
- {slug:"perpustakaan",label:"Perpustakaan",aksen:"#7a2e35",desc:"Katalog judul dan eksemplar, anggota, sirkulasi pinjam/kembali, denda keterlambatan.",kunci:["perpustakaan.v1.data"]},
- {slug:"laboratorium",label:"Laboratorium",aksen:"#4f621c",desc:"Inventaris alat dan bahan, peminjaman, jadwal praktikum, jurnal lab.",kunci:["laboratorium.v1.data"]},
- {slug:"tabungan",label:"Tabungan Siswa",aksen:"#166534",desc:"Setor/tarik tabungan siswa per kelas, saldo per siswa, rekap dan kartu tabungan.",kunci:["tabunganSiswa.v1.data"]},
- {slug:"sarpras",label:"Sarpras",aksen:"#8a5a2b",desc:"Ruang, aset dan inventaris, peminjaman barang, jadwal pemeliharaan.",kunci:["sarpras.v1.data"]},
- {slug:"dana-bos",label:"Dana BOS (SPJ)",aksen:"#7a5a10",desc:"Laporan SPJ Dana BOS dari data ARKAS: buku kas, buku pembantu, dan bukti pengeluaran.",kunci:["spjbosp.demo.v1.profile","spjbosp.demo.v1.data"]}
+ {slug:"perangkat-pembelajaran",label:"Perangkat Pembelajaran",desc:"Tujuan pembelajaran, program tahunan dan semester, modul ajar, jurnal mengajar, dan analisis hasil belajar.",kunci:["perangkat-pembelajaran.v1.data"]},
+ {slug:"absensi",label:"Absensi Guru & Siswa",desc:"Kehadiran siswa dan guru, rekap sakit/izin/alpa, jurnal kelas, dan surat izin.",kunci:["absensi.v2.data"]},
+ {slug:"administrasi-tu",label:"Administrasi TU",desc:"Buku induk siswa, mutasi masuk/keluar, agenda surat masuk/keluar, penomoran surat otomatis.",kunci:["administrasi-tu.v1.data"]},
+ {slug:"waka-kurikulum",label:"Waka Kurikulum",desc:"Pembagian tugas mengajar, beban JP per guru, SK pembagian tugas, jadwal pelajaran.",kunci:["wakaKurikulum.v1.data","wakaKurikulum.v1.profile"]},
+ {slug:"kepala-sekolah",label:"Kepala Sekolah",desc:"RKJM/RKT, supervisi guru, bukti akreditasi, notulen rapat.",kunci:["kepala-sekolah.v1.data"]},
+ {slug:"wali-kelas",label:"Wali Kelas",desc:"Daftar murid, nilai per mapel, kehadiran, catatan wali kelas, leger dan rapor ringkas.",kunci:["wali-kelas.v1.data","wali-kelas.v1.profile"]},
+ {slug:"perpustakaan",label:"Perpustakaan",desc:"Katalog judul dan eksemplar, anggota, sirkulasi pinjam/kembali, denda keterlambatan.",kunci:["perpustakaan.v1.data"]},
+ {slug:"laboratorium",label:"Laboratorium",desc:"Inventaris alat dan bahan, peminjaman, jadwal praktikum, jurnal lab.",kunci:["laboratorium.v1.data"]},
+ {slug:"tabungan",label:"Tabungan Siswa",desc:"Setor/tarik tabungan siswa per kelas, saldo per siswa, rekap dan kartu tabungan.",kunci:["tabunganSiswa.v1.data"]},
+ {slug:"sarpras",label:"Sarpras",desc:"Ruang, aset dan inventaris, peminjaman barang, jadwal pemeliharaan.",kunci:["sarpras.v1.data"]},
+ {slug:"dana-bos",label:"Dana BOS (SPJ)",desc:"Laporan SPJ Dana BOS dari data ARKAS: buku kas, buku pembantu, dan bukti pengeluaran.",kunci:["spjbosp.demo.v1.profile","spjbosp.demo.v1.data"]}
 ];
 var PER_ROMBEL = ["absensi","wali-kelas","perangkat-pembelajaran","tabungan"];
 var K_BACKUP = "toolssekolah.backup-terakhir.v1";
@@ -1706,9 +1770,14 @@ function profilBersama(){
   var o=bacaJSON(K_PROFIL),p={};
   PROFIL_FIELDS.forEach(function(f){p[f[0]]=""});
   p.tahunAjaran="2026/2027";p.semester="1";
+  /* nama + peran utama pemilik perangkat (onboarding Hari Ini);
+     ikut profil agar pindah lewat file cadangan. */
+  p.namaPengguna="";p.peranUtama="";
   if(o&&typeof o==="object"){
     var src=(o.profil&&typeof o.profil==="object")?o.profil:o;
     PROFIL_FIELDS.forEach(function(f){if(src[f[0]]!=null)p[f[0]]=String(src[f[0]])});
+    if(src.namaPengguna!=null)p.namaPengguna=String(src.namaPengguna);
+    if(src.peranUtama!=null)p.peranUtama=String(src.peranUtama);
   }
   return p;
 }
@@ -1756,6 +1825,20 @@ function terapkanGate(){
   var st=$("statusLisensi");
   st.textContent=gateAktif?("Lisensi: "+gateNama):"Mode gratis";
   st.classList.toggle("aktif",gateAktif);
+  /* Kepala dan judul tab menyebut cakupan nyata paketnya: pembeli
+     Guru tidak disambut janji 11 alat. */
+  var subMerek=document.querySelector(".merek-sub");
+  if(gateAktif){
+    var cakupan=gatePaket==="guru"?"Paket Guru, 4 alat kelas":
+      gatePaket==="akreditasi"?"Paket Sekolah + Akreditasi, 11 alat":
+      "Paket Sekolah, 11 alat";
+    if(subMerek)subMerek.textContent=cakupan;
+    document.title="DewantoroLABS — "+cakupan;
+  }else if(!window.TOOLS_SEKOLAH_DEMO){
+    if(subMerek)subMerek.textContent="Belum aktif";
+    document.title="DewantoroLABS — Belum aktif";
+  }
+  if(typeof gambarStripStatus==="function")gambarStripStatus();
   $("noteDemo").classList.toggle("sembunyi",gateAktif);
   ["kunciProfil","kunciImpor","kunciBackup","kunciSamakan"].forEach(function(id){$(id).classList.toggle("sembunyi",gateAktif)});
   $("fsProfil").disabled=!gateAktif;
@@ -1769,7 +1852,7 @@ function terapkanGate(){
   if($("aktivasiStatus"))$("aktivasiStatus").innerHTML=gateAktif
     ?"Status: <b>AKTIF</b> — Lisensi: <b>"+esc(gateNama)+"</b> ("+
       esc(namaPaketLisensi())+"). Cakupan: "+esc(cakupanAlatTeks())+"."
-    :"Status: <b>DEMO</b> — 11 alat bisa dicoba read-only dengan data contoh berlabel paketnya; fitur penghubung antar-tool terkunci.";
+    :"Status: <b>DEMO</b> — 11 alat bisa dilihat dengan data contoh berlabel paketnya; mengisi data sendiri terkunci.";
 }
 document.addEventListener("toolssekolah:aktivasi",function(e){
   gateAktif=!!(e.detail&&e.detail.aktif);gateNama=e.detail?e.detail.nama:null;terapkanGate();
@@ -2467,6 +2550,37 @@ function bukaDialogSamakan(slug){
 $("btnSamakan").addEventListener("click",function(){
   if(typeof toolTerbuka!=="undefined"&&toolTerbuka)bukaDialogSamakan(toolTerbuka);
 });
+/* Tombol utama kepala alat: minta lapisan RAPIH_ALAT di dalam alat
+   membuka bagian yang tepat. Bila alat belum selesai dimuat, pesan
+   diulang sesudah iframe load, tombol tidak pernah mati diam-diam. */
+$("btnUtamaAlat").addEventListener("click",function(){
+  if(typeof toolTerbuka==="undefined"||!toolTerbuka)return;
+  var iframe=$("bingkai"),slugKlik=toolTerbuka;
+  function kirim(){
+    if(toolTerbuka!==slugKlik)return;
+    try{
+      if(iframe.contentWindow)
+        iframe.contentWindow.postMessage(
+          {rapihAksiUtama:slugKlik},"*");
+    }catch(e){}
+  }
+  kirim();
+  iframe.addEventListener("load",kirim,{once:true});
+  setTimeout(kirim,450);
+});
+/* Umpan balik simpan dari alat (RAPIH_ALAT hanya mengirim sesudah
+   tulisan penyimpanan benar-benar berhasil di mode aktif):
+   strip status kepala menyebut apa dan jam berapa, ringkasan
+   keadaan diperbarui dari data terbaru. */
+window.addEventListener("message",function(e){
+  var d=e.data;
+  if(!d||typeof d!=="object"||!d.rapihTersimpan)return;
+  if(typeof toolTerbuka==="undefined"||d.rapihTersimpan!==toolTerbuka)
+    return;
+  if(!gateAktif||window.TOOLS_SEKOLAH_DEMO)return;
+  catatSimpan(meta(toolTerbuka).label);
+  gambarKepalaAlat(toolTerbuka,"");
+});
 
 /* ---------- panen balik sederhana ---------- */
 function panen(slug){
@@ -2548,6 +2662,55 @@ function ringkasan(slug){
   }
   return{teks:teks,tag:tag};
 }
+/* Kepala alat tahap 4 (SPESIFIKASI §3.7, RANCANGAN §4.5/§5.3):
+   satu tombol utama per alat, diputuskan dari aksi nyata alatnya.
+   Tombol tidak menulis apa pun sendiri: ia membuka bagian alat
+   yang tepat dan menaruh fokus di isian pertamanya (logika di
+   lapisan RAPIH_ALAT, dipicu pesan ke iframe). Dana BOS tidak
+   punya formulir transaksi manual, transaksi masuk lewat impor
+   ARKAS, jadi tombolnya membuka bagian impor itu (di demo yang
+   terkunci, membuka daftar transaksinya untuk dilihat). */
+var KEPALA_ALAT={
+ "perangkat-pembelajaran":{hasil:"Modul ajar, program tahunan dan semester, serta jurnal mengajar siap cetak dari daftar tujuan pembelajaran Anda.",tombol:"Buat modul ajar"},
+ "absensi":{hasil:"Daftar hadir siswa dan guru sebulan, rekap sakit, izin, dan alpa terhitung sendiri.",tombol:"Isi kehadiran hari ini"},
+ "administrasi-tu":{hasil:"Surat keluar bernomor agenda, register siswa, dan mutasi tercatat rapi.",tombol:"Buat surat"},
+ "waka-kurikulum":{hasil:"Pembagian tugas mengajar dengan beban jam dan bentrok jadwal yang terlihat sebelum SK dicetak.",tombol:"Atur pembagian tugas"},
+ "kepala-sekolah":{hasil:"Program sekolah, supervisi guru, dan bukti akreditasi terpantau tindak lanjutnya.",tombol:"Catat supervisi"},
+ "wali-kelas":{hasil:"Nilai, kehadiran, dan catatan murid satu rombel, leger kelas terhitung sendiri.",tombol:"Catat nilai"},
+ "perpustakaan":{hasil:"Katalog, anggota, dan peminjaman buku dengan jatuh tempo serta denda terhitung sendiri.",tombol:"Catat peminjaman"},
+ "laboratorium":{hasil:"Inventaris alat dan bahan, peminjaman, serta jadwal praktikum terpantau stoknya.",tombol:"Catat peminjaman alat"},
+ "tabungan":{hasil:"Setoran dan penarikan tabungan siswa per kelas, saldo tiap siswa terhitung sendiri.",tombol:"Catat setoran"},
+ "sarpras":{hasil:"Barang dan ruang sekolah tercatat kondisinya, kartu inventaris ruangan siap cetak.",tombol:"Tambah barang"},
+ "dana-bos":{hasil:"Buku kas umum dan laporan SPJ Dana BOS terhitung dari data ARKAS yang Anda impor.",tombol:"Catat transaksi"}
+};
+function gambarKepalaAlat(slug,infoSuntik){
+  var kepala=KEPALA_ALAT[slug];if(!kepala)return;
+  $("toolJudul").textContent=meta(slug).label;
+  $("toolHasil").textContent=kepala.hasil;
+  var btn=$("btnUtamaAlat");
+  btn.textContent=kepala.tombol;
+  btn.setAttribute("aria-label",kepala.tombol+" di "+meta(slug).label);
+  /* Ringkasan keadaan dari data perangkat ini. Di demo isinya data
+     contoh di dalam alat, bukan data perangkat, jadi baris ini
+     tidak mengarang angka; label mode di kepala menyebutnya. */
+  var baris=[];
+  if(!window.TOOLS_SEKOLAH_DEMO){
+    var r=ringkasan(slug);
+    if(r.teks)baris.push(r.teks+(r.tag?" · "+r.tag.toLowerCase():""));
+  }
+  if(infoSuntik)baris.push(infoSuntik);
+  $("toolInfo").textContent=baris.join(" · ");
+  /* Profil diringkas satu baris, jalan ubahnya ke Profil dan Data
+     Master, bukan formulir membuka layar pertama alat. */
+  var prof=$("toolProfil");
+  if(gateAktif){
+    var p=profilBersama();
+    prof.innerHTML=(kosong(p.sekolah)?"Profil sekolah belum diisi.":
+      "Profil: "+esc(p.sekolah)+
+      (kosong(p.tahunAjaran)?"":" · tahun ajaran "+esc(p.tahunAjaran))+".")+
+      ' <a href="#/profil">Ubah di Profil dan Data Master</a>';
+  }else prof.textContent="";
+}
 var VERSI_APLIKASI="2026.12.13";
 function probePenyimpanan(){
   var kunci="toolssekolah.probe."+Math.random().toString(36).slice(2);
@@ -2558,101 +2721,546 @@ function probePenyimpanan(){
     return terbaca;
   }catch(e){try{localStorage.removeItem(kunci)}catch(_){}return false}
 }
-function gambarStatusSimpan(){
-  var el=$("statusSimpan");if(!el)return;
-  if(window.TOOLS_SEKOLAH_DEMO){el.classList.add("sembunyi");return}
-  if(!probePenyimpanan()){
-    el.className="bahaya";
-    el.innerHTML="<b>Penyimpanan browser ini menolak menyimpan data.</b> Data dan aktivasi bisa hilang saat halaman ditutup atau dimuat ulang. Buka file ini di browser biasa (bukan mode privat), lalu coba lagi sebelum mengisi data sekolah.";
-    return;
-  }
+/* Strip status hidup (SPESIFIKASI §3.5/§3.9): satu kalimat manusia di
+   beranda dan kepala alat. Jam tersimpan hanya dari perubahan yang
+   shell ini tahu; tanpa perubahan sesi ini kalimatnya jujur tanpa jam
+   karangan (R-17). Persen ruang dan kunci teknis tidak tampil; ruang
+   hanya diperingatkan bila benar-benar hampir penuh. */
+var simpanTerakhirSesi=null;
+function jamID(d){
+  return String(d.getHours()).padStart(2,"0")+"."+
+    String(d.getMinutes()).padStart(2,"0");
+}
+function catatSimpan(apa){
+  simpanTerakhirSesi={apa:apa,waktu:new Date()};
+  gambarStripStatus();
+}
+function cadanganTerakhir(){
+  var t=null;try{t=localStorage.getItem(K_BACKUP)}catch(e){}
+  if(!t)return null;
+  var d=new Date(t);return isNaN(d.getTime())?null:d;
+}
+function stripStatusHTML(){
+  if(window.TOOLS_SEKOLAH_DEMO||!gateAktif)return "";
+  if(!probePenyimpanan())
+    return "<span class=\"perlu\">Perangkat ini menolak menyimpan data.</span>"+
+      "<span>Data dan aktivasi bisa hilang saat aplikasi ditutup. "+
+      "Tutup lalu buka lagi aplikasi ini, lalu coba lagi sebelum "+
+      "mengisi data sekolah.</span>";
   var total=0;
-  try{for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);total+=(k.length+(localStorage.getItem(k)||"").length)*2}}catch(e){}
-  var kuota=5*1024*1024,persen=Math.min(100,Math.round(total/kuota*100));
-  var kb=Math.round(total/1024);
-  if(persen>80){
-    el.className="bahaya";
-    el.innerHTML="<b>Ruang simpan hampir penuh: sekitar "+persen+"% terpakai ("+kb+" KB dari perkiraan 5 MB).</b> Unduh cadangan terkunci kata sandi sekarang. Data baru bisa gagal tersimpan bila ruang habis."+'<div class="meter" aria-hidden="true"><i style="width:'+persen+'%"></i></div>';
-  }else if(persen>=60){
-    el.className="peringatan";
-    el.innerHTML="<b>Ruang simpan mulai penuh: sekitar "+persen+"% terpakai ("+kb+" KB dari perkiraan 5 MB).</b> Unduh cadangan terkunci kata sandi berkala dan pertimbangkan mengarsipkan data lama."+'<div class="meter" aria-hidden="true"><i style="width:'+persen+'%"></i></div>';
-  }else{
-    el.className="aman";
-    el.innerHTML="<b>Penyimpanan browser bekerja.</b> Terpakai sekitar "+persen+"% ("+kb+" KB dari perkiraan 5 MB). Data tetap hanya ada di perangkat ini, jadi cadangan terkunci kata sandi tetap perlu."+'<div class="meter" aria-hidden="true"><i style="width:'+persen+'%"></i></div>';
+  try{for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);
+    total+=(k.length+(localStorage.getItem(k)||"").length)*2}}catch(e){}
+  var bagian=[];
+  if(total>0.8*5*1024*1024)
+    bagian.push("<span class=\"perlu\">Ruang simpan di perangkat ini "+
+      "hampir penuh.</span><a href=\"#/profil-cadangan\">Buat file "+
+      "cadangan terkunci sekarang</a>");
+  else if(simpanTerakhirSesi)
+    bagian.push("<span>"+esc(simpanTerakhirSesi.apa)+" tersimpan "+
+      jamID(simpanTerakhirSesi.waktu)+" di perangkat ini.</span>");
+  else
+    bagian.push("<span>Data tersimpan di perangkat ini.</span>");
+  var cad=cadanganTerakhir();
+  if(!cad)
+    bagian.push("<span>Cadangan terakhir: belum pernah.</span>"+
+      "<a href=\"#/profil-cadangan\">Buat file cadangan</a>");
+  else{
+    var hari=Math.floor((Date.now()-cad.getTime())/86400000);
+    var tgl=cad.toLocaleDateString("id-ID",
+      {day:"numeric",month:"long",year:"numeric"});
+    var kapan=hari<=0?"hari ini":hari===1?"kemarin":tgl;
+    bagian.push("<span>Cadangan terakhir: "+esc(kapan)+".</span>");
+    if(hari>7)
+      bagian.push("<a href=\"#/profil-cadangan\">Buat file cadangan baru</a>");
   }
+  var detail=window.ToolsSekolahGate?ToolsSekolahGate.status():{};
+  var maks=detail.maksPerangkat||(gatePaket==="guru"?2:5);
+  bagian.push("<span>"+esc(namaPaketLisensi())+
+    (detail.perangkatKe?", perangkat "+detail.perangkatKe+" dari "+maks:
+      ", maks "+maks+" perangkat")+".</span>");
+  return bagian.join("");
 }
-function statusBackupGambar(){
-  var el=$("statusBackup");if(!el)return;
-  var t=localStorage.getItem(K_BACKUP);
-  if(!t){
-    el.className="";el.innerHTML="<b>Belum pernah membuat file cadangan.</b> Data hanya ada di browser ini. Sesudah aktivasi, unduh cadangan terkunci kata sandi di menu <a href=\"#/profil\">Profil &amp; Data Master</a> bagian 5, lalu simpan di tempat lain.";
-    return;
-  }
-  var hari=Math.floor((Date.now()-new Date(t).getTime())/86400000);
-  var tgl=new Date(t).toLocaleDateString("id-ID",{day:"numeric",month:"long",year:"numeric"});
-  if(hari>=7){
-    el.className="";el.innerHTML="<b>File cadangan terakhir: "+esc(tgl)+" ("+hari+" hari lalu).</b> Sudah waktunya membuat cadangan terkunci kata sandi yang baru di menu <a href=\"#/profil\">Profil &amp; Data Master</a> bagian 5.";
-  }else{
-    el.className="aman";el.innerHTML="<b>File cadangan terakhir: "+esc(tgl)+".</b> Bagus. Buat lagi sesudah banyak data berubah, paling lambat seminggu sekali.";
-  }
+function gambarStripStatus(){
+  var html=stripStatusHTML();
+  ["stripBeranda","stripAlat"].forEach(function(id){
+    var el=$(id);if(!el)return;
+    el.innerHTML=html;
+    el.classList.toggle("sembunyi",!html);
+  });
 }
-var peranAktif=0;
+function gambarStatusSimpan(){gambarStripStatus()}
+function statusBackupGambar(){gambarStripStatus()}
+
+/* ---------- Hari Ini: peran, data sendiri, perhatian, angka ---------- */
+var PERAN=[{nama:"Guru",grup:0,alat:"absensi",dokumen:"daftar hadir bulan ini"},
+ {nama:"Wali kelas",grup:0,alat:"absensi",dokumen:"daftar hadir bulan ini"},
+ {nama:"Tata usaha",grup:1,alat:"administrasi-tu",dokumen:"satu surat bernomor agenda"},
+ {nama:"Bendahara",grup:1,alat:"dana-bos",dokumen:"Buku Kas Umum bulan ini"},
+ {nama:"Kepala sekolah",grup:2,alat:"kepala-sekolah",dokumen:"instrumen supervisi guru"},
+ {nama:"Waka kurikulum",grup:2,alat:"waka-kurikulum",dokumen:"SK pembagian tugas mengajar"},
+ {nama:"Perpustakaan",grup:3,alat:"perpustakaan",dokumen:"label buku perpustakaan"},
+ {nama:"Laboratorium",grup:3,alat:"laboratorium",dokumen:"kartu stok laboratorium"},
+ {nama:"Sarpras",grup:3,alat:"sarpras",dokumen:"Kartu Inventaris Ruangan"}];
+function peranTersedia(){
+  return gatePaket==="guru"?PERAN.slice(0,2):PERAN;
+}
+function peranUtama(){
+  var p=profilBersama(),daftar=peranTersedia();
+  for(var i=0;i<daftar.length;i++)
+    if(daftar[i].nama===p.peranUtama)return daftar[i];
+  return daftar[0];
+}
+/* Data sendiri alat terbuka saja: alat terkunci dan data contoh/awal
+   tidak pernah menyumbang perhatian atau angka beranda. */
+function dataSendiri(slug){
+  if(alatTerkunciPaket(slug))return null;
+  var bacaan=bacaState(slug);
+  if(!bacaan.ada)return null;
+  var state=normalisasi(slug,bacaan);
+  if(flagContoh(slug,state))return null;
+  return{state:state,
+    u:state[meta(slug).kunci[0]]||state.data||{},
+    bacaan:bacaan};
+}
+function daftarPerhatian(){
+  var hasil=[];
+  var cad=cadanganTerakhir();
+  if(!cad)
+    hasil.push({teks:"Belum pernah membuat file cadangan. Data hanya "+
+      "ada di perangkat ini.",tombol:"Buat file cadangan",
+      href:"#/profil-cadangan"});
+  else if(Math.floor((Date.now()-cad.getTime())/86400000)>7)
+    hasil.push({teks:"File cadangan terakhir sudah lebih dari seminggu "+
+      "lalu.",tombol:"Buat file cadangan baru",href:"#/profil-cadangan"});
+  var abs=dataSendiri("absensi");
+  if(abs){
+    var ambang=Number(abs.u.ambangAlpa)||3,kena=0;
+    (abs.u.siswa||[]).forEach(function(s){
+      var tanggal=[];
+      Object.keys(abs.u.absensiSiswa||{}).forEach(function(mk){
+        var hari=(abs.u.absensiSiswa[mk]||{})[s.id]||{};
+        Object.keys(hari).forEach(function(d){
+          if(hari[d]==="A")tanggal.push(mk+"-"+String(d).padStart(2,"0"));
+        });
+      });
+      tanggal.sort();
+      var beruntun=0,terpanjang=0,sebelum=null;
+      tanggal.forEach(function(t){
+        var kini=new Date(t+"T00:00:00");
+        beruntun=sebelum&&(kini-sebelum)===86400000?beruntun+1:1;
+        if(beruntun>terpanjang)terpanjang=beruntun;
+        sebelum=kini;
+      });
+      if(terpanjang>=ambang)kena++;
+    });
+    if(kena)hasil.push({teks:kena+" siswa alpa beruntun "+ambang+
+      " hari atau lebih.",tombol:"Lihat absensi",href:"#/absensi"});
+  }
+  var wali=dataSendiri("wali-kelas");
+  if(wali){
+    var w=wali.state.data||{},kktp={};
+    (w.mapel||[]).forEach(function(m){kktp[m.id]=Number(m.kktp)||75});
+    var murid={};
+    (w.nilai||[]).forEach(function(n){
+      if(n.skor!==""&&n.skor!=null&&Number(n.skor)<(kktp[n.mapelId]||75))
+        murid[n.muridId]=1;
+    });
+    var jml=Object.keys(murid).length;
+    if(jml)hasil.push({teks:"Nilai "+jml+" murid masih di bawah KKTP.",
+      tombol:"Lihat nilai",href:"#/wali-kelas"});
+  }
+  var lab=dataSendiri("laboratorium");
+  if(lab){
+    var menipis=(lab.u.items||[]).filter(function(it){
+      if(it.stokMin==null||it.stokMin==="")return false;
+      var stok=Number(it.stokAwal)||0;
+      (lab.u.transaksi||[]).forEach(function(t){
+        if(t.itemId!==it.id)return;
+        if(t.jenis==="masuk")stok+=Number(t.jumlah)||0;
+        else if(t.jenis==="keluar"||t.jenis==="rusak"||t.jenis==="hilang")
+          stok-=Number(t.jumlah)||0;
+      });
+      return stok<=Number(it.stokMin);
+    }).length;
+    if(menipis)hasil.push({teks:"Stok "+menipis+" alat atau bahan lab "+
+      "sudah mencapai batas minimum.",tombol:"Lihat stok lab",
+      href:"#/laboratorium"});
+  }
+  var perpus=dataSendiri("perpustakaan");
+  if(perpus){
+    var hariIni=new Date().toISOString().slice(0,10);
+    var telat=(perpus.u.sirkulasi||[]).filter(function(x){
+      return !x.kembali&&x.jatuhTempo&&x.jatuhTempo<hariIni}).length;
+    if(telat)hasil.push({teks:telat+" buku perpustakaan lewat tanggal "+
+      "kembali.",tombol:"Lihat pinjaman",href:"#/perpustakaan"});
+  }
+  var bos=dataSendiri("dana-bos");
+  if(bos){
+    var tx=(bos.bacaan.kunci["spjbosp.demo.v1.data"]||{}).tx;
+    if(Array.isArray(tx)&&tx.length){
+      var mk=new Date().getFullYear()+"-"+
+        String(new Date().getMonth()+1).padStart(2,"0");
+      var bulanIni=tx.filter(function(t){
+        return String(t.date||"").slice(0,7)===mk}).length;
+      if(!bulanIni)hasil.push({teks:"Belum ada transaksi Dana BOS "+
+        "bulan ini.",tombol:"Catat transaksi",href:"#/dana-bos"});
+    }
+  }
+  return hasil.slice(0,5);
+}
+function angkaPeran(peran){
+  function n(a){return Array.isArray(a)?a.length:0}
+  var belum={nilai:"Belum ada",label:"data belum diisi"};
+  if(peran.nama==="Guru"||peran.nama==="Wali kelas"){
+    var abs=dataSendiri("absensi"),hadir=belum;
+    if(abs){
+      var kini=new Date(),mk=kini.getFullYear()+"-"+
+        String(kini.getMonth()+1).padStart(2,"0");
+      var bulan=(abs.u.absensiSiswa||{})[mk]||{},h=0,terisi=0;
+      Object.keys(bulan).forEach(function(id){
+        var st=(bulan[id]||{})[kini.getDate()];
+        if(st){terisi++;if(st==="H")h++}
+      });
+      hadir=terisi?{nilai:String(h),label:"siswa hadir hari ini"}:
+        {nilai:String(n(abs.u.siswa)),label:"siswa di daftar absensi"};
+    }
+    var wali=dataSendiri("wali-kelas"),nilai=belum;
+    if(wali){
+      var w=wali.state.data||{};
+      var aktif=(w.murid||[]).filter(function(s){
+        return s.status!=="pindah"}).length;
+      var kosong=Math.max(0,aktif*n(w.mapel)-n(w.nilai));
+      nilai=n(w.mapel)?{nilai:String(kosong),
+        label:"nilai belum lengkap"}:belum;
+    }
+    var tab=dataSendiri("tabungan"),saldo=belum;
+    if(tab){
+      var total=(tab.u.txs||[]).reduce(function(a,t){
+        return a+(Number(t.nominal)||0)*(t.jenis==="setor"?1:-1)},0);
+      saldo={nilai:rupiah(total),label:"saldo tabungan kelas"};
+    }
+    return[hadir,nilai,saldo];
+  }
+  if(peran.nama==="Bendahara"){
+    var bos=dataSendiri("dana-bos");
+    if(!bos)return[belum,belum,belum];
+    var data=bos.bacaan.kunci["spjbosp.demo.v1.data"]||{};
+    var prof=(bos.bacaan.kunci["spjbosp.demo.v1.profile"]||{}).profile||{};
+    var bank=Number(prof.initial_bank_balance)||0;
+    var tunai=Number(prof.initial_cash_balance)||0;
+    var mk2=new Date().getFullYear()+"-"+
+      String(new Date().getMonth()+1).padStart(2,"0"),bulanIni=0;
+    (data.tx||[]).forEach(function(t){
+      var v=(Number(t.amount)||0)*(t.flow==="IN"?1:-1);
+      if(t.channel==="CASH")tunai+=v;else bank+=v;
+      if(String(t.date||"").slice(0,7)===mk2)bulanIni++;
+    });
+    return[{nilai:rupiah(bank),label:"saldo bank"},
+      {nilai:rupiah(tunai),label:"saldo tunai"},
+      {nilai:String(bulanIni),label:"transaksi bulan ini"}];
+  }
+  var peta={"Tata usaha":["administrasi-tu",function(u){return[
+      {nilai:String((u.siswa||[]).filter(function(s){
+        return s.status==="aktif"}).length),label:"siswa aktif"},
+      {nilai:String(n(u.agenda)),label:"agenda surat"},
+      {nilai:String(n(u.mutasi)),label:"mutasi siswa"}]}],
+    "Kepala sekolah":["kepala-sekolah",function(u){return[
+      {nilai:String((u.rencana||[]).filter(function(x){
+        return x.status==="Berjalan"}).length),label:"rencana berjalan"},
+      {nilai:String(n(u.supervisi)),label:"supervisi tercatat"},
+      {nilai:String(n(u.bukti)),label:"bukti terkumpul"}]}],
+    "Waka kurikulum":["waka-kurikulum",function(u,st){var d=st.data||{};
+      return[{nilai:String(n(d.guru)),label:"guru"},
+      {nilai:String(n(d.rombel)),label:"rombel"},
+      {nilai:String((d.tugas||[]).reduce(function(a,t){
+        return a+(Number(t.jp)||0)},0)),label:"total jam pelajaran"}]}],
+    "Perpustakaan":["perpustakaan",function(u){
+      var hariIni=new Date().toISOString().slice(0,10);
+      var aktif=(u.sirkulasi||[]).filter(function(x){return !x.kembali});
+      return[{nilai:String(n(u.judul)),label:"judul buku"},
+      {nilai:String(aktif.length),label:"pinjaman aktif"},
+      {nilai:String(aktif.filter(function(x){
+        return x.jatuhTempo&&x.jatuhTempo<hariIni}).length),
+        label:"lewat tanggal kembali"}]}],
+    "Laboratorium":["laboratorium",function(u){return[
+      {nilai:String(n(u.items)),label:"alat dan bahan"},
+      {nilai:String((u.pinjam||[]).filter(function(x){
+        return !x.tanggalKembali}).length),label:"pinjam aktif"},
+      {nilai:String(n(u.jadwal)),label:"jadwal praktikum"}]}],
+    "Sarpras":["sarpras",function(u){return[
+      {nilai:String(n(u.ruang)),label:"ruangan"},
+      {nilai:String(n(u.aset)),label:"aset tercatat"},
+      {nilai:String((u.pinjam||[]).filter(function(x){
+        return !x.tanggalKembali}).length),label:"pinjam aktif"}]}]};
+  var entri=peta[peran.nama];
+  if(!entri)return[belum,belum,belum];
+  var d=dataSendiri(entri[0]);
+  return d?entri[1](d.u,d.state):[belum,belum,belum];
+}
+function adaDataSendiri(){
+  var m=master();
+  if(m.siswa.length||m.guru.length)return true;
+  return META.some(function(mt){
+    var d=dataSendiri(mt.slug);if(!d)return false;
+    return Object.keys(d.u).some(function(k){
+      return Array.isArray(d.u[k])&&d.u[k].length>0});
+  });
+}
 function riwayatAlat(){
   try{return JSON.parse(localStorage.getItem("toolssekolah.riwayat.v1")||"{}")}catch(e){return{}}
 }
-function gambarBeranda(){
-  gambarStatusSimpan();
-  statusBackupGambar();
-  var riw=riwayatAlat(),cepat="";
-  if(riw.terakhir&&meta(riw.terakhir)){
-    var kunciTerakhir=alatTerkunciPaket(riw.terakhir);
-    cepat+='<a class="card" href="#/'+riw.terakhir+'"><b>Lanjutkan: '+esc(meta(riw.terakhir).label)+'</b>'+
-      ((window.TOOLS_SEKOLAH_DEMO||kunciTerakhir||!gateAktif)?'<span class="tag paket">'+labelPaketAlat(riw.terakhir)+'</span>':"")+
-      "<p>"+(kunciTerakhir?"Terkunci di Paket Guru — termasuk Paket Sekolah.":"Alat terakhir yang Anda buka.")+"</p></a>";
-  }
-  var sering=Object.keys(riw.hitungan||{}).filter(function(s){return meta(s)&&s!==riw.terakhir})
-    .sort(function(a,b){return riw.hitungan[b]-riw.hitungan[a]}).slice(0,3);
-  sering.forEach(function(slug){
-    var kunciSering=alatTerkunciPaket(slug);
-    cepat+='<a class="card" href="#/'+slug+'"><b>'+esc(meta(slug).label)+'</b>'+
-      ((window.TOOLS_SEKOLAH_DEMO||kunciSering||!gateAktif)?'<span class="tag paket">'+labelPaketAlat(slug)+'</span>':"")+
-      "<p>"+(kunciSering?"Terkunci di Paket Guru — termasuk Paket Sekolah.":"Sering Anda buka.")+"</p></a>";
-  });
-  $("cepat").innerHTML=cepat?'<div class="cepat">'+cepat+"</div>":"";
-  var tombol=GRUP.map(function(g,i){
-    var nm=g.nama.replace("Untuk ","");nm=nm[0].toUpperCase()+nm.slice(1);
-    return '<button type="button" data-peran="'+i+'" class="'+(i===peranAktif?"aktif":"")+'" aria-pressed="'+(i===peranAktif)+'"><b>'+esc(nm)+"</b><span>"+esc(g.ket)+"</span></button>";
-  }).join("");
-  var g=GRUP[peranAktif];
-  var kartu=g.slug.map(function(slug){
-    var m=meta(slug),r=ringkasan(slug);
-    var tampilLabel=window.TOOLS_SEKOLAH_DEMO||alatTerkunciPaket(slug)||!gateAktif;
-    return '<a class="card" style="--c:'+m.aksen+'" href="#/'+m.slug+'"><b>'+esc(m.label)+'</b>'+
-      (tampilLabel?'<span class="tag paket">'+labelPaketAlat(slug)+'</span>':"")+
-      (r.tag?'<span class="tag">'+r.tag+'</span>':"")+
-      "<p>"+esc(m.desc)+'</p><div class="ringkas">'+esc(r.teks)+"</div></a>";
-  }).join("");
-  $("kartu").innerHTML='<div class="peran" role="group" aria-label="Pilih bagian pekerjaan">'+tombol+"</div>"+
-    '<section class="grup"><h3>'+esc(g.nama)+"</h3><div class=\"grid\">"+kartu+"</div></section>";
-  Array.prototype.forEach.call(document.querySelectorAll("[data-peran]"),function(b){
-    b.addEventListener("click",function(){peranAktif=Number(b.getAttribute("data-peran"));gambarBeranda()});
-  });
-  var kunci=[K_PROFIL,K_MASTER,K_SINKRON,"toolssekolah.instalasi.v1","toolssekolah.lisensi.v1"];
-  var kunciTerkunci={};
-  META.forEach(function(m){m.kunci.forEach(function(k){
-    kunci.push(k);if(alatTerkunciPaket(m.slug))kunciTerkunci[k]=1;
-  })});
-  var total=0,baris=kunci.map(function(k){
-    if(kunciTerkunci[k])
-      return "<tr><td class='mono'>"+esc(k)+"</td><td class='angka'>Paket Sekolah — terkunci</td></tr>";
-    var v=localStorage.getItem(k);
-    var byte=v?(k.length+v.length)*2:0;total+=byte;
-    return "<tr><td class='mono'>"+esc(k)+"</td><td class='angka'>"+(v?(byte/1024).toFixed(1)+" KB":"—")+"</td></tr>";
-  }).join("");
-  baris+="<tr><td><b>Total</b></td><td class='angka'><b>"+(total/1024).toFixed(1)+" KB</b></td></tr>";
-  $("tabelStorage").querySelector("tbody").innerHTML=baris;
+function barisAlat(slug,keadaanHtml,labelPaket){
+  var m=meta(slug);
+  return '<a class="alat-baris" href="#/'+slug+'"><b>'+esc(m.label)+"</b>"+
+    (labelPaket?'<span class="tag paket">'+esc(labelPaket)+"</span>":"")+
+    '<span class="keadaan">'+keadaanHtml+"</span></a>";
 }
-
+function kapanDibuka(ts){
+  if(!ts)return "";
+  var d=new Date(ts);if(isNaN(d.getTime()))return "";
+  var hariIni=new Date();hariIni.setHours(0,0,0,0);
+  var hariItu=new Date(d);hariItu.setHours(0,0,0,0);
+  var beda=Math.round((hariIni-hariItu)/86400000);
+  if(beda<=0)return "terakhir dibuka hari ini "+jamID(d);
+  if(beda===1)return "terakhir dibuka kemarin "+jamID(d);
+  return "terakhir dibuka "+d.toLocaleDateString("id-ID",
+    {day:"numeric",month:"long",year:"numeric"});
+}
+function htmlOnboarding(peran,p){
+  var sink=sinkron();
+  if(sink.onboardingDitutup)return "";
+  var dokumenSelesai=!!sink.onboardingDokumen;
+  var cadanganSelesai=!!cadanganTerakhir();
+  if(dokumenSelesai&&cadanganSelesai)return "";
+  var siapaSelesai=!!(p.namaPengguna&&p.peranUtama&&p.sekolah);
+  var dataSelesai=adaDataSendiri();
+  function langkah(selesai,judul,isi){
+    return '<li'+(selesai?' class="selesai"':"")+'>'+
+      '<div class="cek-kepala"><span class="tanda" aria-hidden="true">'+
+      (selesai?"✓":"")+'</span><span class="cek-judul">'+judul+
+      (selesai?' <span class="tenang">(selesai)</span>':"")+"</span></div>"+
+      (selesai?"":isi)+"</li>";
+  }
+  var opsiPeran=peranTersedia().map(function(r){
+    return '<option value="'+esc(r.nama)+'"'+
+      ((p.peranUtama||peran.nama)===r.nama?" selected":"")+">"+
+      esc(r.nama)+"</option>";
+  }).join("");
+  var formSiapa='<form id="formSiapa" class="cek-form">'+
+    '<label>Nama Anda<input name="onbNama" autocomplete="name" value="'+
+      esc(p.namaPengguna||gateNama||"")+'"></label>'+
+    '<label>Peran utama Anda<select name="onbPeran">'+opsiPeran+
+      "</select></label>"+
+    '<label>Nama sekolah<input name="onbSekolah" value="'+esc(p.sekolah)+
+      '"></label>'+
+    '<div class="aksi" style="margin:0"><button type="submit" '+
+      'class="utama">Simpan nama dan peran</button>'+
+      '<span class="pesan" id="pesanSiapa" role="status"></span></div></form>';
+  var isiData="<p>Impor daftar siswa dan guru dari Dapodik, isi manual "+
+    "di alat, atau lihat contoh dulu. Nama yang sudah masuk tidak "+
+    "diketik ulang di alat lain.</p>"+
+    '<div class="aksi"><a class="btn" href="#/profil">Impor dari Dapodik</a>'+
+    '<a class="btn" href="#/'+peran.alat+'">Isi manual di '+
+      esc(meta(peran.alat).label)+"</a></div>";
+  var isiDokumen="<p>Dokumen pertama untuk peran Anda: <b>"+
+    esc(peran.dokumen)+"</b>. Buka alatnya, periksa isinya, lalu tekan "+
+    "tombol Cetak di dalam alat itu.</p>"+
+    '<div class="aksi"><a class="btn utama" href="#/'+peran.alat+'">Buka '+
+      esc(meta(peran.alat).label)+"</a>"+
+    '<button type="button" data-cek="dokumen">Sudah mencetak dokumen '+
+      "pertama</button></div>";
+  var isiCadangan="<p>Sesudah dokumen pertama jadi, buat satu file "+
+    "cadangan terkunci kata sandi dan simpan di tempat lain. Itu "+
+    "pengaman bila perangkat rusak.</p>"+
+    '<div class="aksi"><a class="btn" href="#/profil-cadangan">Buat '+
+      "file cadangan pertama</a></div>";
+  return '<section aria-label="Panduan mulai"><h3 class="hari-judul">'+
+    "Mulai memakai</h3>"+
+    '<ol class="cek-langkah">'+
+    langkah(siapaSelesai,"Siapa Anda",formSiapa)+
+    langkah(dataSelesai,"Data kelas atau sekolah",isiData)+
+    langkah(dokumenSelesai,"Dokumen pertama",isiDokumen)+
+    langkah(cadanganSelesai,"Cadangan pertama",isiCadangan)+
+    "</ol>"+
+    '<button type="button" data-cek="tutup">Tutup panduan mulai</button>'+
+    "</section>";
+}
+function gambarBeranda(){
+  $("cepat").innerHTML="";
+  /* blok Mulai dari kosong (overlay) tinggal di slot bawah beranda;
+     selamatkan sebelum kartu digambar ulang agar tidak hancur */
+  var blokParkir=$("fullKosongBlok");
+  if(blokParkir&&$("noteDemo"))$("noteDemo").appendChild(blokParkir);
+  var hari=$("hariIni"),kartu=$("kartu");
+  if(window.TOOLS_SEKOLAH_DEMO){
+    /* Demo: panggung adegan memimpin (overlay), di bawahnya alat
+       sebagai baris ringkas berkelompok. Label paket hanya di kepala
+       grup, bukan di tiap alat. */
+    hari.innerHTML="";
+    kartu.innerHTML=GRUP.map(function(g){
+      var paketGrup=g.slug.every(function(s){return paketAlat(s)==="guru"})
+        ?"Paket Guru":g.slug.every(function(s){
+          return paketAlat(s)==="sekolah"})?"Paket Sekolah":"";
+      var nama=g.nama.replace("Untuk ","");
+      nama=nama[0].toUpperCase()+nama.slice(1);
+      return '<section class="alat-saya"><h3 class="hari-judul">'+
+        esc(nama)+(paketGrup?' <span class="tag paket">'+paketGrup+
+        "</span>":"")+"</h3>"+
+        g.slug.map(function(slug){
+          var r=ringkasan(slug);
+          return barisAlat(slug,esc(r.teks==="Belum dibuka"?
+            "Data contoh":r.teks)+
+            (r.tag?' <span class="tag">'+r.tag+"</span>":""),"");
+        }).join("")+"</section>";
+    }).join("");
+    gambarStripStatus();
+    return;
+  }
+  if(!gateAktif){
+    /* Belum aktif: satu fokus aktivasi (banner di atas) + contoh hasil
+       paket. Tanpa daftar alat setara, tanpa status cadangan untuk
+       orang yang belum punya data. */
+    hari.innerHTML='<h2 class="sapaan">Aplikasi ini menunggu '+
+      "diaktifkan.</h2>"+
+      '<p class="konteks-hari">Aktifkan sekali dengan kode dari '+
+      "penjual. Sesudah itu aplikasi ini menjadi milik Anda: nama, "+
+      "peran, dan pekerjaan terakhir Anda yang menyambut, bukan "+
+      "daftar alat.</p>";
+    kartu.innerHTML='<section class="alat-saya"><h3 class="hari-judul">'+
+      "Hasil yang akan terbuka</h3>"+
+      '<div class="hari-grid"><div class="hari-fokus">'+
+      "<p><b>Paket Guru</b>, 4 alat kelas, 2 perangkat: daftar hadir "+
+      "sebulan dan rekapnya, leger nilai, buku tabungan siswa, "+
+      "perangkat pembelajaran dan modul ajar.</p>"+
+      '<p class="tenang">Rp300.000 promo untuk 20 pembeli pertama '+
+      "atau sampai 31 Januari 2027, sekali bayar.</p></div>"+
+      '<div class="hari-kanan">'+
+      "<p><b>Paket Sekolah</b>, 11 alat, 5 perangkat: semua hasil "+
+      "Paket Guru, ditambah surat berkop dan agenda TU, Buku Kas "+
+      "Umum Dana BOS, supervisi kepala sekolah, jadwal waka, "+
+      "inventaris sarpras, label perpustakaan, dan kartu stok lab.</p>"+
+      '<p class="tenang">Rp600.000 sekali bayar. Naik paket dihitung '+
+      "dari yang sudah dibayar, total tidak lebih dari Rp600.000.</p>"+
+      "</div></div></section>";
+    gambarStripStatus();
+    return;
+  }
+  /* Aktif: Beranda Hari Ini. Sapaan mengenal pemiliknya, satu tombol
+     utama lanjutkan pekerjaan, perhatian hanya dari data sendiri. */
+  var p=profilBersama(),peran=peranUtama(),kini=new Date();
+  var salam=kini.getHours()<11?"Selamat pagi":
+    kini.getHours()<15?"Selamat siang":
+    kini.getHours()<19?"Selamat sore":"Selamat malam";
+  var nama=p.namaPengguna||gateNama||"";
+  var tanggal=kini.toLocaleDateString("id-ID",
+    {weekday:"long",day:"numeric",month:"long",year:"numeric"});
+  var konteks=[peran.nama];
+  if(p.sekolah)konteks.push(p.sekolah);
+  konteks.push(tanggal);
+  hari.innerHTML='<h2 class="sapaan">'+salam+(nama?", "+esc(nama):"")+
+    ".</h2>"+
+    '<p class="konteks-hari">'+esc(konteks.join(" · "))+"</p>"+
+    '<div class="strip-status" id="stripBeranda" role="status"></div>';
+  var riw=riwayatAlat(),slugLanjut=null;
+  if(riw.terakhir&&meta(riw.terakhir)&&!alatTerkunciPaket(riw.terakhir))
+    slugLanjut=riw.terakhir;
+  else{
+    var sering=Object.keys(riw.hitungan||{}).filter(function(s){
+      return meta(s)&&!alatTerkunciPaket(s)}).sort(function(a,b){
+        return riw.hitungan[b]-riw.hitungan[a]});
+    if(sering.length)slugLanjut=sering[0];
+  }
+  var lanjut;
+  if(slugLanjut){
+    var rLanjut=ringkasan(slugLanjut);
+    var kapan=kapanDibuka(riw.waktuTerakhir);
+    lanjut='<a class="lanjut" href="#/'+slugLanjut+'">'+
+      '<span class="kecil">Lanjutkan pekerjaan</span>'+
+      "<b>"+esc(meta(slugLanjut).label)+"</b>"+
+      "<p>"+esc(rLanjut.teks==="Belum dibuka"?"Belum diisi":rLanjut.teks)+
+      (kapan?" · "+esc(kapan):"")+".</p>"+
+      '<span class="btn utama">Lanjutkan '+esc(meta(slugLanjut).label)+
+      "</span></a>";
+  }else{
+    lanjut='<a class="lanjut" href="#/'+peran.alat+'">'+
+      '<span class="kecil">Langkah pertama</span>'+
+      "<b>Cetak "+esc(peran.dokumen)+"</b>"+
+      "<p>Buka "+esc(meta(peran.alat).label)+", periksa isinya, lalu "+
+      "tekan tombol Cetak di dalam alat itu.</p>"+
+      '<span class="btn utama">Buka '+esc(meta(peran.alat).label)+
+      "</span></a>";
+  }
+  var perhatian=daftarPerhatian();
+  var htmlPerhatian='<section class="perhatian" aria-label="Perlu perhatian">'+
+    '<h3 class="hari-judul">Perlu perhatian</h3>'+
+    (perhatian.length?perhatian.map(function(x){
+      return '<div class="baris-perhatian"><p>'+esc(x.teks)+"</p>"+
+        '<a class="btn" href="'+x.href+'">'+esc(x.tombol)+"</a></div>";
+    }).join(""):'<p class="tenang">Tidak ada yang perlu perhatian '+
+      "hari ini.</p>")+"</section>";
+  var angka=angkaPeran(peran);
+  var htmlAngka='<section aria-label="Angka pekerjaan Anda">'+
+    '<h3 class="hari-judul">Pekerjaan Anda</h3>'+
+    '<div class="angka-peran">'+angka.map(function(a){
+      return "<div><b>"+esc(a.nilai)+"</b><span>"+esc(a.label)+
+        "</span></div>"}).join("")+"</div></section>";
+  var terbuka=[],terkunci=[];
+  GRUP.forEach(function(g){g.slug.forEach(function(slug){
+    (alatTerkunciPaket(slug)?terkunci:terbuka).push(slug)})});
+  var htmlAlat='<section class="alat-saya"><h3 class="hari-judul">'+
+    "Alat saya</h3>"+
+    terbuka.map(function(slug){
+      var r=ringkasan(slug);
+      return barisAlat(slug,esc(r.teks==="Belum dibuka"?"Belum diisi":
+        r.teks)+(r.tag?' <span class="tag">'+r.tag+"</span>":""),"");
+    }).join("")+"</section>";
+  var htmlTerkunci=terkunci.length?
+    '<section class="alat-terkunci"><h3 class="hari-judul">'+
+    "Alat Paket Sekolah</h3>"+
+    "<p class=\"tenang\">Pekerjaan satu sekolah. Alat ini terbuka "+
+    "sesudah naik ke Paket Sekolah; data yang sudah tersimpan tidak "+
+    "dihapus.</p>"+
+    terkunci.map(function(slug){
+      return barisAlat(slug,"Terkunci di Paket Guru","Paket Sekolah");
+    }).join("")+"</section>":"";
+  kartu.innerHTML='<div class="hari-grid">'+
+    '<div class="hari-fokus">'+lanjut+htmlPerhatian+"</div>"+
+    '<div class="hari-kanan">'+htmlAngka+htmlOnboarding(peran,p)+
+    "</div></div>"+htmlAlat+htmlTerkunci+'<div id="slotKosong"></div>';
+  var blokKosong=$("fullKosongBlok"),slot=$("slotKosong");
+  if(blokKosong&&slot)slot.appendChild(blokKosong);
+  var form=$("formSiapa");
+  if(form)form.addEventListener("submit",function(e){
+    e.preventDefault();
+    var pp=profilBersama();
+    pp.namaPengguna=form.onbNama.value.trim();
+    pp.peranUtama=form.onbPeran.value;
+    pp.sekolah=form.onbSekolah.value.trim();
+    try{
+      simpanProfilBersama(pp);
+      propagasiSemua();
+      catatSimpan("Profil Anda");
+      gambarBeranda();
+      gambarMenu("beranda");
+    }catch(err){
+      var pesan=$("pesanSiapa");
+      if(pesan){pesan.textContent="Profil belum tersimpan. Buat file "+
+        "cadangan, lalu coba lagi.";pesan.className="pesan err"}
+    }
+  });
+  Array.prototype.forEach.call(
+    kartu.querySelectorAll("[data-cek]"),function(b){
+      b.addEventListener("click",function(){
+        var sink=sinkron();
+        if(b.getAttribute("data-cek")==="dokumen")
+          sink.onboardingDokumen=true;
+        else sink.onboardingDitutup=true;
+        try{simpanSinkron(sink)}catch(e){}
+        gambarBeranda();
+      });
+    });
+  gambarStripStatus();
+}
 /* ---------- profil & master UI ---------- */
 function gambarProfil(){
   var p=profilBersama();
@@ -2716,11 +3324,12 @@ $("formProfil").addEventListener("submit",function(e){
   });
   try{simpanProfilBersama(p);
     var ringkas=propagasiSemua();
-    $("pesanProfil").textContent="Profil bersama tersimpan."+teksRingkasPropagasi(ringkas)+
+    catatSimpan("Profil sekolah");
+    $("pesanProfil").textContent="Profil sekolah tersimpan "+jamID(new Date())+"."+teksRingkasPropagasi(ringkas)+
       (ringkas.otomatis||ringkas.beda?"":" Alat menerima salinannya saat dibuka.");
     $("pesanProfil").className=ringkas.gagal.length?"pesan err":"pesan ok";
     gambarSamakan();}
-  catch(err){$("pesanProfil").textContent="Profil belum tersimpan. Penyimpanan browser mungkin penuh atau diblokir: unduh file cadangan, lalu coba lagi. (Detail: "+err.message+")";$("pesanProfil").className="pesan err";}
+  catch(err){$("pesanProfil").textContent="Profil belum tersimpan. Ruang simpan di perangkat ini mungkin penuh: buat file cadangan, lalu coba lagi.";$("pesanProfil").className="pesan err";}
 });
 
 /* ---------- impor master Dapodik ---------- */
@@ -2793,9 +3402,10 @@ function imporMaster(file,jenis){
           }else{m.guru.push(g);tambah++}
         });
       }
-      try{simpanMaster(m)}catch(e){pesan.textContent="Data belum tersimpan, penyimpanan browser mungkin penuh. Unduh file cadangan dan hapus data lama, lalu impor lagi. (Detail: "+e.message+")";pesan.className="pesan err";return}
+      try{simpanMaster(m)}catch(e){pesan.textContent="Data belum tersimpan. Ruang simpan di perangkat ini mungkin penuh: buat file cadangan dan hapus data lama, lalu impor lagi.";pesan.className="pesan err";return}
       var ringkasImpor=propagasiSemua();
-      pesan.textContent="Impor selesai: "+tambah+" ditambah, "+diperbarui+" diperbarui. Total master: "+m.siswa.length+" siswa, "+m.guru.length+" guru."+
+      catatSimpan("Data siswa dan guru");
+      pesan.textContent="Impor selesai "+jamID(new Date())+": "+tambah+" ditambah, "+diperbarui+" diperbarui. Total data master: "+m.siswa.length+" siswa, "+m.guru.length+" guru."+
         teksRingkasPropagasi(ringkasImpor);
       pesan.className=ringkasImpor.gagal.length?"pesan err":"pesan ok";
       gambarMaster();
@@ -2897,10 +3507,11 @@ $("btnBackup").addEventListener("click",function(){
     return;
   }
   var isi=JSON.stringify(buatBackup(),null,2);
-  unduhTeks("backup-tools-sekolah-tanpa-sandi-"+new Date().toISOString().slice(0,10)+".json",isi);
+  unduhTeks("file-cadangan-tanpa-sandi-"+new Date().toISOString().slice(0,10)+".json",isi);
   try{localStorage.setItem(K_BACKUP,new Date().toISOString())}catch(e){}
   statusBackupGambar();
-  $("pesanBackup").textContent="Cadangan TANPA kata sandi terunduh ("+Math.round(isi.length/1024)+" KB). File ini berisi data anak yang terbaca siapa pun: simpan hanya di tempat pribadi yang terkunci, jangan kirim ke siapa pun. Untuk cadangan berikutnya, pakai yang terkunci kata sandi.";
+  catatSimpan("File cadangan");
+  $("pesanBackup").textContent="File cadangan TANPA kata sandi terunduh "+jamID(new Date())+" ("+Math.round(isi.length/1024)+" KB). File ini berisi data anak yang terbaca siapa pun: simpan hanya di tempat pribadi yang terkunci, jangan kirim ke siapa pun. Untuk cadangan berikutnya, pakai yang terkunci kata sandi.";
   $("pesanBackup").className="pesan err";
 });
 $("btnBackupTerkunci").addEventListener("click",function(){
@@ -2914,10 +3525,11 @@ $("btnBackupTerkunci").addEventListener("click",function(){
   if(ulang!==sandi){pesan.textContent="Kata sandi tidak sama. File belum dibuat.";pesan.className="pesan err";return}
   pesan.textContent="Mengunci file cadangan…";pesan.className="pesan";
   enkripsiCadangan(buatBackup(),sandi).then(function(isi){
-    unduhTeks("backup-tools-sekolah-terkunci-"+new Date().toISOString().slice(0,10)+".json",isi);
+    unduhTeks("file-cadangan-terkunci-"+new Date().toISOString().slice(0,10)+".json",isi);
     try{localStorage.setItem(K_BACKUP,new Date().toISOString())}catch(e){}
     statusBackupGambar();
-    pesan.textContent="Cadangan terkunci terunduh ("+Math.round(isi.length/1024)+" KB). Simpan file dan kata sandinya di tempat berbeda.";
+    catatSimpan("File cadangan");
+    pesan.textContent="File cadangan terkunci terunduh "+jamID(new Date())+" ("+Math.round(isi.length/1024)+" KB). Simpan file dan kata sandinya di tempat berbeda.";
     pesan.className="pesan ok";
   }).catch(function(e){pesan.textContent="Cadangan terkunci belum terbuat. Coba lagi; jangan beralih ke cadangan tanpa kata sandi tanpa membaca peringatannya. (Detail: "+e.message+")";pesan.className="pesan err"});
   });});
@@ -3051,19 +3663,19 @@ function restoreBackup(file){
   if(!gateAktif)return;
   var pesan=$("pesanBackup");
   if(file.size>64*1024*1024){
-    pesan.textContent="Restore ditolak: file terlalu besar (batas 64 MB). File cadangan DewantoroLABS tidak sebesar itu; periksa file yang dipilih. Data lama utuh.";
+    pesan.textContent="Pulihkan ditolak: file terlalu besar (batas 64 MB). File cadangan DewantoroLABS tidak sebesar itu; periksa file yang dipilih. Data lama utuh.";
     pesan.className="pesan err";return;
   }
   file.text().then(function(teks){
     var o;
-    try{o=JSON.parse(teks)}catch(e){pesan.textContent="Restore ditolak: file bukan JSON terbaca. Data lama utuh.";pesan.className="pesan err";return}
+    try{o=JSON.parse(teks)}catch(e){pesan.textContent="Pulihkan ditolak: file ini bukan file cadangan yang terbaca. Data lama utuh.";pesan.className="pesan err";return}
     if(o&&o.terkunci){
       if(o.app!=="tools-sekolah-all-in-one"||typeof o.salt!=="string"||typeof o.iv!=="string"||typeof o.isi!=="string"||
          o.salt.length>64||o.iv.length>64||!o.isi||(o.iterasi!==undefined&&o.iterasi!==210000)){
-        pesan.textContent="Restore ditolak: file terkunci tidak dikenal. Data lama utuh.";pesan.className="pesan err";return;
+        pesan.textContent="Pulihkan ditolak: file terkunci ini tidak dikenal. Data lama utuh.";pesan.className="pesan err";return;
       }
       mintaSandi("File cadangan terkunci","Masukkan kata sandi yang dibuat saat file ini diunduh.").then(function(sandi){
-      if(sandi===null){pesan.textContent="Restore dibatalkan.";pesan.className="pesan";return}
+      if(sandi===null){pesan.textContent="Pulihkan dibatalkan. Data tidak diubah.";pesan.className="pesan";return}
       pesan.textContent="Membuka file terkunci…";pesan.className="pesan";
       dekripsiCadangan(o,sandi).then(function(terbuka){lanjutRestore(terbuka)})
         .catch(function(){pesan.textContent="Kata sandi salah atau file rusak. Data lama utuh.";pesan.className="pesan err"});
@@ -3079,9 +3691,9 @@ function lanjutRestore(o){
   var pesan=$("pesanBackup");
   {
     var salah;try{salah=validasiRestore(o)}catch(e){salah=e.message}
-    if(salah){pesan.textContent="Restore ditolak: "+salah+". Data lama utuh.";pesan.className="pesan err";return}
-    if(!confirm("Restore backup gabungan ini?\n\n"+ringkasanBackup(o)+"\n\nData tool yang ada di file akan diganti. Tool yang tidak ada di file tidak disentuh.\n\nSebelum diganti, aplikasi mengunduh cadangan data sekarang sebagai pengaman. Salinan pengaman itu TANPA kata sandi dan berisi data anak: simpan hanya di tempat pribadi, atau hapus sesudah restore terbukti beres.\n\nFile cadangan tidak memuat lisensi: aktivasi dan ID instalasi perangkat ini tidak berubah.")){
-      pesan.textContent="Restore dibatalkan.";pesan.className="pesan";return;
+    if(salah){pesan.textContent="Pulihkan ditolak: "+salah+". Data lama utuh.";pesan.className="pesan err";return}
+    if(!confirm("Pulihkan dari file cadangan ini?\n\n"+ringkasanBackup(o)+"\n\nFile ini akan mengganti seluruh data di perangkat ini untuk alat yang ada di file. Alat yang tidak ada di file tidak disentuh.\n\nSebelum diganti, aplikasi mengunduh salinan pengaman data yang sekarang. Salinan pengaman itu TANPA kata sandi dan berisi data anak: simpan hanya di tempat pribadi, atau hapus sesudah pulihkan terbukti beres.\n\nFile cadangan tidak memuat lisensi: aktivasi dan ID instalasi perangkat ini tidak berubah.")){
+      pesan.textContent="Pulihkan dibatalkan. Data tidak diubah.";pesan.className="pesan";return;
     }
     /* atomik: snapshot -> tulis -> rollback bila gagal */
     var rencana=[];
@@ -3111,12 +3723,13 @@ function lanjutRestore(o){
         }catch(_){pulih=false}
       });
       pesan.textContent=pulih
-        ?"Restore gagal ("+e.message+"). Data lama dikembalikan dan terverifikasi utuh."
-        :"Restore gagal ("+e.message+") dan pengembalian data lama tidak terverifikasi. Pakai file cadangan-sebelum-pulihkan yang baru terunduh untuk memulihkan.";
+        ?"Pulihkan gagal. Data lama dikembalikan dan terverifikasi utuh."
+        :"Pulihkan gagal dan pengembalian data lama tidak terverifikasi. Pakai salinan pengaman yang baru terunduh untuk memulihkan.";
       pesan.className="pesan err";return;
     }
     var adaTerkunci=Object.keys(o.tools).some(function(slug){return alatTerkunciPaket(slug)});
-    pesan.textContent="Restore selesai: "+rencana.length+" kunci ditulis dan terbaca kembali. Lisensi dan ID instalasi perangkat ini tidak berubah. Cadangan data sebelumnya juga terunduh sebagai pengaman. Buka tool untuk melihat datanya."+
+    catatSimpan("Data hasil pulihkan");
+    pesan.textContent="Pulihkan selesai "+jamID(new Date())+". Lisensi dan ID instalasi perangkat ini tidak berubah. Salinan pengaman data sebelumnya juga terunduh. Buka alat untuk melihat datanya."+
       (adaTerkunci?" Data alat Paket Sekolah di file ini tersimpan utuh dan tetap terkunci di Paket Guru; data itu terbuka sesudah naik ke Paket Sekolah.":"");
     pesan.className="pesan ok";
     gambarProfil();gambarBeranda();
@@ -3257,65 +3870,212 @@ function decodeTool(slug){
   return cacheHTML[slug];
 }
 
-/* ===== Lapisan rapih peletakan fitur (semua alat, layar saja) =====
-   Pola: tab bagian lengket (21st.dev Section Tabs), catatan dilipat,
-   tombol utama konsisten, jalan kembali ke atas. Cetak tidak disentuh. */
-var RAPIH_ALAT = [
+/* ===== Lapisan rapih anatomi alat (semua alat, layar saja) =====
+   Tahap 4 SPESIFIKASI §3.7/§3.9, RANCANGAN §4.4/§4.5/§5.3.
+   Kepala alat ada di shell; di dalam alat lapisan ini membuang
+   kepala ganda, melipat profil dari layar pertama, menjaga tab
+   utuh di desktop dan bergulir bertanda di HP, membungkus tabel
+   lebar, mengganti bahasa mesin jadi bahasa guru, menuntun
+   keadaan kosong, dan memberi umpan balik simpan yang jujur.
+   Cetak tidak disentuh: semua gaya di @media screen, penggantian
+   bahasa dan keadaan kosong melewati kertas dokumen. */
+var RAPIH_CFG={
+ "perangkat-pembelajaran":{tombol:"Buat modul ajar",tab:"modul",awal:"modul",
+  kosong:"Belum ada modul ajar. Susun modul dari tujuan pembelajaran yang sudah ada, program tahunan dan semester terhitung sendiri.",
+  cocok:"modul tersimpan|murid"},
+ "absensi":{tombol:"Isi kehadiran hari ini",bagian:"Absensi Siswa",
+  fokus:"#gridSiswa tbody td:nth-child(4)",
+  kosong:"Belum ada daftar hadir. Mulai dari daftar siswa kelas Anda, rekap H/S/I/A terhitung sendiri.",
+  cocok:"Tambah manual"},
+ "administrasi-tu":{tombol:"Buat surat",tab:"surat",awal:"agenda",
+  kosong:"Belum ada catatan tata usaha. Mulai dari register siswa dan agenda surat, nomor surat terisi sendiri.",
+  cocok:"agenda|siswa|mutasi"},
+ "waka-kurikulum":{tombol:"Atur pembagian tugas",tab:"tugas",
+  kosong:"Belum ada pembagian tugas. Atur tugas mengajar guru, beban jam dan bentrok jadwal terhitung sendiri.",
+  cocok:"tugas|penugasan"},
+ "kepala-sekolah":{tombol:"Catat supervisi",tab:"supervisi",
+  kosong:"Belum ada supervisi tercatat. Catat supervisi guru pertama, tindak lanjutnya terpantau di sini.",
+  cocok:"supervisi"},
+ "wali-kelas":{tombol:"Catat nilai",tab:"nilai",
+  kosong:"Belum ada nilai tercatat. Catat nilai murid, leger kelas terhitung sendiri.",
+  cocok:"nilai"},
+ "perpustakaan":{tombol:"Catat peminjaman",tab:"sirkulasi",
+  kosong:"Belum ada peminjaman tercatat. Catat peminjaman pertama, jatuh tempo dan denda terhitung sendiri.",
+  cocok:"peminjaman"},
+ "laboratorium":{tombol:"Catat peminjaman alat",tab:"pinjam",
+  kosong:"Belum ada peminjaman alat tercatat. Catat peminjaman pertama, stok dan keterlambatan terpantau sendiri.",
+  cocok:"peminjaman"},
+ "tabungan":{tombol:"Catat setoran",bagian:"Transaksi Setor",
+  fokus:"#tSiswa",
+  kosong:"Belum ada setoran tercatat. Catat setoran pertama, saldo tiap siswa terhitung sendiri.",
+  cocok:"setoran|transaksi"},
+ "sarpras":{tombol:"Tambah barang",tab:"inventaris",
+  kosong:"Belum ada barang tercatat. Tambah barang pertama, kartu inventaris ruangan terhitung sendiri.",
+  cocok:"aset tercatat|barang"},
+ "dana-bos":{tombol:"Catat transaksi",nav:"import",navCadangan:"transaksi",
+  fokus:"#imp-file",
+  kosong:"Belum ada transaksi bulan ini. Catat penerimaan atau pengeluaran pertama lewat impor ARKAS, buku kas umum terhitung sendiri.",
+  cocok:"transaksi"}
+};
+function rapihAlat(slug){
+  var cfg=RAPIH_CFG[slug]||{};
+  cfg.slug=slug;
+  cfg.label=meta(slug)?meta(slug).label:slug;
+  return [
 "<style id='rapih-alat'>",
 "@media screen{",
-" header.top,.top{padding-top:16px!important;padding-bottom:14px!important}",
-" header.top h1,.top h1,header h1{font-size:clamp(20px,3.4vw,27px)!important;line-height:1.2!important;margin-bottom:4px!important}",
-" .tabs{position:sticky;top:0;z-index:60;display:flex!important;flex-wrap:nowrap!important;overflow-x:auto;scrollbar-width:none;background:var(--kartu,#fffdf8);box-shadow:0 6px 14px -10px rgba(28,36,48,.45);padding:6px 2px!important;margin-top:10px!important}",
-" .tabs::-webkit-scrollbar{display:none}",
+" :root{--aksen:#9a3412!important;--aksen-lembut:#fdf3ec!important}",
+" body{overflow-x:clip}",
+" h1{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}",
+" header.top,.top,header.app{padding:0!important;background:transparent!important;color:inherit!important}",
+" header.top p,.top p,header.app p:not(#src-indicator),.merek-banner,.noPrint>p.small{display:none!important}",
+" header:not(.top):not(.app)>p:first-of-type{display:none!important}",
+" #src-indicator{margin:8px 0 0!important;padding:0 14px}",
+" .tabs{position:sticky;top:0;z-index:60;display:flex!important;flex-wrap:wrap!important;overflow:visible;background:var(--kartu,#fffdf8);box-shadow:0 6px 14px -10px rgba(28,36,48,.45);padding:6px 2px!important;margin-top:8px!important}",
 " .tabs>*{flex:0 0 auto;min-height:44px}",
-" nav.rapih-jangkar{position:sticky;top:0;z-index:60;display:flex;gap:6px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;background:var(--kertas,#f7f4ec);padding:8px 2px;margin:10px 0}",
-" nav.rapih-jangkar::-webkit-scrollbar{display:none}",
-" nav.rapih-jangkar a{flex:0 0 auto;display:inline-flex;align-items:center;min-height:40px;padding:7px 14px;border:1px solid var(--garis-kuat,#b9ae94);border-radius:999px;background:var(--kartu,#fffdf8);color:inherit;text-decoration:none;font-size:13.5px;font-weight:600}",
+" nav.rapih-jangkar{position:sticky;top:0;z-index:60;display:flex;gap:6px;flex-wrap:wrap;background:var(--kertas,#f7f4ec);padding:8px 2px;margin:10px 0}",
+" nav.rapih-jangkar a{flex:0 0 auto;display:inline-flex;align-items:center;min-height:44px;padding:7px 14px;border:1px solid var(--garis-kuat,#b9ae94);border-radius:999px;background:var(--kartu,#fffdf8);color:inherit;text-decoration:none;font-size:13.5px;font-weight:600}",
 " nav.rapih-jangkar a.aktif{background:#1c2430;color:#f7f4ec;border-color:#1c2430}",
+" nav.side button{min-height:44px}",
+" nav.side button.active{background:#1c2430!important;color:#f7f4ec!important}",
 " details.rapih-lipat{border:1px dashed var(--garis-kuat,#b9ae94);border-radius:8px;padding:2px 14px;margin:10px 0;background:var(--kartu,#fffdf8)}",
 " details.rapih-lipat>summary{cursor:pointer;font-weight:700;font-size:13.5px;min-height:44px;display:flex;align-items:center;list-style:none}",
 " details.rapih-lipat>summary::after{content:'+';margin-left:auto;font-size:18px;color:var(--aksen,#9a3412)}",
 " details.rapih-lipat[open]>summary::after{content:'\\2212'}",
-" button{min-height:40px}",
-" input,select,textarea{font-size:15px}",
+" button{min-height:44px;cursor:pointer}",
+" button:disabled{cursor:not-allowed}",
+" input,select,textarea{font-size:15px;min-height:44px}",
+" input[type=checkbox],input[type=radio]{min-height:0;width:20px;height:20px}",
+" button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid var(--fokus,#b45309);outline-offset:2px}",
+" .rapih-tblwrap{overflow-x:auto;max-width:100%;-webkit-overflow-scrolling:touch}",
+" .rapih-kosong{padding:18px 16px;text-align:left;font-size:14.5px;line-height:1.55}",
+" .rapih-kosong p{margin:0 0 12px;max-width:62ch}",
+" .rapih-kosong button{min-height:44px;padding:9px 18px;border:1px solid #1c2430;border-radius:6px;background:#1c2430;color:#f7f4ec;font:700 14px sans-serif;cursor:pointer}",
+" #rapihSimpan{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:2147483004;background:#1c2430;color:#f7f4ec;padding:10px 16px;border-radius:8px;font:600 13.5px/1.45 sans-serif;max-width:min(92vw,560px);text-align:center;box-shadow:0 4px 18px rgba(0,0,0,.35);display:none}",
 " #rapihAtas{position:fixed;right:14px;bottom:14px;z-index:70;min-height:44px;padding:9px 16px;border:1px solid #1c2430;border-radius:999px;background:#1c2430;color:#f7f4ec;font:700 13.5px sans-serif;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.3);display:none}",
 " h2{scroll-margin-top:64px}",
 "}",
-"@media print{nav.rapih-jangkar,#rapihAtas,details.rapih-lipat{display:none!important}}",
+"@media screen and (max-width:760px){",
+" .tabs,nav.rapih-jangkar{flex-wrap:nowrap!important;overflow-x:auto;scrollbar-width:thin;-webkit-mask-image:linear-gradient(to right,#000 88%,transparent);mask-image:linear-gradient(to right,#000 88%,transparent)}",
+" nav.side{-webkit-mask-image:linear-gradient(to right,#000 88%,transparent);mask-image:linear-gradient(to right,#000 88%,transparent)}",
+"}",
+"@media screen and (prefers-color-scheme:dark){:root{--aksen:#f0a35e!important;--aksen-lembut:#2e2018!important}}",
+"@media screen and (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}",
+"@media print{nav.rapih-jangkar,#rapihAtas,#rapihSimpan,details.rapih-lipat,.rapih-kosong{display:none!important}}",
 "</style>",
-"<script>(function(){",
+"<script>window.__rapihCfg="+JSON.stringify(cfg)+";(function(){",
+"var CFG=window.__rapihCfg||{};",
+"function teksEl(el){return (el&&el.textContent||'').trim().replace(/\\s+/g,' ')}",
+"function terlihat(el){return !!el&&el.offsetParent!==null}",
+"/* --- bahasa guru: istilah mesin diganti di permukaan layar --- */",
+"var GANTI=[",
+" [/DATA CONTOH \\(GENERIK-WAJAR\\)/g,'Data contoh'],",
+" [/DATA CONTOH/g,'Data contoh'],",
+" [/Format GENERIK-WAJAR/g,'Format umum'],",
+" [/\\(GENERIK-WAJAR\\)/g,'(format umum)'],",
+" [/GENERIK-WAJAR/g,'format umum'],",
+" [/generik-wajar/gi,'format umum'],",
+" [/[(]localStorage[)]/g,''],",
+" [/localStorage hilang/g,'Data hilang'],",
+" [/localStorage/g,'penyimpanan perangkat ini'],",
+" [/\\bstorage\\b/gi,'penyimpanan'],",
+" [/nol CDN,?\\s*/g,''],",
+" [/\\bCDN\\b/g,'internet'],",
+" [/read-only/gi,'hanya lihat'],",
+" [/\\bfield\\b/gi,'isian'],",
+" [/Backup & Restore/g,'Cadangan dan pulihkan'],",
+" [/Backup JSON/g,'file cadangan'],[/backup JSON/g,'file cadangan'],",
+" [/\\bBackup\\b/g,'Cadangan'],[/\\bbackup\\b/g,'cadangan'],",
+" [/\\bRestore\\b/g,'Pulihkan'],[/\\brestore\\b/g,'pulihkan'],",
+" [/\\bImport\\b/g,'Impor'],[/\\bimport\\b/g,'impor'],",
+" [/\\bExport\\b/g,'Ekspor'],[/\\bexport\\b/g,'ekspor'],",
+" [/Report \\/ Laporan/g,'Laporan'],",
+" [/\\bDashboard\\b/g,'Ringkasan'],",
+" [/lokal\\/offline/g,'di perangkat ini, tanpa internet'],",
+" [/berjalan lokal/g,'berjalan di perangkat ini'],",
+" [/tersimpan lokal/g,'tersimpan di perangkat ini'],",
+" [/Data lokal:/g,'Data di perangkat ini:'],",
+" [/\\boffline\\b/g,'tanpa internet'],",
+" [/Reset ke Data contoh/g,'Kembalikan ke data contoh'],",
+" [/Reset Data contoh/g,'Kembalikan ke data contoh'],",
+" [/\\bReset\\b/g,'Atur ulang'],",
+" [/\\sJSON\\b/g,'']",
+"];",
+"function bahasaManusia(){",
+" if(!document.body)return;",
+" var jalan=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);",
+" var simpul=[];",
+" while(jalan.nextNode())simpul.push(jalan.currentNode);",
+" simpul.forEach(function(n){",
+"  var induk=n.parentElement;",
+"  if(!induk||induk.closest('script,style,textarea,code,.print,.report-paper,#printArea,.doc-wm-kunci,#rapihSimpan'))return;",
+"  var lama=n.nodeValue,baru=lama;",
+"  GANTI.forEach(function(g){baru=baru.replace(g[0],g[1])});",
+"  if(baru!==lama)n.nodeValue=baru;",
+" });",
+"}",
+"/* --- catatan pemakaian dilipat, peringatan tengah kerja tetap --- */",
 "function lipatCatatan(){",
 " var tab=document.querySelector('.tabs');",
 " var batas=tab?tab.getBoundingClientRect().top+window.scrollY:900;",
+" var wadah=document.querySelector('details.rapih-lipat.rapih-catatan');",
 " document.querySelectorAll('.notice,.warn,.alert,.example,.label-example,.contoh,.labelContoh').forEach(function(el){",
 "  if(el.closest('details.rapih-lipat')||el.closest('.print,.report-paper'))return;",
 "  var atas=el.getBoundingClientRect().top+window.scrollY;",
-"  if(atas>batas+80)return; /* peringatan di tengah kerja tidak dilipat */",
-"  var teks=(el.textContent||'').trim();",
-"  if(!/DATA CONTOH|GENERIK-WAJAR|Data lokal|localStorage|Peringatan:|pendamping/i.test(teks))return;",
-"  var d=document.createElement('details');d.className='rapih-lipat';",
-"  var s=document.createElement('summary');",
-"  s.textContent=/Peringatan:/.test(teks)?'Peringatan penting \\u2014 klik untuk baca':(/DATA CONTOH/.test(teks)?'Ini data contoh \\u2014 klik untuk baca':'Catatan pemakaian \\u2014 klik untuk baca');",
-"  el.parentNode.insertBefore(d,el);d.appendChild(s);d.appendChild(el);",
+"  if(atas>batas+80)return;",
+"  var teks=teksEl(el);",
+"  if(!/Data contoh|format umum|Data di perangkat|penyimpanan perangkat|Peringatan:|pendamping/i.test(teks))return;",
+"  if(!wadah){",
+"   wadah=document.createElement('details');",
+"   wadah.className='rapih-lipat rapih-catatan';",
+"   var s=document.createElement('summary');",
+"   s.textContent='Catatan pemakaian dan data contoh: klik untuk baca';",
+"   el.parentNode.insertBefore(wadah,el);wadah.appendChild(s);",
+"  }",
+"  wadah.appendChild(el);",
 " });",
 "}",
+"/* --- profil tidak membuka layar pertama --- */",
+"function lipatProfil(){",
+" document.querySelectorAll('section,div.card').forEach(function(el){",
+"  if(el.dataset.rapihProfil||el.closest('details.rapih-lipat'))return;",
+"  var h=el.querySelector(':scope > h2');",
+"  if(!h||!/^Profil/.test(teksEl(h)))return;",
+"  if(el.closest('.panel,.view')||el.classList.contains('view'))return;",
+"  if(!terlihat(el))return;",
+"  el.dataset.rapihProfil='1';",
+"  var d=document.createElement('details');d.className='rapih-lipat';",
+"  var s=document.createElement('summary');",
+"  s.textContent='Profil sekolah, diisi sekali: klik untuk buka. Ubah di Profil dan Data Master.';",
+"  el.parentNode.insertBefore(d,el);d.appendChild(s);d.appendChild(el);",
+" });",
+" if(CFG.awal&&!window.__rapihAwal){",
+"  var aktif=document.querySelector('.tabs button.active,.tabs a.active');",
+"  var tujuan=document.querySelector('[data-tab=\"'+CFG.awal+'\"]');",
+"  if(tujuan&&aktif&&aktif.dataset.tab==='profil'){",
+"   window.__rapihAwal=1;tujuan.click();",
+"  }",
+" }",
+"}",
+"/* --- bar bagian untuk alat tanpa tab --- */",
 "function barBagian(){",
-" if(document.querySelector('.tabs')||document.querySelector('nav.rapih-jangkar'))return;",
+" if(document.querySelector('.tabs')||document.querySelector('nav.side')||document.querySelector('nav.rapih-jangkar'))return;",
 " var judul=[].slice.call(document.querySelectorAll('h2')).filter(function(h){",
-"  return h.offsetParent!==null&&h.textContent.trim().length>2&&!h.closest('.print,.report-paper')});",
+"  return h.offsetParent!==null&&teksEl(h).length>2&&!h.closest('.print,.report-paper,details.rapih-lipat')});",
 " if(judul.length<4)return;",
 " var nav=document.createElement('nav');nav.className='rapih-jangkar';nav.setAttribute('aria-label','Lompat ke bagian');",
 " judul.forEach(function(h,i){",
 "  if(!h.id)h.id='rapih-bagian-'+i;",
 "  var a=document.createElement('a');a.href='#'+h.id;",
-"  a.textContent=h.textContent.trim().replace(/\\s+/g,' ').slice(0,34);",
+"  a.textContent=teksEl(h).slice(0,34);",
 "  a.addEventListener('click',function(e){e.preventDefault();h.scrollIntoView({behavior:'smooth',block:'start'})});",
 "  nav.appendChild(a);",
 " });",
 " document.querySelectorAll('nav').forEach(function(n){var ada=[].slice.call(n.querySelectorAll('a')).some(function(a){return (a.getAttribute('href')||'').charAt(0)=='#'});if(ada&&!n.classList.contains('rapih-jangkar'))n.style.display='none'});",
-" var kepala=document.querySelector('header.top,.top');",
-" if(kepala){kepala.parentNode.insertBefore(nav,kepala.nextSibling)}",
-" else{var kartu=judul[0].closest('.card,.panel,section')||judul[0];kartu.parentNode.insertBefore(nav,kartu)}",
+" var kartu=judul[0].closest('.card,.panel,section')||judul[0];",
+" var lipat=kartu.closest('details.rapih-lipat');",
+" if(lipat)lipat.parentNode.insertBefore(nav,lipat);",
+" else kartu.parentNode.insertBefore(nav,kartu);",
 " if('IntersectionObserver' in window){",
 "  var tautan=nav.querySelectorAll('a');",
 "  var io=new IntersectionObserver(function(es){es.forEach(function(en){",
@@ -3323,6 +4083,170 @@ var RAPIH_ALAT = [
 "  })},{rootMargin:'-70px 0px -70% 0px'});",
 "  judul.forEach(function(h){io.observe(h)});",
 " }",
+"}",
+"/* --- tabel lebar bergulir di wadahnya --- */",
+"function bungkusTabel(){",
+" document.querySelectorAll('table').forEach(function(t){",
+"  if(t.closest('.rapih-tblwrap,.wrap,.tblwrap,.print,.report-paper,#printArea'))return;",
+"  var w=document.createElement('div');w.className='rapih-tblwrap';",
+"  t.parentNode.insertBefore(w,t);w.appendChild(t);",
+" });",
+"}",
+"/* --- aksi utama: buka bagian tepat, fokus isian pertama --- */",
+"function wadahTujuan(){",
+" if(CFG.tab){var p=document.getElementById(CFG.tab);if(p)return p}",
+" if(CFG.bagian){",
+"  var hs=document.querySelectorAll('h2');",
+"  for(var i=0;i<hs.length;i++)",
+"   if(teksEl(hs[i]).indexOf(CFG.bagian)>=0)",
+"    return hs[i].closest('section,.card,div')||hs[i];",
+" }",
+" if(CFG.nav)return document.getElementById('view-'+(CFG._navTerbuka||CFG.nav))||document.body;",
+" return document.body;",
+"}",
+"function aksiUtama(){",
+" var dibuka=false;",
+" if(CFG.tab){",
+"  var t=document.querySelector('[data-tab=\"'+CFG.tab+'\"]');",
+"  if(t){t.click();dibuka=true}",
+" }else if(CFG.nav){",
+"  var n=document.querySelector('[data-nav=\"'+CFG.nav+'\"]');",
+"  if(n&&!n.disabled){n.click();dibuka=true;CFG._navTerbuka=CFG.nav}",
+"  else if(CFG.navCadangan){",
+"   var c=document.querySelector('[data-nav=\"'+CFG.navCadangan+'\"]');",
+"   if(c){c.click();dibuka=true;CFG._navTerbuka=CFG.navCadangan}",
+"  }",
+" }",
+" setTimeout(function(){",
+"  var wadah=wadahTujuan();",
+"  if(wadah&&wadah!==document.body)",
+"   wadah.scrollIntoView({behavior:'smooth',block:'start'});",
+"  if(CFG.slug==='tabungan'){",
+"   var jenis=document.getElementById('tJenis');",
+"   if(jenis&&!jenis.disabled){",
+"    for(var i=0;i<jenis.options.length;i++)",
+"     if(/setor/i.test(jenis.options[i].value+jenis.options[i].text))",
+"      jenis.value=jenis.options[i].value;",
+"   }",
+"  }",
+"  var fokus=CFG.fokus?document.querySelector(CFG.fokus):null;",
+"  if(!fokus||fokus.disabled||!terlihat(fokus)){",
+"   var calon=wadah.querySelectorAll('input,select,textarea');",
+"   fokus=null;",
+"   for(var j=0;j<calon.length;j++){",
+"    var el=calon[j];",
+"    if(el.disabled||el.type==='hidden'||el.type==='file'||el.type==='search')continue;",
+"    if(/cari|search|filter|saring/i.test(el.id+' '+el.name))continue;",
+"    if(!terlihat(el))continue;",
+"    fokus=el;break;",
+"   }",
+"  }",
+"  if(fokus&&!fokus.disabled){",
+"   if(!/INPUT|SELECT|TEXTAREA|BUTTON|A/.test(fokus.tagName))",
+"    fokus.setAttribute('tabindex','-1');",
+"   fokus.focus({preventScroll:true});",
+"  }",
+" },dibuka?260:30);",
+"}",
+"window.addEventListener('message',function(e){",
+" if(e.data&&e.data.rapihAksiUtama===CFG.slug)aksiUtama();",
+"});",
+"/* --- keadaan kosong menuntun, saringan kosong dibedakan --- */",
+"function saringanAktif(wadah){",
+" var akar=wadah.closest('.panel,section,.card')||document;",
+" var isian=akar.querySelectorAll('input[type=search],input[id*=cari i],input[id*=filter i],input[id*=saring i],input[name*=cari i],select[id*=filter i]');",
+" for(var i=0;i<isian.length;i++)",
+"  if(isian[i].value&&String(isian[i].value).trim())return isian[i];",
+" return null;",
+"}",
+"function blokKosong(kalimat,tombol,aksi){",
+" var d=document.createElement('div');d.className='rapih-kosong';",
+" var p=document.createElement('p');p.textContent=kalimat;d.appendChild(p);",
+" if(tombol){",
+"  var b=document.createElement('button');b.type='button';",
+"  b.textContent=tombol;b.addEventListener('click',aksi);",
+"  d.appendChild(b);",
+" }",
+" return d;",
+"}",
+"function kosongMenuntun(){",
+" var cocok=CFG.cocok?new RegExp(CFG.cocok,'i'):null;",
+" document.querySelectorAll('td[colspan]').forEach(function(td){",
+"  if(td.dataset.rapihKosong||td.closest('.print,.report-paper,#printArea'))return;",
+"  var teks=teksEl(td);",
+"  if(!/^Belum ada|^Tidak ada data/i.test(teks))return;",
+"  td.dataset.rapihKosong='1';",
+"  var saring=saringanAktif(td);",
+"  if(saring){",
+"   td.textContent='';",
+"   td.appendChild(blokKosong(",
+"    'Tidak ada yang cocok dengan saringan ini. Data Anda tidak hilang, saringannya saja yang terlalu sempit.',",
+"    'Bersihkan saringan',function(){",
+"     saring.value='';",
+"     saring.dispatchEvent(new Event('input',{bubbles:true}));",
+"     saring.dispatchEvent(new Event('change',{bubbles:true}));",
+"    }));",
+"  }else if(cocok&&cocok.test(teks)){",
+"   td.textContent='';",
+"   td.appendChild(blokKosong(CFG.kosong,CFG.tombol,aksiUtama));",
+"  }else{",
+"   td.textContent='';",
+"   td.appendChild(blokKosong(",
+"    teks.replace(/\\.$/,'')+'. Bagian ini terisi sesudah data pertamanya dicatat.',",
+"    null,null));",
+"  }",
+" });",
+" /* Tabel terlihat tanpa baris dan tanpa sel kosong: alat yang",
+"    keadaan kosongnya selama ini hanya tabel hampa. */",
+" document.querySelectorAll('table').forEach(function(t){",
+"  if(t.closest('.print,.report-paper,#printArea'))return;",
+"  var badan=t.querySelector('tbody');",
+"  var baris=badan?badan.querySelectorAll('tr').length:0;",
+"  var lama=t.parentNode.querySelector(':scope > .rapih-kosong-tabel');",
+"  if(baris>0||!terlihat(t)){if(lama)lama.remove();return}",
+"  if(lama)return;",
+"  var panel=t.closest('.panel,section,.card')||document.body;",
+"  if(panel.querySelector('.rapih-kosong-tabel'))return;",
+"  var saring=saringanAktif(t);",
+"  var blok=saring",
+"   ?blokKosong('Tidak ada yang cocok dengan saringan ini. Data Anda tidak hilang, saringannya saja yang terlalu sempit.','Bersihkan saringan',function(){saring.value='';saring.dispatchEvent(new Event('input',{bubbles:true}));saring.dispatchEvent(new Event('change',{bubbles:true}))})",
+"   :blokKosong(CFG.kosong,CFG.tombol,aksiUtama);",
+"  blok.classList.add('rapih-kosong-tabel');",
+"  t.parentNode.insertBefore(blok,t.nextSibling);",
+" });",
+"}",
+"/* --- umpan balik simpan jujur: hanya mode aktif, hanya sesudah",
+"       interaksi pengguna, hanya tulisan yang benar berhasil --- */",
+"function umpanSimpan(){",
+" if(window.__demoReadOnly||window.__belumAktifReadOnly)return;",
+" if(window.__rapihSimpanPasang)return;",
+" window.__rapihSimpanPasang=1;",
+" var interaksi=0,mulai=Date.now(),timer=null;",
+" ['click','keydown','change'].forEach(function(nama){",
+"  document.addEventListener(nama,function(){interaksi=Date.now()},true);",
+" });",
+" var asli=localStorage.setItem;",
+" localStorage.setItem=function(k,v){",
+"  var hasil=asli.call(localStorage,k,v);",
+"  if(Date.now()-mulai>1500&&Date.now()-interaksi<4000){",
+"   clearTimeout(timer);",
+"   timer=setTimeout(function(){",
+"    var jam=new Date();",
+"    var teks=CFG.label+' tersimpan '+",
+"     String(jam.getHours()).padStart(2,'0')+'.'+",
+"     String(jam.getMinutes()).padStart(2,'0')+",
+"     ' di perangkat ini.';",
+"    var el=document.getElementById('rapihSimpan');",
+"    if(!el){el=document.createElement('div');el.id='rapihSimpan';",
+"     el.setAttribute('role','status');document.body.appendChild(el)}",
+"    el.textContent=teks;el.style.display='block';",
+"    clearTimeout(el._t);",
+"    el._t=setTimeout(function(){el.style.display='none'},3600);",
+"    try{parent.postMessage({rapihTersimpan:CFG.slug},'*')}catch(e){}",
+"   },350);",
+"  }",
+"  return hasil;",
+" };",
 "}",
 "function tombolAtas(){",
 " if(document.getElementById('rapihAtas'))return;",
@@ -3332,18 +4256,28 @@ var RAPIH_ALAT = [
 " document.body.appendChild(b);",
 " window.addEventListener('scroll',function(){b.style.display=window.scrollY>700?'block':'none'},{passive:true});",
 "}",
-"function rapikan(){try{lipatCatatan();barBagian();tombolAtas()}catch(e){}}",
+"var sedang=false,tunda=null;",
+"function rapikan(){",
+" if(sedang)return;sedang=true;",
+" try{bahasaManusia();lipatCatatan();lipatProfil();barBagian();",
+"  bungkusTabel();kosongMenuntun();umpanSimpan();tombolAtas()}catch(e){}",
+" sedang=false;",
+"}",
+"function rapikanTunda(){clearTimeout(tunda);tunda=setTimeout(rapikan,320)}",
 "if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',rapikan);else rapikan();",
 "setTimeout(rapikan,500);setTimeout(rapikan,1500);",
+"if(document.body&&'MutationObserver' in window)",
+" new MutationObserver(rapikanTunda).observe(document.body,{childList:true,subtree:true});",
 "})();<\/script>"
-].join("\n");
+  ].join("\n");
+}
 
 var decodeToolMentah=decodeTool;
 decodeTool=function(slug){
   var html=decodeToolMentah(slug);
   if(html.indexOf("rapih-alat")>=0)return html;
-  if(/<\/body>/i.test(html))return html.replace(/<\/body>/i,RAPIH_ALAT+"<"+"/body>");
-  return html+RAPIH_ALAT;
+  if(/<\/body>/i.test(html))return html.replace(/<\/body>/i,rapihAlat(slug)+"<"+"/body>");
+  return html+rapihAlat(slug);
 };
 var SINONIM={
  "perangkat-pembelajaran":"modul ajar rpp prota promes tp atp jurnal mengajar",
@@ -3359,49 +4293,91 @@ var SINONIM={
  "dana-bos":"bos spj arkas bku k7a sptjm bendahara keuangan"
 };
 function gambarMenu(rute){
+  if(rute==="profil-cadangan")rute="profil";
   var q=($("cariAlat")?$("cariAlat").value:"").trim().toLowerCase();
-  function tautan(x){
-    var label=(meta(x[0])&&(window.TOOLS_SEKOLAH_DEMO||alatTerkunciPaket(x[0])||!gateAktif))
+  function tautan(x,grupKecil){
+    /* Label paket hanya pada alat terkunci di aplikasi aktif. Di demo
+       dan belum aktif label cukup di kepala grup, bukan tiap alat. */
+    var label=(meta(x[0])&&alatTerkunciPaket(x[0]))
       ?'<span class="tag paket">'+labelPaketAlat(x[0])+"</span>":"";
-    return '<a href="#/'+x[0]+'" title="'+esc(x[1])+'"'+(rute===x[0]?' class="aktif" aria-current="page"':"")+
-      '><span class="lbl">'+esc(x[1])+"</span>"+label+"</a>";
+    return '<a href="#/'+x[0]+'" title="'+esc(x[1])+'"'+
+      (rute===x[0]?' class="aktif" aria-current="page"':"")+
+      '><span class="lbl">'+esc(x[1])+
+      (grupKecil?'<span class="grup-kecil">'+esc(grupKecil)+"</span>":"")+
+      "</span>"+label+"</a>";
   }
-  var html=[["beranda","Beranda"],["profil","Profil & Data Master"],["aktivasi","Aktivasi aplikasi"],["privasi","Privasi & data anak"]].map(tautan).join("");
+  function namaGrup(g){
+    var nm=g.nama.replace("Untuk ","");
+    return nm[0].toUpperCase()+nm.slice(1);
+  }
+  var html=tautan(["beranda","Beranda"]);
   if(q){
     var cocok=META.filter(function(m){
-      return (m.label+" "+m.desc+" "+(SINONIM[m.slug]||"")).toLowerCase().indexOf(q)>=0;
+      return (m.label+" "+m.desc+" "+(SINONIM[m.slug]||""))
+        .toLowerCase().indexOf(q)>=0;
     });
-    html+=cocok.length?cocok.map(function(m){return tautan([m.slug,m.label])}).join("")
-      :'<p class="lbl" style="padding:10px 12px;color:var(--tinta-2)">Tidak ketemu. Coba kata lain, mis. surat atau nilai.</p>';
+    html+=cocok.length?cocok.map(function(m){
+      var g=GRUP.filter(function(gr){
+        return gr.slug.indexOf(m.slug)>=0})[0];
+      return tautan([m.slug,m.label],g?namaGrup(g):"");
+    }).join("")
+      :'<p class="lbl" style="padding:10px 12px;color:var(--tinta-2)">'+
+       "Tidak ketemu. Coba kata: absensi, surat, nilai, tabungan, "+
+       "inventaris.</p>";
   }else{
-    GRUP.forEach(function(g){
-      var buka=g.slug.indexOf(rute)>=0;
-      var paketGrup=g.slug.every(function(slug){return paketAlat(slug)==="guru"})?"Paket Guru"
-        :g.slug.every(function(slug){return paketAlat(slug)==="sekolah"})?"Paket Sekolah":"";
-      var labelGrup=(paketGrup&&(window.TOOLS_SEKOLAH_DEMO||!gateAktif||
-        g.slug.some(function(slug){return alatTerkunciPaket(slug)})))
+    /* Urutan mengikuti pekerjaan pemiliknya: grup peran utama terbuka
+       lebih dulu, grup lain menyusul tertutup. */
+    var utama=gateAktif?peranUtama().grup:0;
+    var urutan=GRUP.map(function(g,i){return i}).sort(function(a,b){
+      return (a===utama?-1:b===utama?1:a-b)});
+    urutan.forEach(function(i){
+      var g=GRUP[i];
+      /* demo/belum aktif: grup tertutup, fokus panggung/aktivasi */
+      var buka=(gateAktif&&i===utama)||g.slug.indexOf(rute)>=0;
+      var paketGrup=g.slug.every(function(slug){
+          return paketAlat(slug)==="guru"})?"Paket Guru"
+        :g.slug.every(function(slug){
+          return paketAlat(slug)==="sekolah"})?"Paket Sekolah":"";
+      var labelGrup=(paketGrup&&(window.TOOLS_SEKOLAH_DEMO||!gateAktif))
         ?' <span class="tag paket">'+paketGrup+"</span>":"";
-      html+='<details'+(buka?" open":"")+'><summary>'+esc(g.nama.replace("Untuk ",""))+labelGrup+"</summary>"+
-        g.slug.map(function(slug){return tautan([slug,meta(slug).label])}).join("")+"</details>";
+      html+="<details"+(buka?" open":"")+"><summary>"+
+        esc(namaGrup(g))+labelGrup+"</summary>"+
+        g.slug.map(function(slug){
+          return tautan([slug,meta(slug).label])}).join("")+"</details>";
     });
   }
+  html+=tautan(["profil","Profil & Data Master"])+
+    tautan(["aktivasi","Aktivasi aplikasi"])+
+    tautan(["privasi","Privasi & data anak"])+
+    '<a href="https://wa.me/6287787255806?text=Halo%20Siswa%20Telatan%2C%20saya%20mau%20bertanya%20soal%20DewantoroLABS." target="_blank" rel="noopener">'+
+    '<span class="lbl">Bantuan via WhatsApp</span></a>';
   $("menu").innerHTML=html;
   Array.prototype.forEach.call(document.querySelectorAll("#menu a"),function(a){
-    a.addEventListener("click",function(){document.body.classList.remove("menu-buka")});
+    a.addEventListener("click",function(){tutupMenu(false)});
   });
+}
+function tutupMenu(kembalikanFokus){
+  var terbuka=document.body.classList.contains("menu-buka");
+  document.body.classList.remove("menu-buka");
+  $("btnMenu").setAttribute("aria-expanded",
+    window.innerWidth<=1024?"false":
+      String(!document.body.classList.contains("lipat")));
+  if(terbuka&&kembalikanFokus)$("btnMenu").focus();
 }
 $("btnMenu").addEventListener("click",function(){
   if(window.innerWidth<=1024){
     document.body.classList.toggle("menu-buka");
-    $("btnMenu").setAttribute("aria-expanded",document.body.classList.contains("menu-buka"));
+    $("btnMenu").setAttribute("aria-expanded",
+      document.body.classList.contains("menu-buka"));
   }else{
     document.body.classList.toggle("lipat");
-    $("btnMenu").setAttribute("aria-expanded",!document.body.classList.contains("lipat"));
+    $("btnMenu").setAttribute("aria-expanded",
+      !document.body.classList.contains("lipat"));
   }
 });
-$("tirai").addEventListener("click",function(){document.body.classList.remove("menu-buka")});
+$("tirai").addEventListener("click",function(){tutupMenu(true)});
 document.addEventListener("keydown",function(e){
-  if(e.key==="Escape")document.body.classList.remove("menu-buka");
+  if(e.key==="Escape")tutupMenu(true);
 });
 $("cariAlat").addEventListener("input",function(){
   gambarMenu((location.hash||"#/beranda").replace(/^#\//,"")||"beranda");
@@ -3430,6 +4406,7 @@ function rute(){
       if(window.TOOLS_SEKOLAH_DEMO)throw new Error("demo: riwayat tidak disimpan");
       var riw=riwayatAlat();riw.terakhir=h;riw.hitungan=riw.hitungan||{};
       riw.hitungan[h]=(riw.hitungan[h]||0)+1;
+      riw.waktuTerakhir=Date.now();
       localStorage.setItem("toolssekolah.riwayat.v1",JSON.stringify(riw));
     }catch(e){}
     toolTerbuka=h;
@@ -3442,8 +4419,8 @@ function rute(){
     $("view-privasi").classList.add("sembunyi");
     $("view-terkunci").classList.add("sembunyi");
     $("toolBar").style.display="flex";
-    $("toolJudul").textContent=meta(h).label;
-    $("toolInfo").textContent=info;
+    gambarKepalaAlat(h,info);
+    gambarStripStatus();
     iframe.style.display="block";
     iframe.srcdoc=decodeTool(h);
   }else{
@@ -3453,12 +4430,19 @@ function rute(){
     iframe.removeAttribute("srcdoc");
     $("toolBar").style.display="none";
     $("view-beranda").classList.toggle("sembunyi",h!=="beranda");
-    $("view-profil").classList.toggle("sembunyi",h!=="profil");
+    $("view-profil").classList.toggle("sembunyi",
+      h!=="profil"&&h!=="profil-cadangan");
     $("view-aktivasi").classList.toggle("sembunyi",h!=="aktivasi");
     $("view-privasi").classList.toggle("sembunyi",h!=="privasi");
     $("view-terkunci").classList.add("sembunyi");
     if(h==="beranda")gambarBeranda();
-    if(h==="profil")gambarProfil();
+    if(h==="profil"||h==="profil-cadangan"){
+      gambarProfil();
+      if(h==="profil-cadangan"){
+        var tujuan=$("bagianCadangan");
+        if(tujuan)tujuan.scrollIntoView();
+      }
+    }
     if(h==="aktivasi")terapkanGate();
   }
   gambarMenu(h);
@@ -3641,7 +4625,7 @@ function gambarPanggung(){
    "</div><div class=\"adegan\" id=\"adeganIsi\"></div>"+
    "<div class=\"akhir-panggung\">"+
    "<p>Ini mode gratis: hanya lihat data contoh. Demo ini memperlihatkan hasil dan isi contoh. Mengisi data sendiri, impor, dan cetak bersih ada di aplikasi berbayar.</p>"+
-   "<p><b>Paket Guru</b> <s>Rp450.000</s> <b>Rp300.000</b> promo sekali bayar, 4 alat kelas, 2 perangkat terdaftar. <b>Paket Sekolah</b> Rp600.000 sekali bayar, 11 alat, 5 perangkat terdaftar.</p>"+
+   "<p><b>Paket Guru</b> <b>Rp300.000</b> promo untuk 20 pembeli pertama atau sampai 31 Januari 2027, sekali bayar, 4 alat kelas, 2 perangkat terdaftar. <b>Paket Sekolah</b> Rp600.000 sekali bayar, 11 alat, 5 perangkat terdaftar.</p>"+
    "<div class=\"aksi\"><a class=\"btn utama\" href=\"#/aktivasi\">Cara membeli &amp; aktivasi</a></div>"+
    "<h3 style=\"margin:26px 0 4px\">Lihat isi alatnya</h3>"+
    "<p class=\"konteks\">Kesebelas alat bisa dibuka dengan data contoh, masing-masing berlabel paketnya.</p></div>";
@@ -3656,6 +4640,7 @@ function kunciShell(){
   if(status){status.textContent="Demo pamer · data contoh";status.title="Lihat paket dan harga";status.classList.remove("aktif")}
   var subMerek=document.querySelector(".merek-sub");
   if(subMerek)subMerek.textContent="Demo pamer · data contoh";
+  document.title="DewantoroLABS — Demo pamer, data contoh";
   var cad=$("statusBackup");if(cad)cad.classList.add("sembunyi");
   var sim=$("statusSimpan");if(sim)sim.classList.add("sembunyi");
   gambarPanggung();
@@ -3681,7 +4666,7 @@ function kunciShell(){
     "<p class=\"sub\">Ini demo gratis dengan data contoh. Tidak ada kode yang perlu dimasukkan di sini.</p>"+
     "<section class=\"blok\"><p>Status: <b>MODE GRATIS</b> — hanya lihat data contoh.</p>"+
     "<ol class=\"alur\">"+
-    "<li><b>Pilih paket dari pekerjaan Anda.</b> <b>Guru/wali kelas: Paket Guru</b> Rp300.000 promo, sekali bayar, 4 alat kelas (Perangkat Pembelajaran, Absensi, Wali Kelas, Tabungan Siswa) di 2 perangkat, lisensi atas nama Anda, belajar mandiri lewat panduan dan video. <b>TU, bendahara, kepala sekolah, waka, perpustakaan, laboratorium, sarpras — atau merangkap jabatan itu: Paket Sekolah</b> Rp600.000, sekali bayar, 11 alat di 5 perangkat, lisensi atas nama sekolah, ditemani onboarding 30 menit. Di demo ini 11 alat tampil read-only berlabel paketnya supaya Anda bisa melihat isi tiap paket sebelum membeli. Data tiap komputer tersimpan sendiri-sendiri dan tidak sinkron otomatis; samakan lewat file cadangan. Masih ragu? Mulai Paket Guru, naik nanti cukup tambah selisih dari yang sudah dibayar untuk lisensi itu, total tidak pernah lebih dari Rp600.000; kredit upgrade satu lisensi tidak bisa ditumpuk dari beberapa lisensi Guru. Modul akreditasi belum jadi, jadi Sekolah + Akreditasi belum bisa dibeli — daftar minat saja lewat penjual.</li>"+
+    "<li><b>Pilih paket dari pekerjaan Anda.</b> <b>Guru/wali kelas: Paket Guru</b> Rp300.000 promo, sekali bayar, 4 alat kelas (Perangkat Pembelajaran, Absensi, Wali Kelas, Tabungan Siswa) di 2 perangkat, lisensi atas nama Anda, belajar mandiri lewat panduan dan video. <b>TU, bendahara, kepala sekolah, waka, perpustakaan, laboratorium, sarpras — atau merangkap jabatan itu: Paket Sekolah</b> Rp600.000, sekali bayar, 11 alat di 5 perangkat, lisensi atas nama sekolah, ditemani onboarding 30 menit. Di demo ini 11 alat tampil hanya untuk melihat, berlabel paketnya, supaya Anda bisa melihat isi tiap paket sebelum membeli. Data tiap komputer tersimpan sendiri-sendiri dan tidak sinkron otomatis; pindah data lewat file cadangan. Masih ragu? Mulai Paket Guru, naik nanti cukup tambah selisih dari yang sudah dibayar untuk lisensi itu, total tidak pernah lebih dari Rp600.000; kredit upgrade satu lisensi tidak bisa ditumpuk dari beberapa lisensi Guru. Modul akreditasi belum jadi, jadi Sekolah + Akreditasi belum bisa dibeli — daftar minat saja lewat penjual.</li>"+
     "<li><b>Hubungi penjual Siswa Telatan</b> lewat WhatsApp +62 877-8725-5806 dengan tombol di bawah (pesan sudah terisi paket dan harga), lalu bayar sesuai petunjuk penjual di chat itu.</li>"+
     "<li><b>Terima aplikasi versi berbayar:</b> installer Windows (.exe) sebagai format utama, file HTML sebagai cadangan, plus panduan aktivasi dan panduan mulai 15 menit. Aplikasi desktop menyimpan data di folder aplikasi; file HTML menyimpan datanya sendiri. Data keduanya tidak otomatis sama, jadi pakai satu format saja di tiap perangkat.</li>"+
     "<li><b>Aktifkan di aplikasi itu:</b> salin ID instalasi yang tampil di sana, kirim ke penjual, tempel kode balasannya. ID dan kode dari demo ini tidak dipakai.</li></ol>"+
