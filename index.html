@@ -101,14 +101,6 @@ details.faq p{color:var(--tinta-2);margin:0 0 16px;max-width:72ch}
 .kotak{background:var(--kartu);border:1px solid var(--garis);border-radius:10px;padding:8px 22px}
 .kotak li{margin:10px 0}
 .kotak p{max-width:78ch}
-.tblwrap{overflow-x:auto;background:var(--kartu);border:1px solid var(--garis);border-radius:10px}
-table.biaya{width:100%;border-collapse:collapse;min-width:560px;font-size:14.5px}
-table.biaya th,table.biaya td{padding:11px 16px;text-align:left;border-bottom:1px solid var(--garis);vertical-align:top}
-table.biaya th{font-size:13px;color:var(--tinta-2)}
-table.biaya td:last-child,table.biaya th:last-child{text-align:right;white-space:nowrap}
-table.biaya tr.kita td{background:#f6ecdd;font-weight:600}
-table.biaya tr:last-child td{border-bottom:0}
-.catatan-kecil{color:var(--tinta-2);font-size:13px;margin:10px 0 0}
 footer{border-top:1px solid var(--garis);margin-top:40px;padding:22px 0 40px;color:var(--tinta-2);font-size:13.5px}
 footer .in{display:flex;flex-wrap:wrap;gap:8px 24px}
 
@@ -149,10 +141,9 @@ header{background-image:none;border-bottom:3px solid var(--aksen)}
 .galeri .klik{display:block;margin-top:6px;font-weight:700;color:var(--aksen)}
 .paket article{border-radius:8px;padding:22px}
 .paket article.utama{box-shadow:none}
-details.grup,details.faq,.kotak,.tblwrap,.langkah li{border-radius:8px}
+details.grup,details.faq,.kotak,.langkah li{border-radius:8px}
 .btn{border-radius:6px}
 .lencana{border-radius:4px;letter-spacing:.03em}
-table.biaya th{font-size:12.5px;text-transform:uppercase;letter-spacing:.04em}
 .spek{display:grid;grid-template-columns:1fr 1fr;gap:16px}
 .spek .kotak{padding:18px 22px}
 .spek h3{font-family:Georgia,serif;font-weight:600;font-size:19px;margin:0 0 8px}
@@ -181,10 +172,7 @@ dialog.pratinjau::backdrop{background:rgba(20,24,32,.62)}
  section{padding:24px 0 6px}
  .in{padding:0 16px}
  .paket,.langkah,.galeri{grid-template-columns:1fr}
- table.biaya{min-width:0;font-size:13.5px}
- table.biaya th,table.biaya td{padding:9px 10px}
- table.biaya td:last-child,table.biaya th:last-child{white-space:normal}
- .hero .aksi .btn{flex:1 1 100%}
+    .hero .aksi .btn{flex:1 1 100%}
  .merek{font-size:15.5px}
 }
 
@@ -216,8 +204,7 @@ dialog.pratinjau::backdrop{background:rgba(20,24,32,.62)}
  .lencana{color:#171a16}
  :root{--logo-ink:#E7D9BD;--logo-aksen:#D9825F;--logo-latar:#263B35}
  .langkah li::before{background:#e9e4d3;color:#171a16}
- table.biaya tr.kita td{background:#2e2a1e}
-}
+ }
 </style></head><body>
 <a class="lewati" href="#isi">Lewati ke isi</a>
 
@@ -325,21 +312,6 @@ dialog.pratinjau::backdrop{background:rgba(20,24,32,.62)}
 <a class="btn alt" href="tools-sekolah-all-in-one.html">Coba demo gratis</a>
 <a class="btn alt" href="https://wa.me/6287787255806?text=Halo%20Siswa%20Telatan%2C%20saya%20berminat%20DewantoroLABS%20Sekolah%20%2B%20Akreditasi%20saat%20modul%20akreditasi%20jadi.%20Nama%20sekolah%3A%20...%20Tolong%20kabari%20saya%20saat%20modul%20siap%20beserta%20harganya." target="_blank" rel="noopener">Daftar minat akreditasi via WhatsApp</a></div>
 
-<h2 style="margin-top:34px">Biaya tiga tahun, dibandingkan</h2>
-<!-- Pembanding disebut nama, harga, dan sumbernya (spec 2.1/3.3): angka
-     dari riset kompetitor lokal, diverifikasi dari halaman penjualnya
-     14 Desember 2026. Perbedaan data bersama disebut di catatan bawah tabel. -->
-<p class="sub">Harga sekali bayar memang terlihat besar di hari pertama. Yang menentukan adalah biaya selama dipakai. Angka pembanding adalah harga terpasang yang kami periksa dari halaman penjualnya pada 14 Desember 2026.</p>
-<div class="tblwrap"><table class="biaya">
-<thead><tr><th>Pilihan</th><th>Cara bayar</th><th>Total 3 tahun</th></tr></thead>
-<tbody>
-<tr class="kita"><td><b>DewantoroLABS Paket Guru</b><br>4 alat kelas, 2 perangkat, offline</td><td>Sekali bayar</td><td><b>Rp300.000</b> promo<br>(Rp450.000 sesudah promo)</td></tr>
-<tr class="kita"><td><b>DewantoroLABS Paket Sekolah</b><br>11 alat, 5 perangkat, offline</td><td>Sekali bayar</td><td><b>Rp600.000</b></td></tr>
-<tr><td><b>PutraEduSuite</b>, aplikasi administrasi guru offline<br>1 laptop, lisensi per guru. <a href="https://www.putraedusuite.my.id/beli" target="_blank" rel="noopener">Sumber harga PutraEduSuite</a></td><td>Sekali bayar</td><td>Rp500.000</td></tr>
-<tr><td><b>Lentra</b>, layanan administrasi sekolah langganan<br>semua modul, per sekolah, data di server vendor. <a href="https://lentra.id/aplikasi-sekolah" target="_blank" rel="noopener">Sumber harga Lentra</a></td><td>Rp650.000 per tahun</td><td>Rp1.950.000</td></tr>
-<tr><td><b>PUSAKA (Skula)</b>, layanan administrasi sekolah langganan<br>harga ikut jumlah siswa, data di server vendor. <a href="https://skula.id/harga" target="_blank" rel="noopener">Sumber harga PUSAKA</a></td><td>Mulai Rp400.000 per tahun</td><td>Mulai Rp1.200.000</td></tr>
-</tbody></table></div>
-<p class="catatan-kecil">Layanan langganan umumnya memberi sistem bersama banyak pengguna di server mereka. DewantoroLABS berbeda: data tetap di perangkat Anda dan tidak ada tagihan tahunan, tetapi antarperangkat tidak tersambung otomatis. Pilih yang cocok dengan cara kerja sekolah Anda.</p>
 </section>
 
 <section id="beli" data-slot-wa-penjual="6287787255806">
