@@ -17,7 +17,7 @@ header h1{font-family:Georgia,"Times New Roman",serif;font-weight:600;font-size:
 .logo-slot svg{display:block;width:100%;height:100%}
 .merek-sub{font-size:12px;color:#cfc8ae;white-space:nowrap}
 #btnMenu{background:transparent;color:#f3efe3;border:1px solid #8a7f63;min-height:44px;padding:8px 14px}
-#statusLisensi{font-size:13px;font-weight:700;border:1px solid #8a7f63;border-radius:999px;padding:4px 12px;white-space:nowrap}
+#statusLisensi{color:#f3efe3;text-decoration:none;font-size:13px;font-weight:700;border:1px solid #8a7f63;border-radius:999px;padding:4px 12px;white-space:nowrap}
 #statusLisensi.aktif{border-color:#4ade80;color:#bbf7d0}
 .tata{flex:1;display:flex;min-height:0}
 aside#samping{width:256px;flex:0 0 256px;background:var(--kartu);border-right:1px solid var(--garis);overflow-y:auto;padding:14px 12px}
@@ -107,10 +107,29 @@ footer{max-width:1080px;margin:18px auto 0;font-size:13px;color:var(--tinta-2)}
 @media(prefers-reduced-motion:reduce){aside#samping{transition:none}}
 @media(prefers-color-scheme:dark){:root{--kertas:#171a16;--kartu:#20241f;--tinta:#e9e4d3;--tinta-2:#b6b09c;--garis:#3a3f36;--garis-kuat:#5c6257;--fokus:#e8a33d;--aksen:#f0a35e;--ok:#4ade80;--bahaya:#f87171}
 header{background:#101208}.note{background:#2a2718}.kunci{background:#2e2018;color:#f5c9a8}.peran button.aktif{background:#2e2018}#statusBackup{background:#2a2718}#statusBackup.aman,#statusSimpan.aman{background:#1d2b1d;border-color:#4d6b4d}#statusSimpan.peringatan{background:#2e2718}#statusSimpan.bahaya{background:#331d1d;color:#fecaca}button.utama{background:#e9e4d3;color:#171a16;border-color:#e9e4d3}}
+
+/* Rombak profesional shell: sidebar teks bersih tanpa ikon, hierarki tegas,
+   spasi lega, aksen terracotta hanya untuk status/aksi penting. */
+aside#samping{width:264px;flex-basis:264px;padding:18px 14px}
+body.lipat aside#samping{display:none}
+nav a{padding:10px 12px;font-size:15px;border-radius:6px}
+nav a.aktif{background:#1c2430;color:#f7f4ec;font-weight:700}
+nav summary{font-size:12px;letter-spacing:.07em;padding:12px 12px 6px;min-height:40px}
+.view{padding:30px 28px 40px}
+h2.judul{font-size:27px;letter-spacing:-.01em}
+.sub{font-size:15.5px;margin-bottom:22px}
+section.blok{border-radius:8px;padding:22px;margin-bottom:18px}
+.card{border-radius:8px;padding:18px 20px}
+.note{border-style:solid;border-radius:8px;padding:16px 20px}
+button,.btn{border-radius:6px}
+.aktivasi-kartu{margin:0 0 16px}
+.aktivasi-kartu h3{margin-bottom:6px}
+textarea.kode{min-height:96px}
+@media(max-width:680px){.view{padding:18px 14px 32px}section.blok{padding:18px 16px}}
 @media print{header,aside#samping,#toolBar,#tirai{display:none!important}}
 </style></head><body>
 <header>
- <div class="baris"><div class="kiri"><button type="button" id="btnMenu" aria-label="Buka atau tutup menu alat" aria-expanded="true">Menu</button><span class="logo-slot" data-logo><svg viewBox="0 0 112 72" role="img" aria-label="Logo DewantoroLABS" focusable="false"><path d="M57 7 50 21l11 15-10 14 6 15" fill="none" stroke="#D9825F" stroke-width="6"/><g fill="#E7D9BD"><path d="M15 7h37l-7 14 11 15-10 14 6 15H15a9 9 0 0 1-9-9V16a9 9 0 0 1 9-9Z"/><path d="M63 7h34a9 9 0 0 1 9 9v40a9 9 0 0 1-9 9H60l7-15-10-14 9-15-3-14Z"/></g><g fill="#263B35"><rect x="13" y="13" width="10" height="8" rx="2"/><rect x="13" y="24" width="10" height="8" rx="2"/><rect x="13" y="35" width="10" height="8" rx="2"/><rect x="26" y="13" width="10" height="8" rx="2"/><rect x="26" y="24" width="10" height="8" rx="2"/><rect x="26" y="35" width="10" height="8" rx="2"/><rect x="39" y="13" width="10" height="8" rx="2"/><rect x="39" y="24" width="10" height="8" rx="2"/><rect x="39" y="35" width="10" height="8" rx="2"/><rect x="64" y="13" width="10" height="8" rx="2"/><rect x="64" y="24" width="10" height="8" rx="2"/><rect x="64" y="35" width="10" height="8" rx="2"/><rect x="77" y="13" width="10" height="8" rx="2"/><rect x="77" y="24" width="10" height="8" rx="2"/><rect x="77" y="35" width="10" height="8" rx="2"/><rect x="90" y="13" width="10" height="8" rx="2"/><rect x="90" y="24" width="10" height="8" rx="2"/><rect x="90" y="35" width="10" height="8" rx="2"/><rect x="24" y="47" width="24" height="8" rx="3"/><rect x="65" y="47" width="24" height="8" rx="3"/></g></svg></span><div><h1>DewantoroLABS</h1><span class="merek-sub">Aplikasi administrasi sekolah · 11 alat</span></div></div><span id="statusLisensi">Mode gratis</span></div>
+ <div class="baris"><div class="kiri"><button type="button" id="btnMenu" aria-label="Buka atau tutup menu alat" aria-expanded="true">Menu</button><span class="logo-slot" data-logo><svg viewBox="0 0 112 72" role="img" aria-label="Logo DewantoroLABS" focusable="false"><path d="M57 7 50 21l11 15-10 14 6 15" fill="none" stroke="#D9825F" stroke-width="6"/><g fill="#E7D9BD"><path d="M15 7h37l-7 14 11 15-10 14 6 15H15a9 9 0 0 1-9-9V16a9 9 0 0 1 9-9Z"/><path d="M63 7h34a9 9 0 0 1 9 9v40a9 9 0 0 1-9 9H60l7-15-10-14 9-15-3-14Z"/></g><g fill="#263B35"><rect x="13" y="13" width="10" height="8" rx="2"/><rect x="13" y="24" width="10" height="8" rx="2"/><rect x="13" y="35" width="10" height="8" rx="2"/><rect x="26" y="13" width="10" height="8" rx="2"/><rect x="26" y="24" width="10" height="8" rx="2"/><rect x="26" y="35" width="10" height="8" rx="2"/><rect x="39" y="13" width="10" height="8" rx="2"/><rect x="39" y="24" width="10" height="8" rx="2"/><rect x="39" y="35" width="10" height="8" rx="2"/><rect x="64" y="13" width="10" height="8" rx="2"/><rect x="64" y="24" width="10" height="8" rx="2"/><rect x="64" y="35" width="10" height="8" rx="2"/><rect x="77" y="13" width="10" height="8" rx="2"/><rect x="77" y="24" width="10" height="8" rx="2"/><rect x="77" y="35" width="10" height="8" rx="2"/><rect x="90" y="13" width="10" height="8" rx="2"/><rect x="90" y="24" width="10" height="8" rx="2"/><rect x="90" y="35" width="10" height="8" rx="2"/><rect x="24" y="47" width="24" height="8" rx="3"/><rect x="65" y="47" width="24" height="8" rx="3"/></g></svg></span><div><h1>DewantoroLABS</h1><span class="merek-sub">Aplikasi administrasi sekolah · 11 alat</span></div></div><a id="statusLisensi" href="#/aktivasi" title="Buka halaman aktivasi">Mode gratis</a></div>
 </header>
 <div class="tata">
 <aside id="samping">
@@ -125,11 +144,11 @@ header{background:#101208}.note{background:#2a2718}.kunci{background:#2e2018;col
  <section class="view" id="view-beranda"><div class="wrap">
   <h2 class="judul">Mau mengerjakan apa?</h2>
   <p class="sub">Pilih bagian pekerjaan Anda. Alat lain tetap ada di menu samping.</p>
+  <div class="note" id="noteDemo">Ini <b>mode gratis</b>: alat bisa dibuka dengan data contoh, isinya tidak bisa diubah. Paket Guru <span class="harga"><s>Rp450.000</s> <b>Rp300.000</b></span> untuk 2 perangkat. <div class="aksi"><a class="btn utama" href="#/aktivasi">Cara membeli &amp; aktivasi</a></div></div>
   <div id="cepat"></div>
   <div id="kartu"></div>
   <div id="statusSimpan" role="status"></div>
   <div id="statusBackup" role="status"></div>
-  <div class="note" id="noteDemo">Ini <b>mode gratis</b>: alat bisa dibuka dengan data contoh, isinya tidak bisa diubah. Paket Guru <span class="harga"><s>Rp450.000</s> <b>Rp300.000</b></span> untuk 2 perangkat. <a href="#/aktivasi">Cara aktivasi</a></div>
   <details class="lipat"><summary>Baru pertama kali? Urutan pakainya</summary>
   <ol class="alur">
    <li><b>Aktifkan</b> dengan kode dari penjual, sekali per perangkat.</li>
@@ -1047,8 +1066,8 @@ function terapkanGate(){
   $("fsBackup").disabled=!gateAktif;
   $("fsRombel").disabled=!gateAktif;
   var id=window.ToolsSekolahGate?ToolsSekolahGate.instalasiId():"-";
-  $("aktivasiId").textContent=id;
-  $("aktivasiStatus").innerHTML=gateAktif
+  if($("aktivasiId"))$("aktivasiId").textContent=id;
+  if($("aktivasiStatus"))$("aktivasiStatus").innerHTML=gateAktif
     ?"Status: <b>AKTIF</b> — Lisensi: <b>"+esc(gateNama)+"</b>. Semua fitur terbuka."
     :"Status: <b>DEMO</b> — semua tool bisa dicoba, fitur penghubung antar-tool terkunci.";
 }
@@ -2123,11 +2142,10 @@ var SINONIM={
 function gambarMenu(rute){
   var q=($("cariAlat")?$("cariAlat").value:"").trim().toLowerCase();
   function tautan(x){
-    var singkat=x[1].split(/[\s&]+/).filter(Boolean).slice(0,2).map(function(w){return w[0]}).join("").toUpperCase();
     return '<a href="#/'+x[0]+'" title="'+esc(x[1])+'"'+(rute===x[0]?' class="aktif" aria-current="page"':"")+
-      '><span class="singkat" aria-hidden="true">'+esc(singkat)+'</span><span class="lbl">'+esc(x[1])+"</span></a>";
+      '><span class="lbl">'+esc(x[1])+"</span></a>";
   }
-  var html=[["beranda","Beranda"],["profil","Profil & Data Master"],["aktivasi","Aktivasi"]].map(tautan).join("");
+  var html=[["beranda","Beranda"],["profil","Profil & Data Master"],["aktivasi","Aktivasi aplikasi"]].map(tautan).join("");
   if(q){
     var cocok=META.filter(function(m){
       return (m.label+" "+m.desc+" "+(SINONIM[m.slug]||"")).toLowerCase().indexOf(q)>=0;
@@ -2391,7 +2409,7 @@ function kunciShell(){
   var sim=$("statusSimpan");if(sim)sim.classList.add("sembunyi");
   var note=$("noteDemo");
   if(note){note.classList.remove("sembunyi");
-    note.innerHTML="Ini <b>mode gratis</b>: kesebelas alat bisa dibuka dengan <b>data contoh</b> dan contoh dokumennya berwatermark DEMO. Isi data sendiri, impor, dan cetak ada di versi berbayar. Paket Guru <span class=\"harga\"><s>Rp450.000</s> <b>Rp300.000</b></span> (2 perangkat), Paket Sekolah Rp600.000 (5 perangkat)."}
+    note.innerHTML="Ini <b>mode gratis</b>: kesebelas alat bisa dibuka dengan <b>data contoh</b> dan contoh dokumennya berwatermark DEMO. Isi data sendiri, impor, dan cetak ada di versi berbayar. Paket Guru <span class=\"harga\"><s>Rp450.000</s> <b>Rp300.000</b></span> (2 perangkat), Paket Sekolah Rp600.000 (5 perangkat).<div class=\"aksi\"><a class=\"btn utama\" href=\"#/aktivasi\">Cara membeli &amp; aktivasi</a></div>"}
   ["kunciProfil","kunciImpor","kunciBackup"].forEach(function(id){var el=$(id);if(el)el.classList.remove("sembunyi")});
   ["fsProfil","fsImpor","fsBackup","fsRombel"].forEach(function(id){var el=$(id);if(el)el.disabled=true});
   var kode=$("kodeAktivasi"),btn=$("btnAktifkan");
@@ -2404,6 +2422,21 @@ function kunciShell(){
   });
   var statusAkt=$("aktivasiStatus");
   if(statusAkt)statusAkt.innerHTML="Status: <b>MODE GRATIS</b> — aktivasi dilakukan di file versi berbayar. ID instalasi yang dikirim ke penjual adalah ID dari file itu, bukan dari demo ini.";
+  /* Demo: jangan tampilkan ID/kolom kode nonaktif yang membingungkan.
+     Aktivasi hanya ada di file berbayar; halaman ini menjelaskan caranya. */
+  var viewAkt=$("view-aktivasi");
+  if(viewAkt&&!viewAkt.dataset.demoBeli){
+    viewAkt.dataset.demoBeli="1";
+    viewAkt.innerHTML="<div class=\"wrap\"><h2 class=\"judul\">Cara membeli &amp; aktivasi</h2>"+
+    "<p class=\"sub\">Ini demo gratis dengan data contoh. Tidak ada kode yang perlu dimasukkan di sini.</p>"+
+    "<section class=\"blok\"><p>Status: <b>MODE GRATIS</b> — hanya lihat data contoh.</p>"+
+    "<ol class=\"alur\">"+
+    "<li><b>Pilih paket.</b> Paket Guru Rp300.000 promo (2 perangkat) atau Paket Sekolah Rp600.000 (5 perangkat), sekali bayar.</li>"+
+    "<li><b>Hubungi penjual</b> lewat WhatsApp di nomor yang diumumkan di kanal tempat Anda menemukan demo ini, lalu bayar sesuai petunjuk penjual.</li>"+
+    "<li><b>Terima file versi berbayar</b> beserta panduan aktivasi dan panduan mulai 15 menit.</li>"+
+    "<li><b>Aktifkan di file itu:</b> salin ID instalasi yang tampil di sana, kirim ke penjual, tempel kode balasannya. ID dan kode dari demo ini tidak dipakai.</li></ol>"+
+    "<div class=\"aksi\"><a class=\"btn utama\" href=\"#/beranda\">Kembali mencoba demo</a></div></section></div>";
+  }
   gateAktif=false;gateNama=null;
   var bar=$("toolBar");
   if(bar){var info=bar.querySelectorAll(".info");if(info.length)info[info.length-1].textContent="Data contoh \u00b7 hanya lihat"}
