@@ -27,6 +27,12 @@ dan dibuka dengan kode aktivasi per perangkat atas nama pembeli.
 
 ## Paket
 
+Semua paket berbayar isinya sama, 11 alat lengkap; paket yang lebih murah
+alatnya tidak dikurangi. Bedanya hanya siapa yang memakai dan di berapa
+komputer: pakai sendiri di 1–2 komputer = Paket Guru; dipakai beberapa
+orang di satu sekolah sampai 5 komputer = Paket Sekolah. Ragu? Mulai
+Paket Guru, naik nanti cukup tambah selisih dari yang sudah dibayar.
+
 - **Demo Gratis Rp0**: jelajahi 11 alat dengan data contoh (read-only) dan tonton video.
 - **Paket Guru Rp300.000** sekali bayar (coret Rp450.000; promo 20 pembeli
   pertama atau sampai 31 Januari 2027, mana yang lebih dulu, sesudah itu
