@@ -55,12 +55,12 @@ komputernya.
   terdaftar di satu sekolah, lisensi atas nama sekolah, onboarding 30
   menit. 5 perangkat = 5 lisensi terdaftar, bukan data bersama: data tiap
   perangkat tersimpan sendiri-sendiri, tidak sinkron otomatis antar
-  komputer. Indeks bukti akreditasi dasar sudah ada di alat Kepala Sekolah
-  paket ini.
-- **Sekolah + Akreditasi, perkiraan Rp999.000**: daftar minat saja tanpa
-  kewajiban. Modul akreditasi belum jadi, belum dijual, dan tidak dihitung
-  sebagai alat sekarang. Harga final dan isi modul diumumkan saat modul
-  siap.
+  komputer. Daftar Bukti Kerja Kepsek (dasar) sudah ada di alat Kepala
+  Sekolah paket ini.
+- **Sekolah + Akreditasi**: daftar minat saja tanpa kewajiban dan tanpa
+  harga mengikat. Modul akreditasi versi uji terbatas belum dijual dan
+  tidak dihitung sebagai alat sekarang. Harga dan isi modul diumumkan
+  sesudah validasi.
 
 ## Syarat penting
 
