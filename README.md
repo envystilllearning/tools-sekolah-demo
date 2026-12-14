@@ -1,92 +1,118 @@
 # DewantoroLABS
 
-Aplikasi administrasi sekolah dalam aplikasi desktop Windows (.exe) sebagai
-format utama plus file HTML sebagai cadangan. Paket Guru berisi 4 alat
-kelas: Perangkat Pembelajaran, Absensi, Wali Kelas, dan Tabungan Siswa.
-Paket Sekolah berisi 11 alat: 4 alat kelas itu ditambah Administrasi TU,
-Laporan Dana BOS/SPJ, Sarpras, Waka Kurikulum, Kepala Sekolah,
-Perpustakaan, dan Laboratorium. Berjalan offline. Aplikasi desktop
-menyimpan data di folder aplikasi, file HTML di browser; data tiap
-perangkat dan tiap format terpisah, tidak sinkron otomatis. Dokumen siap
-cetak F4.
+DewantoroLABS adalah aplikasi administrasi sekolah yang dipakai tanpa
+internet sesudah aktif. Pembeli menerima Aplikasi Windows (.exe) dan Versi
+browser (HTML) sebagai cadangan.
+
+Paket Guru berisi 4 alat kelas: Perangkat Pembelajaran, Absensi, Wali
+Kelas, dan Tabungan Siswa. Paket Sekolah berisi 11 alat: 4 alat kelas itu
+ditambah Administrasi TU, Dana BOS (SPJ), Sarpras, Waka Kurikulum, Kepala
+Sekolah, Perpustakaan, dan Laboratorium.
+
+Aplikasi Windows (.exe) menyimpan data di folder aplikasi. Versi browser
+(HTML) menyimpan data di browser. Data tiap perangkat dan data di kedua
+file itu tersimpan sendiri-sendiri dan tidak sinkron otomatis.
 
 Video cara pakai: https://youtu.be/taxJCsSxAPo
 
-**Beli lewat WhatsApp penjual Siswa Telatan: [+62 877-8725-5806](https://wa.me/6287787255806?text=Halo%20Siswa%20Telatan%2C%20saya%20mau%20bertanya%20soal%20DewantoroLABS.)** — tombol beli di etalase membuka WhatsApp dengan pesan terisi paket dan harga. Pembayaran diatur penjual di chat itu (belum ada checkout otomatis).
+**Beli lewat WhatsApp penjual Siswa Telatan:
+[+62 877-8725-5806](https://wa.me/6287787255806?text=Halo%20Siswa%20Telatan%2C%20saya%20mau%20bertanya%20soal%20DewantoroLABS.)**
+Tombol beli di etalase membuka WhatsApp dengan pesan yang sudah terisi
+paket dan harga. Pembayaran diatur penjual di percakapan itu. Pembayaran
+belum bisa dilakukan otomatis di halaman etalase.
 
-## Isi paket publish
+## Isi folder etalase
 
 | File | Isi |
 |---|---|
-| `index.html` | Etalase: isi paket, galeri contoh dokumen, paket dan harga, syarat, privasi, cara membeli, FAQ |
-| `galeri/*.png` | 6 contoh dokumen dari data contoh demo |
-| `tools-sekolah-all-in-one.html` | Demo read-only: 11 alat bisa dijelajahi dengan data contoh dan berlabel paketnya, contoh dokumen berwatermark DEMO |
+| `index.html` | Halaman etalase: isi paket, contoh dokumen, harga, cara membeli, syarat, privasi, dan tanya jawab |
+| `galeri/*.png` | 6 contoh dokumen dari data contoh di demo |
+| `tools-sekolah-all-in-one.html` | Demo gratis: 11 alat bisa dibuka untuk melihat data contoh, tiap alat diberi label paketnya, contoh dokumennya ada tulisan DEMO |
 | `README.md` | Dokumen ini |
 
-Demo gratis bersifat read-only: kesebelas alat bisa dibuka dan dijelajahi
-dengan data contoh, masing-masing berlabel paketnya (4 alat kelas Paket
-Guru, 7 alat tambahan Paket Sekolah), dan contoh dokumennya bisa
-dipratinjau berwatermark DEMO. Demo tidak bisa mengisi atau mengubah data sendiri, mengimpor file,
-mencetak bersih, atau mengunduh dokumen. Aplikasi penuh
-tidak ada di repo ini; file versi penuh dikirim penjual sesudah pembayaran
-dan dibuka dengan kode aktivasi per perangkat atas nama pembeli.
+Demo gratis hanya untuk melihat. Kesebelas alat bisa dibuka dengan data
+contoh, masing-masing diberi label paketnya: 4 alat kelas Paket Guru dan
+7 alat tambahan Paket Sekolah. Contoh dokumen bisa dilihat utuh dan ada
+tulisan DEMO di dokumennya. Di demo, Anda tidak bisa mengisi atau mengubah
+data sendiri, memasukkan file data, mencetak tanpa tulisan DEMO, atau
+mengunduh dokumen.
+
+Aplikasi yang sudah dibeli tidak ada di folder ini. Penjual mengirim file
+aplikasi sesudah pembayaran. Tiap perangkat diaktifkan dengan kode
+aktivasi atas nama pembeli.
 
 ## Paket
 
-Paket dibedakan menurut pekerjaan, bukan jumlah komputer. Pekerjaan kelas
-sendiri (perangkat pembelajaran, absensi kelas, wali kelas, tabungan
-kelas) masuk Paket Guru. Pekerjaan atas nama sekolah (TU, bendahara Dana
-BOS, sarpras, waka kurikulum, kepala sekolah, perpustakaan, laboratorium,
-termasuk guru yang merangkap jabatan itu) masuk Paket Sekolah, berapa pun
+Pilih paket menurut pekerjaannya, bukan menurut jumlah komputer.
+Pekerjaan kelas sendiri, yaitu Perangkat Pembelajaran, Absensi, Wali
+Kelas, dan Tabungan Siswa, masuk Paket Guru. Pekerjaan atas nama sekolah,
+yaitu tata usaha, bendahara Dana BOS, sarpras, waka kurikulum, kepala
+sekolah, perpustakaan, dan laboratorium, masuk Paket Sekolah. Guru yang
+merangkap jabatan sekolah itu juga memakai Paket Sekolah, berapa pun
 komputernya.
 
-- **Demo Gratis Rp0**: jelajahi 11 alat dengan data contoh (read-only,
-  berlabel paket) dan tonton video.
-- **Paket Guru Rp300.000** sekali bayar (coret Rp450.000; promo 20 pembeli
-  pertama atau sampai 31 Januari 2027, mana yang lebih dulu, sesudah itu
-  Rp450.000): 4 alat kelas, yaitu Perangkat Pembelajaran, Absensi, Wali
-  Kelas, dan Tabungan Siswa, dalam aplikasi Windows (.exe) utama plus file
-  HTML cadangan, 2 perangkat terdaftar atas nama guru, pembaruan kecil 12
-  bulan, bantuan aktivasi 30 hari. Data 2 perangkat terpisah, tidak sinkron
-  otomatis.
-- **Paket Sekolah Rp600.000** sekali bayar: 11 alat, yaitu 4 alat kelas
-  Paket Guru ditambah Administrasi TU, Laporan Dana BOS/SPJ, Sarpras, Waka
-  Kurikulum, Kepala Sekolah, Perpustakaan, dan Laboratorium, 5 perangkat
-  terdaftar di satu sekolah, lisensi atas nama sekolah, onboarding 30
-  menit. 5 perangkat = 5 lisensi terdaftar, bukan data bersama: data tiap
-  perangkat tersimpan sendiri-sendiri, tidak sinkron otomatis antar
-  komputer. Daftar Bukti Kerja Kepsek (dasar) sudah ada di alat Kepala
-  Sekolah paket ini.
-- **Paket Akreditasi**: semua isi Paket Sekolah ditambah modul
-  akreditasi. Daftar minat saja tanpa kewajiban dan tanpa harga
-  mengikat. Modulnya versi uji terbatas, belum dijual dan tidak
-  dihitung sebagai alat sekarang. Harga diumumkan sesudah validasi.
+- **Demo gratis:** buka 11 alat untuk melihat data contoh dan tonton video
+  cara pakai. Tiap alat di demo diberi label paketnya.
+- **Paket Guru Rp300.000 sekali bayar.** Harga promo ini untuk 20 pembeli
+  pertama atau sampai 31 Januari 2027, mana yang lebih dulu. Sesudah
+  promo, harga Paket Guru Rp450.000. Isinya 4 alat kelas: Perangkat
+  Pembelajaran, Absensi, Wali Kelas, dan Tabungan Siswa. Lisensinya atas
+  nama guru pembeli, untuk 2 perangkat terdaftar. Perbaikan dan pembaruan
+  kecil gratis selama 12 bulan. Bantuan aktivasi berlaku 30 hari. Data di
+  2 perangkat itu tersimpan sendiri-sendiri dan tidak sinkron otomatis.
+- **Paket Sekolah Rp600.000 sekali bayar.** Isinya 11 alat: 4 alat kelas
+  Paket Guru ditambah Administrasi TU, Dana BOS (SPJ), Sarpras, Waka
+  Kurikulum, Kepala Sekolah, Perpustakaan, dan Laboratorium. Lisensinya
+  atas nama satu sekolah, untuk 5 perangkat terdaftar. Penjual menemani
+  pembeli mulai memakai aplikasi selama 30 menit. Boleh aktif di 5
+  perangkat terdaftar tidak berarti datanya sama: data tiap perangkat
+  tersimpan sendiri-sendiri dan tidak sinkron otomatis ke perangkat lain.
+  Daftar Bukti Kerja Kepsek (dasar) sudah ada di alat Kepala Sekolah pada
+  paket ini. Daftar itu bukan modul akreditasi.
+- **Paket Akreditasi belum dijual.** Paket Akreditasi berisi semua isi
+  Paket Sekolah ditambah modul akreditasi. Modul akreditasi belum jadi,
+  jadi modul itu tidak dihitung sebagai alat yang diterima sekarang. Anda
+  baru bisa daftar minat, tanpa kewajiban membeli dan tanpa harga yang
+  mengikat. Isi modul dan harganya diumumkan sesudah modulnya siap.
 
 ## Syarat penting
 
-- Perangkat terdaftar bukan berarti data tersambung. Paket Guru 2 perangkat
-  dan Paket Sekolah 5 perangkat menyimpan data sendiri-sendiri, tidak sinkron
-  otomatis; pindah data memakai file cadangan. Aplikasi desktop menyimpan data
-  di folder aplikasi, file HTML cadangan di browser, dan data keduanya tidak
-  otomatis sama — pakai satu format saja di tiap perangkat.
-- Naik paket dihitung dari yang sudah dibayar: beli Guru promo Rp300.000 naik
-  ke Sekolah tambah Rp300.000; beli Guru normal Rp450.000 naik tambah
-  Rp150.000. Total tidak pernah lebih dari harga Sekolah Rp600.000. Kredit
-  naik paket hanya dari satu lisensi Guru; beberapa lisensi Guru tidak bisa
-  digabung menjadi satu kredit. Untuk modul akreditasi yang belum jadi,
-  belum ada harga naik paket yang dikunci.
-- Sekali bayar untuk versi yang dibeli. Ganti perangkat gratis 1 kali
-  dalam 12 bulan dengan bukti pembelian.
-- Garansi kompatibilitas 7 hari sejak file diterima: uang kembali bila
-  aplikasi tidak bisa dibuka, aktivasi gagal, atau fungsi inti tidak jalan
-  di perangkat pembeli dan penjual tidak bisa memperbaikinya. Bukan untuk
-  berubah pikiran sesudah aplikasi aktif dan dipakai.
-- Data ada di perangkat pembeli, tidak dikirim ke server penjual. Unduh
-  file cadangan berkala.
-- Alat bantu administrasi, bukan pengganti Dapodik, e-Rapor, ARKAS, atau SLiMS.
-- Enkripsi hanya melindungi lisensi tersimpan dan cadangan terkunci kata
-  sandi, bukan seluruh data yang sedang dipakai di aplikasi.
-  Format dokumen mengikuti praktik umum administrasi sekolah dan dapat
-  disesuaikan.
-- Jangan beli memakai Dana BOSP. Juknis BOSP melarang pembelian perangkat
-  lunak pelaporan dan pendataan dari dana itu.
+- Boleh aktif di beberapa perangkat terdaftar tidak berarti datanya
+  tersambung. Paket Guru boleh aktif di 2 perangkat terdaftar dan Paket
+  Sekolah di 5 perangkat terdaftar. Data tiap perangkat tersimpan
+  sendiri-sendiri dan tidak sinkron otomatis. Data dipindah memakai file
+  cadangan. Memulihkan file cadangan mengganti seluruh data di perangkat
+  tujuan, bukan menggabungkan dua data.
+- Aplikasi Windows (.exe) menyimpan data di folder aplikasi. Versi
+  browser (HTML) menyimpan data di browser. Data keduanya tidak otomatis
+  sama. Pakai satu saja di tiap perangkat. Mengaktifkan keduanya di
+  komputer yang sama memakai dua jatah perangkat terdaftar.
+- Naik paket dihitung dari yang sudah dibayar. Beli Paket Guru saat promo
+  Rp300.000, naik ke Paket Sekolah tambah Rp300.000. Beli Paket Guru
+  dengan harga normal Rp450.000, naik tambah Rp150.000. Totalnya tidak
+  lebih dari harga Paket Sekolah, Rp600.000. Yang dihitung hanya
+  pembayaran untuk satu Paket Guru. Pembayaran beberapa Paket Guru tidak
+  bisa digabung untuk naik paket. Harga naik ke Paket Akreditasi belum
+  ditentukan karena modul akreditasi belum jadi.
+- Bayar sekali untuk aplikasi yang dibeli. Perbaikan dan pembaruan kecil
+  gratis selama 12 bulan sejak aktivasi pertama. Sesudah 12 bulan,
+  pembaruan kecil gratis itu berhenti. Ganti perangkat gratis 1 kali
+  dalam 12 bulan, dengan bukti pembelian.
+- Garansi 7 hari bila aplikasi tidak bisa dipakai. Uang kembali bila,
+  dalam 7 hari sejak file diterima, aplikasi tidak bisa dibuka, aktivasi
+  gagal, atau pekerjaan utama aplikasi tidak jalan di perangkat pembeli
+  dan penjual tidak bisa memperbaikinya. Garansi ini tidak berlaku bila
+  pembeli berubah pikiran sesudah aplikasi aktif dan dipakai.
+- Data ada di perangkat pembeli dan tidak dikirim ke penjual. Unduh file
+  cadangan secara berkala dan simpan di tempat lain.
+- File cadangan terkunci kata sandi hanya bisa dibuka dengan kata sandi
+  itu. Data yang sedang dibuka di aplikasi tidak terkunci seperti file
+  cadangan itu, jadi kunci perangkat Anda.
+- Format dokumen belum tentu sama dengan format yang diminta dinas atau
+  yayasan pembeli. Periksa contoh dokumen dan bandingkan dengan format
+  yang diminta sebelum mencetak untuk keperluan resmi.
+- DewantoroLABS adalah alat bantu administrasi di sekolah. Aplikasi ini
+  tidak menggantikan Dapodik, e-Rapor, ARKAS, atau SLiMS.
+- Jangan membeli aplikasi ini memakai Dana BOSP. Petunjuk teknis BOSP
+  melarang Dana BOSP dipakai membeli perangkat lunak pelaporan dan
+  pendataan.
