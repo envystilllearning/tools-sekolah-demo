@@ -302,7 +302,7 @@ summary{cursor:pointer}
  <section class="view sembunyi" id="view-aktivasi"><div class="wrap">
   <h2 class="judul">Aktivasi lisensi</h2>
   <p class="sub">Pilih paket dari <b>pekerjaan</b> Anda: guru/wali kelas cukup <b>Paket Guru</b> (4 alat kelas: Perangkat Pembelajaran, Absensi, Wali Kelas, Tabungan Siswa; 2 perangkat terdaftar). Pekerjaan TU, bendahara, kepala sekolah, waka, perpustakaan, laboratorium, sarpras — atau merangkap jabatan itu — perlu <b>Paket Sekolah</b> (11 alat; 5 perangkat terdaftar). Aktivasi sekali per perangkat dengan kode dari penjual, sesudah itu aplikasi jalan offline penuh dan nama lisensi tampil di kepala aplikasi. Data tiap perangkat tersimpan sendiri-sendiri dan tidak sinkron otomatis antar komputer; pindah data lewat file cadangan.</p>
-  <div class="note">Pembeli menerima <b>aplikasi desktop Windows (.exe)</b> sebagai format utama, plus <b>file HTML sebagai cadangan</b>. Aplikasi desktop menyimpan data di folder aplikasi; file HTML menyimpan datanya sendiri. Data keduanya tidak otomatis sama, jadi pakai satu format saja di tiap perangkat. Naik paket dihitung dari yang sudah dibayar: beli Paket Guru promo Rp300.000 naik ke Paket Sekolah tambah Rp300.000; beli harga normal Rp450.000 naik tambah Rp150.000; total tidak pernah lebih dari Rp600.000. Kredit upgrade dihitung dari satu lisensi yang sudah dibayar dan tidak bisa ditumpuk dari beberapa lisensi Guru. Sekolah + Akreditasi belum bisa dibeli — daftar minat saja lewat penjual.</div>
+  <div class="note">Pembeli menerima <b>aplikasi desktop Windows (.exe)</b> sebagai format utama, plus <b>file HTML sebagai cadangan</b>. Aplikasi desktop menyimpan data di folder aplikasi; file HTML menyimpan datanya sendiri. Data keduanya tidak otomatis sama, jadi pakai satu format saja di tiap perangkat. Naik paket dihitung dari yang sudah dibayar: beli Paket Guru promo Rp300.000 naik ke Paket Sekolah tambah Rp300.000; beli harga normal Rp450.000 naik tambah Rp150.000; total tidak pernah lebih dari Rp600.000. Kredit upgrade dihitung dari satu lisensi yang sudah dibayar dan tidak bisa ditumpuk dari beberapa lisensi Guru. Paket Akreditasi, yaitu semua isi Paket Sekolah ditambah modul akreditasi, belum bisa dibeli. Daftar minat saja lewat penjual.</div>
   <section class="blok">
    <p class="harga">Harga promo <b>Rp300.000</b> untuk 20 pembeli pertama atau sampai 31 Januari 2027.</p>
    <p id="aktivasiStatus"></p>
@@ -567,7 +567,7 @@ if(typeof module!=="undefined"&&module.exports)module.exports=Imp;
  *   di contoh dokumen pada build demo (overlay build-all-in-one.py).
  *   Aktif: nama lisensi tampil kecil di pojok (penangkal berbagi file).
  * - Paket di payload: 'guru' maks 2 perangkat, 'sekolah' maks 5,
- *   'akreditasi' (Sekolah + Akreditasi) maks 5. Kode lama tanpa field
+ *   'akreditasi' (Paket Akreditasi: 11 alat Paket Sekolah + modul akreditasi) maks 5. Kode lama tanpa field
  *   paket tetap diterima sebagai Paket Guru (migrasi: tidak ada kode
  *   lama yang tiba-tiba ditolak). Paket tidak dikenal ditolak.
  * - Field opsional cakupan:'semua' = grandfather janji lama: membuka
@@ -630,7 +630,7 @@ if(typeof module!=="undefined"&&module.exports)module.exports=Imp;
   var AMBANG_BEDA_SINYAL = 3; // dari 6 sinyal: >=3 beda = perangkat lain
   var PAKET = { guru: { label: 'Paket Guru', maks: 2 },
                 sekolah: { label: 'Paket Sekolah', maks: 5 },
-                akreditasi: { label: 'Paket Sekolah + Akreditasi', maks: 5 } };
+                akreditasi: { label: 'Paket Akreditasi', maks: 5 } };
 
   // --- penyimpanan (localStorage bisa gagal di mode privat; fallback memori) ---
   var memori = {};
@@ -1690,7 +1690,7 @@ function labelPaketAlat(slug){
   return paketAlat(slug)==="guru"?"Paket Guru":"Paket Sekolah";
 }
 function namaPaketLisensi(){
-  if(gatePaket==="akreditasi")return "Paket Sekolah + Akreditasi";
+  if(gatePaket==="akreditasi")return "Paket Akreditasi";
   if(gatePaket==="sekolah")return "Paket Sekolah";
   return "Paket Guru";
 }
@@ -1881,7 +1881,7 @@ function akrPerhatianBeranda(){
     tombol:"Lihat Kesiapan Akreditasi",href:"#/akreditasi"};
 }
 function akrWaMinat(){
-  var teks="Halo Siswa Telatan, saya berminat pada modul Akreditasi "+
+  var teks="Halo Siswa Telatan, saya berminat pada Paket Akreditasi "+
     "DewantoroLABS (versi uji, belum dijual). Mohon kabari saya saat "+
     "modulnya siap dan harganya diumumkan. Nama sekolah: ...";
   return "https://wa.me/6287787255806?text="+encodeURIComponent(teks);
@@ -2561,7 +2561,7 @@ function terapkanGate(){
   var subMerek=document.querySelector(".merek-sub");
   if(gateAktif){
     var cakupan=gatePaket==="guru"?"Paket Guru, 4 alat kelas":
-      gatePaket==="akreditasi"?"Paket Sekolah + Akreditasi, 11 alat":
+      gatePaket==="akreditasi"?"Paket Akreditasi, 11 alat Paket Sekolah ditambah modul akreditasi":
       "Paket Sekolah, 11 alat";
     if(subMerek)subMerek.textContent=cakupan;
     document.title="DewantoroLABS — "+cakupan;
@@ -4539,7 +4539,7 @@ function teksBantuanAktivasi(){
      membaca profil/master/tool sama sekali. */
   var st=window.ToolsSekolahGate?ToolsSekolahGate.status():{};
   var id=st.instalasi||"-";
-  var paket=st.aktif?((st.paket==="akreditasi"?"Paket Sekolah + Akreditasi":st.paket==="sekolah"?"Paket Sekolah":"Paket Guru")+
+  var paket=st.aktif?((st.paket==="akreditasi"?"Paket Akreditasi":st.paket==="sekolah"?"Paket Sekolah":"Paket Guru")+
     " (maks "+(st.maksPerangkat||2)+" perangkat"+(st.cakupan==="semua"?", cakupan semua 11 alat":"")+")"):"belum aktif, paket belum terbaca";
   var sebab=errorAktivasiTerakhir||st.peringatan||"(belum ada, aktivasi belum dicoba)";
   return "Halo, saya butuh bantuan aktivasi DewantoroLABS.\n"+
@@ -4577,7 +4577,7 @@ $("btnAktifkan").addEventListener("click",function(){
   ToolsSekolahGate.aktifkan($("kodeAktivasi").value).then(function(data){
     errorAktivasiTerakhir="";
     pesan.textContent=data.peringatanPenyimpanan||("Aktivasi berhasil. Lisensi: "+data.nama+" ("+
-      (data.paket==="akreditasi"?"Paket Sekolah + Akreditasi":data.paket==="sekolah"?"Paket Sekolah":"Paket Guru")+
+      (data.paket==="akreditasi"?"Paket Akreditasi":data.paket==="sekolah"?"Paket Sekolah":"Paket Guru")+
       (data.cakupan==="semua"?", cakupan semua 11 alat":"")+
       "). Cakupan alat sesuai paket Anda.");
     pesan.className=data.peringatanPenyimpanan?"pesan err":"pesan ok";
@@ -5432,7 +5432,7 @@ function kunciShell(){
     "<p class=\"sub\">Ini demo gratis dengan data contoh. Tidak ada kode yang perlu dimasukkan di sini.</p>"+
     "<section class=\"blok\"><p>Status: <b>MODE GRATIS</b> — hanya lihat data contoh.</p>"+
     "<ol class=\"alur\">"+
-    "<li><b>Pilih paket dari pekerjaan Anda.</b> <b>Guru/wali kelas: Paket Guru</b> Rp300.000 promo, sekali bayar, 4 alat kelas (Perangkat Pembelajaran, Absensi, Wali Kelas, Tabungan Siswa) di 2 perangkat, lisensi atas nama Anda, belajar mandiri lewat panduan dan video. <b>TU, bendahara, kepala sekolah, waka, perpustakaan, laboratorium, sarpras — atau merangkap jabatan itu: Paket Sekolah</b> Rp600.000, sekali bayar, 11 alat di 5 perangkat, lisensi atas nama sekolah, ditemani onboarding 30 menit. Di demo ini 11 alat tampil hanya untuk melihat, berlabel paketnya, supaya Anda bisa melihat isi tiap paket sebelum membeli. Data tiap komputer tersimpan sendiri-sendiri dan tidak sinkron otomatis; pindah data lewat file cadangan. Masih ragu? Mulai Paket Guru, naik nanti cukup tambah selisih dari yang sudah dibayar untuk lisensi itu, total tidak pernah lebih dari Rp600.000; kredit upgrade satu lisensi tidak bisa ditumpuk dari beberapa lisensi Guru. Modul Akreditasi versi uji belum dijual, jadi Sekolah + Akreditasi belum bisa dibeli — daftar minat saja lewat penjual.</li>"+
+    "<li><b>Pilih paket dari pekerjaan Anda.</b> <b>Guru/wali kelas: Paket Guru</b> Rp300.000 promo, sekali bayar, 4 alat kelas (Perangkat Pembelajaran, Absensi, Wali Kelas, Tabungan Siswa) di 2 perangkat, lisensi atas nama Anda, belajar mandiri lewat panduan dan video. <b>TU, bendahara, kepala sekolah, waka, perpustakaan, laboratorium, sarpras — atau merangkap jabatan itu: Paket Sekolah</b> Rp600.000, sekali bayar, 11 alat di 5 perangkat, lisensi atas nama sekolah, ditemani onboarding 30 menit. Di demo ini 11 alat tampil hanya untuk melihat, berlabel paketnya, supaya Anda bisa melihat isi tiap paket sebelum membeli. Data tiap komputer tersimpan sendiri-sendiri dan tidak sinkron otomatis; pindah data lewat file cadangan. Masih ragu? Mulai Paket Guru, naik nanti cukup tambah selisih dari yang sudah dibayar untuk lisensi itu, total tidak pernah lebih dari Rp600.000; kredit upgrade satu lisensi tidak bisa ditumpuk dari beberapa lisensi Guru. Modul Akreditasi versi uji belum dijual, jadi Paket Akreditasi, yaitu semua isi Paket Sekolah ditambah modul akreditasi, belum bisa dibeli. Daftar minat saja lewat penjual.</li>"+
     "<li><b>Hubungi penjual Siswa Telatan</b> lewat WhatsApp +62 877-8725-5806 dengan tombol di bawah (pesan sudah terisi paket dan harga), lalu bayar sesuai petunjuk penjual di chat itu.</li>"+
     "<li><b>Terima aplikasi versi berbayar:</b> installer Windows (.exe) sebagai format utama, file HTML sebagai cadangan, plus panduan aktivasi dan panduan mulai 15 menit. Aplikasi desktop menyimpan data di folder aplikasi; file HTML menyimpan datanya sendiri. Data keduanya tidak otomatis sama, jadi pakai satu format saja di tiap perangkat.</li>"+
     "<li><b>Aktifkan di aplikasi itu:</b> salin ID instalasi yang tampil di sana, kirim ke penjual, tempel kode balasannya. ID dan kode dari demo ini tidak dipakai.</li></ol>"+

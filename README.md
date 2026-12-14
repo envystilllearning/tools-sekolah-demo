@@ -57,10 +57,10 @@ komputernya.
   perangkat tersimpan sendiri-sendiri, tidak sinkron otomatis antar
   komputer. Daftar Bukti Kerja Kepsek (dasar) sudah ada di alat Kepala
   Sekolah paket ini.
-- **Sekolah + Akreditasi**: daftar minat saja tanpa kewajiban dan tanpa
-  harga mengikat. Modul akreditasi versi uji terbatas belum dijual dan
-  tidak dihitung sebagai alat sekarang. Harga dan isi modul diumumkan
-  sesudah validasi.
+- **Paket Akreditasi**: semua isi Paket Sekolah ditambah modul
+  akreditasi. Daftar minat saja tanpa kewajiban dan tanpa harga
+  mengikat. Modulnya versi uji terbatas, belum dijual dan tidak
+  dihitung sebagai alat sekarang. Harga diumumkan sesudah validasi.
 
 ## Syarat penting
 
