@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>DewantoroLABS: Aplikasi Administrasi Sekolah untuk Windows</title>
-<meta name="theme-color" content="#1c2430">
+<meta name="theme-color" content="#04513a">
 <meta property="og:title" content="DewantoroLABS: aplikasi administrasi sekolah untuk Windows, tanpa internet">
 <meta property="og:description" content="Paket Guru berisi 4 alat kelas, promo Rp300.000 sekali bayar. Paket Sekolah berisi 11 alat, termasuk Administrasi TU dan Dana BOS (SPJ), Rp600.000 sekali bayar. Demo gratis memakai data contoh.">
 <meta property="og:type" content="website">
@@ -10,7 +10,7 @@
 <meta name="description" content="DewantoroLABS adalah Aplikasi Windows (.exe) untuk administrasi sekolah tanpa internet, ditambah Versi browser (HTML) sebagai cadangan. Paket Guru berisi 4 alat kelas, promo Rp300.000. Paket Sekolah berisi 11 alat, Rp600.000. Demo gratis memakai data contoh.">
 <style>
 *{box-sizing:border-box}
-:root{--kertas:#f7f4ec;--kartu:#fffdf8;--tinta:#1c2430;--tinta-2:#55606e;--garis:#ddd5c2;--garis-kuat:#b9ae94;--fokus:#b45309;--aksen:#9a3412;--aksen-gelap:#7c2d12}
+:root{--kertas:#eef3f0;--kartu:#ffffff;--tinta:#04513a;--tinta-2:#4a5a52;--garis:#dce6e0;--garis-kuat:#bcd8cc;--fokus:#067a5b;--aksen:#067a5b;--aksen-gelap:#05573f}
 html{scroll-behavior:smooth}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 .lewati{position:absolute;left:-9999px;top:0;background:var(--kartu);color:var(--tinta);padding:12px 16px;z-index:30}
@@ -20,11 +20,11 @@ body{margin:0;background:var(--kertas);color:var(--tinta);font:15.5px/1.6 -apple
 a{color:var(--aksen)}
 :focus-visible{outline:3px solid var(--fokus);outline-offset:2px}
 /* bar atas */
-.bar{position:sticky;top:0;z-index:20;background:rgba(247,244,236,.96);border-bottom:1px solid var(--garis)}
+.bar{position:sticky;top:0;z-index:20;background:rgba(238,243,240,.96);border-bottom:1px solid var(--garis)}
 .bar .in{display:flex;align-items:center;gap:18px;min-height:56px}
-.merek{font-family:Georgia,"Times New Roman",serif;font-weight:700;font-size:17px;color:var(--tinta);text-decoration:none;margin-right:auto;white-space:nowrap;display:inline-flex;align-items:center;gap:9px}
+.merek{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-weight:700;font-size:17px;color:var(--tinta);text-decoration:none;margin-right:auto;white-space:nowrap;display:inline-flex;align-items:center;gap:9px}
 /* Logo Split Keyboard DewantoroLABS: SVG inline, warna ikut tema. */
-:root{--logo-ink:#263B35;--logo-aksen:#B65D40;--logo-latar:#F2EBDD}
+:root{--logo-ink:#04513a;--logo-aksen:#c2510a;--logo-latar:#ffffff}
 .logo-slot{flex:0 0 48px;width:48px;height:31px;display:inline-flex}
 .logo-slot svg{display:block;width:100%;height:100%}
 .bar nav{display:flex;gap:16px}
@@ -43,20 +43,19 @@ a{color:var(--aksen)}
 .bar .menu-btn .panah{display:inline-block}
 .bar .menu-btn[aria-expanded="true"] .panah{transform:rotate(180deg)}
 @media(prefers-reduced-motion:no-preference){.bar .menu-btn .panah{transition:transform .18s ease}}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;background:var(--aksen);color:#fffdf8;text-decoration:none;font-weight:700;padding:11px 22px;border-radius:8px;border:1.5px solid var(--aksen)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;background:var(--aksen);color:#ffffff;text-decoration:none;font-weight:700;padding:11px 22px;border-radius:8px;border:1.5px solid var(--aksen)}
 .btn:hover{background:var(--aksen-gelap)}
 .btn.kecil{min-height:44px;padding:7px 16px;font-size:14px}
 .btn.alt{background:transparent;color:var(--aksen)}
-.btn.alt:hover{background:#f3e9dc}
+.btn.alt:hover{background:#dff0e8}
 /* hero: kertas register bergaris */
-header{background:#1c2430;color:#f3efe3;border-bottom:4px solid var(--aksen);
- background-image:repeating-linear-gradient(transparent,transparent 31px,rgba(243,239,227,.055) 32px)}
+header{background:#04513a;color:#eef6f2;border-bottom:4px solid var(--aksen);}
 .hero{display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:center;padding:52px 0 46px}
-h1{font-family:Georgia,"Times New Roman",serif;font-weight:600;font-size:clamp(30px,4.6vw,44px);line-height:1.15;margin:0 0 14px}
-.hero .janji{margin:0 0 22px;color:#d8d2bf;font-size:16.5px;max-width:52ch}
+h1{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-weight:600;font-size:clamp(30px,4.6vw,44px);line-height:1.15;margin:0 0 14px}
+.hero .janji{margin:0 0 22px;color:#d9f2e6;font-size:16.5px;max-width:52ch}
 .hero .aksi{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 12px}
-.hero .btn.alt{color:#f3efe3;border-color:#8a8271}
-.hero .btn.alt:hover{background:rgba(243,239,227,.08)}
+.hero .btn.alt{color:#eef6f2;border-color:#8aa79a}
+.hero .btn.alt:hover{background:rgba(238,246,242,.08)}
 .bukti{margin:0;background:var(--kartu);border-radius:6px;padding:10px 10px 4px;box-shadow:0 18px 40px rgba(0,0,0,.35);}
 .bukti img{display:block;width:100%;height:300px;object-fit:cover;object-position:top;border:1px solid var(--garis)}
 .bukti figcaption{color:var(--tinta-2);font-size:13px;padding:8px 4px 6px}
@@ -73,14 +72,14 @@ footer a{display:inline-flex;align-items:center;min-height:44px}
 /* isi */
 main{padding:8px 0 10px}
 section{padding:34px 0 6px;scroll-margin-top:64px}
-h2{font-family:Georgia,"Times New Roman",serif;font-weight:600;font-size:26px;margin:0 0 6px}
+h2{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-weight:600;font-size:26px;margin:0 0 6px}
 .sub{color:var(--tinta-2);max-width:72ch;margin:0 0 18px}
 details.grup,details.faq{background:var(--kartu);border:1px solid var(--garis);border-radius:10px;padding:4px 20px;margin:0 0 10px}
 summary{cursor:pointer;font-weight:700;min-height:48px;display:flex;align-items:center;gap:10px;list-style:none}
 summary::-webkit-details-marker{display:none}
 summary::after{content:"+";margin-left:auto;font-size:20px;color:var(--aksen);font-weight:400}
 details[open ] summary::after{content:"–"}
-summary .peran{font-family:Georgia,serif;font-size:17px}
+summary .peran{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:17px}
 summary .ringkas{color:var(--tinta-2);font-weight:400;font-size:14px}
 details.grup ul{margin:0 0 16px;padding:0;list-style:none}
 details.grup li{padding:9px 0;border-top:1px dashed var(--garis);font-size:14.5px;color:var(--tinta-2)}
@@ -93,9 +92,9 @@ details.faq p{color:var(--tinta-2);margin:0 0 16px;max-width:72ch}
 .galeri figcaption b{color:var(--tinta)}
 .paket{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;align-items:stretch}
 .paket article{background:var(--kartu);border:1px solid var(--garis);border-radius:12px;padding:20px;display:flex;flex-direction:column;min-width:0}
-.paket article.utama{border:2px solid var(--aksen);box-shadow:0 10px 28px rgba(154,52,18,.14)}
-.lencana{align-self:flex-start;background:var(--aksen);color:#fffdf8;font-size:12px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;padding:3px 10px;border-radius:999px;margin:0 0 10px}
-.paket h3{font-family:Georgia,serif;font-weight:600;font-size:19px;margin:0 0 2px}
+.paket article.utama{border:2px solid var(--aksen);box-shadow:0 10px 28px rgba(0,0,0,.14)}
+.lencana{align-self:flex-start;background:var(--aksen);color:#ffffff;font-size:12px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;padding:3px 10px;border-radius:999px;margin:0 0 10px}
+.paket h3{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-weight:600;font-size:19px;margin:0 0 2px}
 .paket .untuk{color:var(--tinta-2);font-size:13.5px;margin:0 0 12px}
 .harga{margin:0 0 4px}
 .harga b{display:block;font-size:27px;line-height:1.15;color:var(--aksen)}
@@ -107,7 +106,7 @@ details.faq p{color:var(--tinta-2);margin:0 0 16px;max-width:72ch}
 .paket .catatan{margin:auto 0 0;font-size:13px;color:var(--tinta-2)}
 .langkah{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:0;padding:0;list-style:none;counter-reset:langkah}
 .langkah li{background:var(--kartu);border:1px solid var(--garis);border-radius:10px;padding:16px;font-size:14px;color:var(--tinta-2)}
-.langkah li::before{counter-increment:langkah;content:counter(langkah);display:flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:50%;background:#1c2430;color:#f7f4ec;font-weight:700;margin-bottom:10px}
+.langkah li::before{counter-increment:langkah;content:counter(langkah);display:flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:50%;background:#04513a;color:#eef3f0;font-weight:700;margin-bottom:10px}
 .langkah b{display:block;color:var(--tinta);margin-bottom:2px}
 .kotak{background:var(--kartu);border:1px solid var(--garis);border-radius:10px;padding:8px 22px}
 .kotak li{margin:10px 0}
@@ -129,9 +128,9 @@ h1{text-wrap:balance}
    dibuang, satu baris fakta, dokumen Guru besar terbaca di kanan.
    Satu tombol utama demo, video sekunder: rule/one-primary-action.
    Bukti sebelum syarat/harga: rule/value-before-interruption. */
-header{background-image:none;border-bottom:3px solid var(--aksen)}
+header{background-image:none;border-bottom:1px solid var(--line)}
 .hero{grid-template-columns:1fr 1.04fr;padding:52px 0 48px;gap:36px}
-.fakta-baris{margin:0;color:#cfc8ae;font-size:14.5px;max-width:48ch}
+.fakta-baris{margin:0;color:#d9f2e6;font-size:14.5px;max-width:48ch}
 .bukti{border-radius:8px;padding:12px;box-shadow:0 16px 36px rgba(0,0,0,.32)}
 .bukti button,.galeri button{display:block;width:100%;padding:0;border:0;background:#fff;cursor:zoom-in}
 .bukti button{overflow:hidden}
@@ -157,16 +156,16 @@ details.grup,details.faq,.kotak,.langkah li{border-radius:8px}
 .lencana{border-radius:4px;letter-spacing:.03em}
 .spek{display:grid;grid-template-columns:1fr 1fr;gap:16px}
 .spek .kotak{padding:18px 22px}
-.spek h3{font-family:Georgia,serif;font-weight:600;font-size:19px;margin:0 0 8px}
+.spek h3{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-weight:600;font-size:19px;margin:0 0 8px}
 .spek ul{margin:0;padding-left:20px;color:var(--tinta-2)}
 .spek li{margin:6px 0}
 dialog.pratinjau{border:1px solid var(--garis-kuat);border-radius:10px;padding:0;max-width:min(1100px,96vw);width:1100px;max-height:94vh;background:var(--kartu);color:var(--tinta)}
 dialog.pratinjau::backdrop{background:rgba(20,24,32,.62)}
 .pratinjau-kepala{display:flex;align-items:center;gap:14px;padding:14px 18px;border-bottom:1px solid var(--garis)}
-.pratinjau-kepala b{font-family:Georgia,serif;font-size:18px}
+.pratinjau-kepala b{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:18px}
 .pratinjau-kepala span{color:var(--tinta-2);font-size:13.5px}
 .pratinjau-kepala button{margin-left:auto;min-height:44px;padding:8px 16px;border:1px solid var(--garis-kuat);border-radius:6px;background:var(--kartu);color:var(--tinta);font:inherit;font-weight:700;cursor:pointer}
-.pratinjau-isi{overflow:auto;max-height:calc(94vh - 74px);background:#e9e2d0;padding:16px}
+.pratinjau-isi{overflow:auto;max-height:calc(94vh - 74px);background:#dce6e0;padding:16px}
 .pratinjau-isi img{display:block;width:100%;height:auto;background:#fff;box-shadow:0 8px 28px rgba(0,0,0,.22)}
 @media(max-width:760px){
  .bar .btn{white-space:nowrap;padding:7px 10px;font-size:13px}
@@ -214,7 +213,7 @@ dialog.pratinjau::backdrop{background:rgba(20,24,32,.62)}
 .adegan-pilih{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
 .adegan-pilih button{min-height:48px;padding:10px 16px;border:1.5px solid var(--garis-kuat);border-radius:6px;background:var(--kartu);color:var(--tinta-2);font:inherit;font-size:15px;font-weight:600;cursor:pointer}
 .adegan-pilih button:hover{color:var(--tinta);border-color:var(--aksen)}
-.adegan-pilih button[aria-selected="true"]{color:var(--tinta);font-weight:800;border:2px solid var(--aksen);background:#f3e9dc;padding:9px 15px}
+.adegan-pilih button[aria-selected="true"]{color:var(--tinta);font-weight:800;border:2px solid var(--aksen);background:#dff0e8;padding:9px 15px}
 .adegan-panel{background:var(--kartu);border:1px solid var(--garis);border-radius:8px;padding:20px 22px}
 .adegan-panel .label-paket{margin:0 0 12px;font-size:13px;font-weight:800;letter-spacing:.03em;text-transform:uppercase;color:var(--aksen)}
 .adegan-panel ol{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
@@ -222,7 +221,7 @@ dialog.pratinjau::backdrop{background:rgba(20,24,32,.62)}
 .adegan-panel li b{display:block;color:var(--tinta);margin-bottom:3px}
 .adegan-panel .ke-paket{display:inline-flex;align-items:center;min-height:44px;margin-top:10px;font-weight:700}
 @media(max-width:760px){.adegan-panel ol{grid-template-columns:1fr;gap:12px}.adegan-pilih button{flex:1 1 42%}}
-@media(prefers-color-scheme:dark){.adegan-pilih button[aria-selected="true"]{background:#2a2e26}}
+@media(prefers-color-scheme:dark){.adegan-pilih button[aria-selected="true"]{background:#1d3a2d}}
 
 /* Alur pilih paket: pertanyaan penentu -> rekomendasi -> tombol beli.
    Ditambah 14 Des 2026 karena 4 kartu sejajar membuat user bingung. */
@@ -230,7 +229,7 @@ dialog.pratinjau::backdrop{background:rgba(20,24,32,.62)}
 .pilih article{background:var(--kartu);border:1px solid var(--garis);border-radius:8px;padding:22px;display:flex;flex-direction:column;min-width:0}
 .pilih article.utama{border:2px solid var(--aksen)}
 .pilih .tanya{font-size:13px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:var(--aksen);margin:0 0 6px}
-.pilih h3{font-family:Georgia,serif;font-weight:600;font-size:21px;margin:0 0 8px}
+.pilih h3{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-weight:600;font-size:21px;margin:0 0 8px}
 .pilih p{color:var(--tinta-2);margin:0 0 10px}
 .pilih .rekomendasi{color:var(--tinta);font-size:17px}
 .pilih .harga{margin:6px 0 14px}
@@ -245,15 +244,67 @@ dialog.pratinjau::backdrop{background:rgba(20,24,32,.62)}
 .ragu p b{color:var(--tinta)}
 @media(max-width:760px){.pilih{grid-template-columns:1fr}.sama ul{grid-template-columns:1fr}}
 @media(prefers-color-scheme:dark){
- :root{--kertas:#171a16;--kartu:#20241f;--tinta:#e9e4d3;--tinta-2:#b6b09c;--garis:#3a3f36;--fokus:#e8a33d;--aksen:#f0a35e;--aksen-gelap:#f7bc82}
- .bar{background:rgba(23,26,22,.96)}
- .btn{color:#171a16}.btn.alt{color:var(--aksen)}.btn.alt:hover{background:#2a2e26}
- header{background-color:#101208}.hero .btn.alt{color:#f3efe3}
- .lencana{color:#171a16}
- :root{--logo-ink:#E7D9BD;--logo-aksen:#D9825F;--logo-latar:#263B35}
- .langkah li::before{background:#e9e4d3;color:#171a16}
+ :root{--kertas:#0d1f18;--kartu:#14261e;--tinta:#eef6f2;--tinta-2:#bcd8cc;--garis:#2a4438;--fokus:#f08a3c;--aksen:#f08a3c;--aksen-gelap:#fbeadd}
+ .bar{background:rgba(13,31,24,.96)}
+ .btn{color:#0d1f18}.btn.alt{color:var(--aksen)}.btn.alt:hover{background:#1d3a2d}
+ header{background-color:#03382a}.hero .btn.alt{color:#eef6f2}
+ .lencana{color:#0d1f18}
+ :root{--logo-ink:#ffffff;--logo-aksen:#f08a3c;--logo-latar:#04513a}
+ .langkah li::before{background:#eef6f2;color:#0d1f18}
  }
+
+/* Navigasi B+A+C + gaya milenial 15 Des 2026: satu token/ikon/warna */
+:root{--green-900:#04513a;--green-800:#05573f;--green-700:#067a5b;--green-100:#dff0e8;--green-50:#eef6f2;--bg:#eef3f0;--surface:#ffffff;--ink:#16211c;--muted:#4a5a52;--line:#dce6e0;--accent:#c2510a;--cat-kelas:#067a5b;--cat-kelas-bg:#dff0e8;--cat-kantor:#1f639e;--cat-kantor-bg:#e0edf7;--cat-program:#5f45b0;--cat-program-bg:#eae5f8;--cat-barang:#a34d00;--cat-barang-bg:#fbeadd;--cat-akred:#a02c50;--cat-akred-bg:#f9e3eb;--font:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--r-md:12px;--r-lg:16px;--r-xl:22px;--r-pill:999px}
+body{font-family:var(--font)}
+h1,h2,h3{letter-spacing:-.01em}
+svg.ic{width:24px;height:24px;flex:none}
+.ubin{width:44px;height:44px;border-radius:var(--r-md);display:grid;place-items:center;flex:none}
+.t-kelas{background:var(--cat-kelas-bg);color:var(--cat-kelas)}
+.t-kantor{background:var(--cat-kantor-bg);color:var(--cat-kantor)}
+.t-program{background:var(--cat-program-bg);color:var(--cat-program)}
+.t-barang{background:var(--cat-barang-bg);color:var(--cat-barang)}
+.t-akred{background:var(--cat-akred-bg);color:var(--cat-akred)}
+.grup-label{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:700;margin:20px 0 4px}
+.grup-label i{width:9px;height:9px;border-radius:3px;flex:none}
+.grup-label span{margin-left:auto;font-weight:500;color:var(--muted);font-size:12.5px}
+.baris-alat-etalase{display:flex;gap:12px;align-items:center;border-bottom:1px solid var(--line);padding:12px 2px;min-height:64px}
+.baris-alat-etalase .tumbuh{flex:1;min-width:0}
+.baris-alat-etalase b{display:block}
+.baris-alat-etalase p{margin:1px 0 0;color:var(--muted);font-size:14.5px}
+.chip-paket{font-size:11.5px;font-weight:700;padding:4px 8px;border-radius:var(--r-pill);background:var(--green-50);color:var(--muted);white-space:nowrap}
+.chip-paket.minat{background:var(--cat-akred-bg);color:var(--cat-akred)}
+.btn{border-radius:var(--r-md)}
+.paket article,.kotak,.langkah li,details.faq,.adegan-panel,.pilih article,.sama,.ragu{border-radius:var(--r-lg)}
+header{border-bottom:1px solid var(--line)}
+@media(prefers-color-scheme:dark){:root{--muted:#bcd8cc;--ink:#eef6f2;--surface:#14261e;--bg:#0d1f18;--line:#2a4438;--green-50:#14261e;--green-100:#1d3a2d}}
 </style></head><body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<defs>
+<style>.duo{fill:currentColor;opacity:.14;stroke:none}</style>
+<symbol id="i-home" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path class="duo" d="M12 3.8 20 10.6V19a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 19v-8.4z"/><path d="m4 11 8-7.2L20 11v8a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 19z"/><path d="M9.5 20.5v-5.5h5v5.5"/></symbol>
+<symbol id="i-grid" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect class="duo" x="4" y="4" width="7" height="7" rx="2"/><rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/></symbol>
+<symbol id="i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle class="duo" cx="11" cy="11" r="7"/><circle cx="11" cy="11" r="7"/><path d="m20.5 20.5-4.6-4.6"/></symbol>
+<symbol id="i-help" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle class="duo" cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="9"/><path d="M9.6 9.4a2.5 2.5 0 1 1 2.4 2.9v1.2M12 16.8v.2"/></symbol>
+<symbol id="i-absensi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect class="duo" x="5" y="4" width="14" height="17" rx="2"/><rect x="5" y="4" width="14" height="17" rx="2"/><rect x="9" y="2.5" width="6" height="3.5" rx="1.2"/><path d="m8.2 12.2 1.6 1.6 2.8-3M8.2 17.2l1.6 1.6 2.8-3M15 11.5h1.8M15 16.5h1.8"/></symbol>
+<symbol id="i-perangkat" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path class="duo" d="M12 6c-1.8-1.6-4.4-2.2-8-2v14c3.6-.2 6.2.4 8 2 1.8-1.6 4.4-2.2 8-2V4c-3.6-.2-6.2.4-8 2z"/><path d="M12 6c-1.8-1.6-4.4-2.2-8-2v14c3.6-.2 6.2.4 8 2 1.8-1.6 4.4-2.2 8-2V4c-3.6-.2-6.2.4-8 2z"/><path d="M12 6v14"/></symbol>
+<symbol id="i-wali" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect class="duo" x="3.5" y="4.5" width="17" height="15" rx="2"/><rect x="3.5" y="4.5" width="17" height="15" rx="2"/><path d="M3.5 9.5h17M3.5 14.5h17M9.2 9.5v10M15 9.5v10"/></symbol>
+<symbol id="i-tabungan" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path class="duo" d="M5 10.5C5 7.5 8.1 5 12 5c.8 0 1.6.1 2.3.3L16 4l.4 2.2c2 .9 3.6 2.4 3.6 4.3 0 .4 0 .8-.1 1.2l1.1 1.8-1.6.7c-.5 1.6-1.7 2.9-3.4 3.7V20h-3v-1.4c-.7.1-1.3.1-2 0V20H8v-2.4C6.2 16.4 5 13.7 5 10.5z"/><path d="M16.4 6.2 16 4l-1.7 1.3M19.9 12l1.1 1.8-1.6.7"/><path d="M5 10.5C5 7.5 8.1 5 12 5c4.4 0 8 2.5 8 5.5s-3.6 5.9-8 5.9-7-2.9-7-5.9z"/><path d="M8 17.6V20h3v-1.4M13 18.6V20h3v-2.1M9.5 8.5h5M16.8 10.8v.2"/></symbol>
+<symbol id="i-tu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect class="duo" x="3" y="5.5" width="18" height="13" rx="2"/><rect x="3" y="5.5" width="18" height="13" rx="2"/><path d="m3.8 7 8.2 6 8.2-6"/></symbol>
+<symbol id="i-bos" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path class="duo" d="M6 3.5h13v17H6z"/><path d="M6 3.5h12.5v17H6a1.5 1.5 0 0 1-1.5-1.5v-14A1.5 1.5 0 0 1 6 3.5z"/><path d="M4.5 17.5A1.5 1.5 0 0 1 6 16h12.5M9.5 8h5M9.5 11.5h3.5"/><circle cx="16" cy="15.5" r="3.2"/><path d="M16 13.8v3.4M14.9 14.7c.3-.3.7-.4 1.1-.4.7 0 1.2.4 1.2.9s-.5.9-1.2.9c-.4 0-.8-.1-1.1-.4"/></symbol>
+<symbol id="i-waka" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect class="duo" x="3.5" y="5" width="17" height="15.5" rx="2"/><rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/><circle cx="12" cy="15.3" r="3.2"/><path d="M12 13.6v1.7l1.2.8"/></symbol>
+<symbol id="i-kepsek" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path class="duo" d="M4 20.5V10l8-4 8 4v10.5z"/><path d="M12 6V2.8M12 2.8l4 1.4-4 1.4"/><path d="M4 20.5V10l8-4 8 4v10.5M2.5 20.5h19"/><path d="M10 20.5v-4.5h4v4.5M7 12.5h.2M17 12.5h.2"/></symbol>
+<symbol id="i-sarpras" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path class="duo" d="m12 3.2 8 4.3v9l-8 4.3-8-4.3v-9z"/><path d="m12 3.2 8 4.3v9l-8 4.3-8-4.3v-9z"/><path d="m4 7.5 8 4.3 8-4.3M12 11.8v9M8 5.4l8 4.3"/></symbol>
+<symbol id="i-perpus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect class="duo" x="4" y="4" width="4.5" height="16" rx="1"/><rect x="4" y="4" width="4.5" height="16" rx="1"/><rect x="10" y="4" width="4.5" height="16" rx="1"/><path d="m16.6 5.2 3.9-.9 3.4 15.6-3.9.9z"/><path d="M4 8h4.5M10 8h4.5"/></symbol>
+<symbol id="i-lab" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path class="duo" d="M7.2 14.5h9.6l2.2 4a2 2 0 0 1-1.8 3H6.8A2 2 0 0 1 5 18.5z"/><path d="M9.5 3h5M10.5 3v5.4L5 18.5a2 2 0 0 0 1.8 3h10.4a2 2 0 0 0 1.8-3L13.5 8.4V3"/><path d="M7.2 14.5h9.6M10.5 17.8v.2M13.8 16.6v.2"/></symbol>
+<symbol id="i-akred" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path class="duo" d="M12 3 19 5.5v5.7c0 4.6-3 7.7-7 9.3-4-1.6-7-4.7-7-9.3V5.5z"/><path d="M12 3 19 5.5v5.7c0 4.6-3 7.7-7 9.3-4-1.6-7-4.7-7-9.3V5.5z"/><path d="m8.8 11.8 2.3 2.3 4.2-4.6"/></symbol>
+<symbol id="i-warn" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path class="duo" d="M12 4 21 20H3z"/><path d="M12 4 21 20H3z"/><path d="M12 10v4.5M12 17.3v.2"/></symbol>
+<symbol id="i-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></symbol>
+<symbol id="i-profil" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle class="duo" cx="12" cy="8" r="4"/><circle cx="12" cy="8" r="4"/><path d="M4.5 20.5c1.4-3.4 4.2-5 7.5-5s6.1 1.6 7.5 5"/></symbol>
+<symbol id="i-kunci" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle class="duo" cx="8" cy="15" r="5"/><circle cx="8" cy="15" r="5"/><path d="m11.5 11.5 8-8M16 7l3 3M13.5 9.5l2.5 2.5"/></symbol>
+<symbol id="i-privasi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect class="duo" x="5" y="10.5" width="14" height="10" rx="2"/><rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5M12 15v2"/></symbol>
+<symbol id="i-chat" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path class="duo" d="M4 5.5A1.5 1.5 0 0 1 5.5 4h13A1.5 1.5 0 0 1 20 5.5v9A1.5 1.5 0 0 1 18.5 16H9l-5 4z"/><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4h13A1.5 1.5 0 0 1 20 5.5v9A1.5 1.5 0 0 1 18.5 16H9l-5 4z"/><path d="M8.5 9.5h.2M12 9.5h.2M15.5 9.5h.2"/></symbol>
+</defs>
+</svg>
 <a class="lewati" href="#isi">Lewati ke isi</a>
 
 <div class="bar"><div class="in">
@@ -346,25 +397,7 @@ dialog.pratinjau::backdrop{background:rgba(20,24,32,.62)}
 <section id="isi">
 <h2>Isi paketnya apa saja?</h2>
 <p class="sub">Paket Guru berisi 4 alat untuk pekerjaan kelas. Paket Sekolah berisi 11 alat, yaitu 4 alat kelas itu ditambah 7 alat untuk pekerjaan sekolah. Di demo gratis, kesebelas alat bisa dibuka untuk melihat data contohnya. Tiap alat diberi label paketnya.</p>
-<details class="grup" open><summary><span class="peran">Paket Guru: 4 alat kelas</span><span class="ringkas">untuk guru dan wali kelas, juga ada di Paket Sekolah</span></summary><ul>
-<li><b>Perangkat Pembelajaran.</b> Tujuan pembelajaran, program tahunan dan semester, modul ajar, jurnal mengajar, dan analisis hasil belajar.</li>
-<li><b>Absensi.</b> Kehadiran siswa dan guru, rekap sakit, izin, dan alpa, jurnal kelas, dan surat izin.</li>
-<li><b>Wali Kelas.</b> Nilai dan leger, kehadiran, catatan wali kelas, dan kokurikuler.</li>
-<li><b>Tabungan Siswa.</b> Setoran dan penarikan tiap siswa, sisa uangnya, rekap kelas, dan buku Tabungan Siswa.</li>
-</ul></details>
-<details class="grup"><summary><span class="peran">Tambahan di Paket Sekolah: tata usaha dan keuangan</span><span class="ringkas">surat, data siswa, dan uang sekolah</span></summary><ul>
-<li><b>Administrasi TU.</b> Buku induk siswa, agenda surat masuk dan keluar, nomor surat, dan mutasi siswa.</li>
-<li><b>Dana BOS (SPJ).</b> Buku Kas Umum, buku pembantu, K7A, SPTJM, dan bukti kas pengeluaran.</li>
-</ul></details>
-<details class="grup"><summary><span class="peran">Tambahan di Paket Sekolah: kepala sekolah dan kurikulum</span><span class="ringkas">rencana sekolah, supervisi, dan pembagian tugas</span></summary><ul>
-<li><b>Kepala Sekolah.</b> Rencana kerja jangka menengah dan rencana kerja tahunan, supervisi guru, Daftar Bukti Kerja Kepsek (dasar), dan notulen rapat. Daftar Bukti Kerja Kepsek (dasar) sudah ada di Paket Sekolah. Itu bukan modul akreditasi.</li>
-<li><b>Waka Kurikulum.</b> Pembagian tugas mengajar, jumlah jam mengajar tiap guru, surat keputusan pembagian tugas, dan jadwal.</li>
-</ul></details>
-<details class="grup"><summary><span class="peran">Tambahan di Paket Sekolah: sarana dan prasarana</span><span class="ringkas">barang, buku, dan alat praktikum</span></summary><ul>
-<li><b>Sarpras.</b> Daftar barang di ruangan dan barang sekolah, peminjaman, dan pemeliharaan.</li>
-<li><b>Perpustakaan.</b> Daftar buku dan jumlahnya, anggota, pinjam dan kembali, label buku, dan kartu anggota.</li>
-<li><b>Laboratorium.</b> Alat dan bahan, kartu stok, peminjaman, jadwal praktikum, dan jurnal.</li>
-</ul></details>
+<p class="grup-label"><i style="background:var(--cat-kelas)"></i>Kelas saya<span>termasuk Paket Guru</span></p><div class="baris-alat-etalase"><span class="ubin t-kelas"><svg class="ic" aria-hidden="true"><use href="#i-perangkat"/></svg></span><span class="tumbuh"><b>Perangkat Pembelajaran</b><p>Tujuan pembelajaran, program tahunan dan semester, modul ajar, jurnal mengajar, dan analisis hasil belajar.</p></span></div><div class="baris-alat-etalase"><span class="ubin t-kelas"><svg class="ic" aria-hidden="true"><use href="#i-absensi"/></svg></span><span class="tumbuh"><b>Absensi</b><p>Kehadiran siswa dan guru, rekap sakit, izin, dan alpa, jurnal kelas, dan surat izin.</p></span></div><div class="baris-alat-etalase"><span class="ubin t-kelas"><svg class="ic" aria-hidden="true"><use href="#i-wali"/></svg></span><span class="tumbuh"><b>Wali Kelas</b><p>Nilai dan leger, kehadiran, catatan wali kelas, dan kokurikuler.</p></span></div><div class="baris-alat-etalase"><span class="ubin t-kelas"><svg class="ic" aria-hidden="true"><use href="#i-tabungan"/></svg></span><span class="tumbuh"><b>Tabungan Siswa</b><p>Setoran dan penarikan tiap siswa, sisa uangnya, rekap kelas, dan buku Tabungan Siswa.</p></span></div><p class="grup-label"><i style="background:var(--cat-kantor)"></i>Kantor dan uang sekolah<span>2 alat</span></p><div class="baris-alat-etalase"><span class="ubin t-kantor"><svg class="ic" aria-hidden="true"><use href="#i-tu"/></svg></span><span class="tumbuh"><b>Administrasi TU</b><p>Buku induk siswa, agenda surat masuk dan keluar, nomor surat, dan mutasi siswa.</p></span><span class="chip-paket">Paket Sekolah</span></div><div class="baris-alat-etalase"><span class="ubin t-kantor"><svg class="ic" aria-hidden="true"><use href="#i-bos"/></svg></span><span class="tumbuh"><b>Dana BOS (SPJ)</b><p>Buku Kas Umum, buku pembantu, K7A, SPTJM, dan bukti kas pengeluaran.</p></span><span class="chip-paket">Paket Sekolah</span></div><p class="grup-label"><i style="background:var(--cat-program)"></i>Program dan pimpinan<span>2 alat</span></p><div class="baris-alat-etalase"><span class="ubin t-program"><svg class="ic" aria-hidden="true"><use href="#i-kepsek"/></svg></span><span class="tumbuh"><b>Kepala Sekolah</b><p>Rencana kerja jangka menengah dan rencana kerja tahunan, supervisi guru, Daftar Bukti Kerja Kepsek (dasar), dan notulen rapat. Daftar itu bukan modul akreditasi.</p></span><span class="chip-paket">Paket Sekolah</span></div><div class="baris-alat-etalase"><span class="ubin t-program"><svg class="ic" aria-hidden="true"><use href="#i-waka"/></svg></span><span class="tumbuh"><b>Waka Kurikulum</b><p>Pembagian tugas mengajar, jumlah jam mengajar tiap guru, surat keputusan pembagian tugas, dan jadwal.</p></span><span class="chip-paket">Paket Sekolah</span></div><p class="grup-label"><i style="background:var(--cat-barang)"></i>Barang, buku, dan alat<span>3 alat</span></p><div class="baris-alat-etalase"><span class="ubin t-barang"><svg class="ic" aria-hidden="true"><use href="#i-sarpras"/></svg></span><span class="tumbuh"><b>Sarpras</b><p>Daftar barang di ruangan dan barang sekolah, peminjaman, dan pemeliharaan.</p></span><span class="chip-paket">Paket Sekolah</span></div><div class="baris-alat-etalase"><span class="ubin t-barang"><svg class="ic" aria-hidden="true"><use href="#i-perpus"/></svg></span><span class="tumbuh"><b>Perpustakaan</b><p>Daftar buku dan jumlahnya, anggota, pinjam dan kembali, label buku, dan kartu anggota.</p></span><span class="chip-paket">Paket Sekolah</span></div><div class="baris-alat-etalase"><span class="ubin t-barang"><svg class="ic" aria-hidden="true"><use href="#i-lab"/></svg></span><span class="tumbuh"><b>Laboratorium</b><p>Alat dan bahan, kartu stok, peminjaman, jadwal praktikum, dan jurnal.</p></span><span class="chip-paket">Paket Sekolah</span></div><p class="grup-label"><i style="background:var(--cat-akred)"></i>Akreditasi<span>daftar minat, belum dijual</span></p><div class="baris-alat-etalase"><span class="ubin t-akred"><svg class="ic" aria-hidden="true"><use href="#i-akred"/></svg></span><span class="tumbuh"><b>Akreditasi</b><p>Kesiapan, indeks bukti, DKA, dan visitasi. Modulnya belum dijual, sekarang baru bisa daftar minat.</p></span><span class="chip-paket minat">Daftar minat</span></div><p class="sub">Di aplikasi, lima kelompok ini selalu terlihat di Semua Alat. Beranda menampilkan kartu pekerjaan hari ini, dan Cari mengantar sampai ke itemnya, misalnya leger atau BKU.</p>
 </section>
 
 <section id="paket">
@@ -376,7 +409,7 @@ dialog.pratinjau::backdrop{background:rgba(20,24,32,.62)}
 </div></div>
 <div class="pilih">
 <article class="utama"><p class="tanya">Pilihan pertama</p><h3>Pekerjaan kelas Anda sendiri?</h3>
-<p>Perangkat Pembelajaran, Absensi, Wali Kelas, dan Tabungan Siswa. Paket ini untuk guru dan wali kelas yang mengerjakan administrasi kelasnya sendiri.</p>
+<p>Perangkat Pembelajaran, Absensi, Wali Kelas, dan Tabungan Siswa. Paket ini bagi guru dan wali kelas yang mengerjakan administrasi kelasnya sendiri.</p>
 <p class="rekomendasi">Pilih <b>Paket Guru</b>. Isinya 4 alat kelas. Lisensinya atas nama guru pembeli dan bisa aktif di 2 perangkat terdaftar. Anda belajar sendiri lewat panduan dan video.</p>
 <p class="harga"><b>Rp300.000</b><span class="sekali">sekali bayar, promo untuk 20 pembeli pertama atau sampai 31 Januari 2027. Sesudah promo, harga normalnya Rp450.000.</span></p>
 <a class="btn" href="https://wa.me/6287787255806?text=Halo%20Siswa%20Telatan%2C%20saya%20mau%20beli%20DewantoroLABS%20Paket%20Guru%20Rp300.000%20%28promo%2C%204%20alat%20kelas%2C%202%20perangkat%20terdaftar%29.%20Nama%20lisensi%3A%20...%20Mohon%20info%20pembayaran%20dan%20pengiriman%20filenya." target="_blank" rel="noopener">Beli Paket Guru via WhatsApp</a></article>
@@ -478,7 +511,7 @@ dialog.pratinjau::backdrop{background:rgba(20,24,32,.62)}
 </div></footer>
 <dialog class="pratinjau" id="pratinjauDokumen" aria-label="Contoh dokumen utuh">
 <div class="pratinjau-kepala"><b id="pratinjauJudul">Contoh dokumen</b><span>Data contoh, ada tulisan DEMO di dokumennya. Sesudah membeli, dokumen dicetak dengan data sekolah Anda dan tanpa tulisan DEMO.</span><button type="button" id="pratinjauTutup">Tutup pratinjau</button></div>
-<div class="pratinjau-isi"><img id="pratinjauGambar" alt=""></div>
+<div class="pratinjau-isi"><img id="pratinjauGambar" src="galeri/absensi.png" alt=""></div>
 </dialog>
 <script>
 (function(){
