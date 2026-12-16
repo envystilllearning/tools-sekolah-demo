@@ -337,6 +337,79 @@ header{border-bottom:1px solid var(--line)}
 .pilih article.utama .lencana{background:var(--aksen);color:#fff}
 .banding .kolom-utama{background:#e7f2ec}
 @media(prefers-color-scheme:dark){.pilih article.utama{background:var(--kartu)}.banding .kolom-utama{background:#1d3a2d}.toggle-harga button[aria-pressed="true"]{color:#0d1f18}}
+
+/* Visual 17 Des 2026 — ATM pola referensi (REFERENSI-VISUAL-20261217):
+   Linear produk-asli-sebagai-hero + Stripe bukti angka verifiable +
+   Notion CTA pair label identik + Jurnal bullet "semua isi X, plus".
+   Siluet dibalik: hero terang hangat, bukan blok hijau tua; CTA primer
+   terracotta kontras (audit: hijau-di-atas-hijau tenggelam); harga jadi
+   chip kartu, bukan paragraf (audit hero dinding teks).
+   impeccable Persuade; antislop R-01/R-15/R-29/R-31; product-design
+   rule/one-primary-action, rule/value-before-interruption. */
+body{background:#faf8f2}
+.bar{background:rgba(250,248,242,.97)}
+header{background:#faf8f2;color:var(--tinta);border-bottom:1px solid var(--garis)}
+.hero{grid-template-columns:1.05fr .95fr;gap:48px;padding:64px 0 56px}
+h1{font-size:clamp(36px,5vw,56px);font-weight:800;line-height:1.05;letter-spacing:-.025em;color:#03382a;margin:0 0 18px}
+.hero .janji{color:var(--tinta-2);font-size:18px;line-height:1.6;margin:0 0 26px}
+.hero .aksi{gap:12px;margin:0 0 14px}
+.btn{background:#c2510a;border-color:#c2510a;border-radius:999px;padding:13px 26px;font-size:16px;box-shadow:0 8px 20px rgba(194,81,10,.28)}
+.btn:hover{background:#a84308}
+.btn.alt{background:#fff;color:#04513a;border-color:#bcd8cc;box-shadow:none}
+.btn.alt:hover{background:#eef6f2}
+.hero .btn.alt{color:#04513a;border-color:#bcd8cc}
+.hero .btn.alt:hover{background:#eef6f2}
+.video-link{display:inline-flex;align-items:center;min-height:44px;font-weight:700;color:#04513a}
+.bukti{background:#fff;border:1px solid var(--garis);border-radius:16px;padding:14px;box-shadow:0 24px 48px rgba(3,56,42,.16);transform:rotate(.6deg)}
+.bukti figcaption{font-size:14px}
+.harga-chip{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:22px 0 0;padding:0;list-style:none}
+.harga-chip li{background:#fff;border:1px solid var(--garis);border-radius:14px;padding:12px 14px}
+.harga-chip b{display:block;font-size:13px;color:var(--tinta-2);font-weight:700}
+.harga-chip .nominal{display:block;font-size:20px;font-weight:800;color:#c2510a;font-variant-numeric:tabular-nums;line-height:1.2}
+.harga-chip span{font-size:12.5px;color:var(--tinta-2)}
+.bukti-angka{display:flex;flex-wrap:wrap;gap:8px 22px;margin:18px 0 0;padding:14px 0 0;border-top:1px solid var(--garis);list-style:none;font-size:14px;color:var(--tinta-2)}
+.bukti-angka b{color:#03382a;font-size:16px}
+.ringkas-harga{display:none}
+h2{font-size:32px;font-weight:800;letter-spacing:-.02em;color:#03382a}
+section{padding:40px 0 10px}
+.pilih article{border-radius:18px;box-shadow:0 4px 16px rgba(3,56,42,.06)}
+.pilih article.utama{border-color:#c2510a;box-shadow:0 20px 40px rgba(194,81,10,.18)}
+.pilih .harga b{color:#c2510a}
+.adegan-panel,.kotak,details.faq,.galeri figure{border-radius:16px}
+@media(max-width:760px){
+ .hero{grid-template-columns:1fr;gap:28px;padding:36px 0 40px}
+ h1{font-size:38px}
+ .hero .aksi .btn{flex:1 1 100%}
+ .harga-chip{grid-template-columns:1fr}
+ .bukti{transform:none}
+}
+@media(prefers-color-scheme:dark){
+ body{background:#0d1f18}.bar{background:rgba(13,31,24,.97)}
+ header{background:#0d1f18;color:#eef6f2}
+ h1,h2{color:#eef6f2}.hero .janji{color:#bcd8cc}
+ .btn{color:#fff}.btn.alt{background:transparent;color:#f08a3c;border-color:#2a4438}
+ .hero .btn.alt{color:#f08a3c;border-color:#2a4438}
+ .harga-chip li{background:#14261e;border-color:#2a4438}
+ .bukti-angka b{color:#eef6f2}.video-link{color:#f08a3c}
+}
+/* Sistem visual utuh 17 Des 2026 (SISTEM-VISUAL-20261217.md):
+   layout grid 1120, hierarki display 56/32/18, motion satu momen
+   masuk hero + hover kartu (impeccable craft-floor: satu authored
+   moment, ease-out, dari keadaan terlihat), grafis = dokumen asli
+   galeri + motif titik register hemat. Kuota sekolah: nol video
+   autoplay, nol font eksternal, animasi transform/opacity saja. */
+header{background-image:radial-gradient(#dce6e0 1.2px,transparent 1.3px);background-size:22px 22px}
+@media(prefers-reduced-motion:no-preference){
+ .hero>div{animation:masuk .7s cubic-bezier(.16,1,.3,1) both}
+ .hero .bukti{animation:masuk .7s .12s cubic-bezier(.16,1,.3,1) both}
+ @keyframes masuk{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+ .pilih article,.galeri figure,.harga-chip li{transition:transform .25s cubic-bezier(.16,1,.3,1),box-shadow .25s}
+ .pilih article:hover,.galeri figure:hover{transform:translateY(-4px);box-shadow:0 18px 36px rgba(3,56,42,.14)}
+ .btn{transition:transform .2s cubic-bezier(.16,1,.3,1),background .2s}
+ .btn:hover{transform:translateY(-1px)}
+ .btn:active{transform:translateY(0)}
+}
+::selection{background:#fbeadd;color:#03382a}
 </style></head><body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
 <defs>
@@ -382,9 +455,20 @@ header{border-bottom:1px solid var(--line)}
 <p class="janji">Isi nama siswa dan guru sekali. Nama itu dipakai di absensi, nilai, Tabungan Siswa, surat, dan Dana BOS (SPJ), lalu dokumennya dicetak dari aplikasi. Periksa contoh dokumen di bawah dan bandingkan dengan format dinas atau yayasan Anda sebelum membeli.</p>
 <div class="aksi">
 <a class="btn" href="tools-sekolah-all-in-one.html">Lihat demo gratis</a>
-<a class="btn alt" href="https://youtu.be/taxJCsSxAPo">Tonton video cara pakai</a>
+<a class="btn alt" href="https://wa.me/6287787255806?text=Halo%20Siswa%20Telatan%2C%20saya%20mau%20bertanya%20soal%20DewantoroLABS.%20Paket%20yang%20saya%20pertimbangkan%3A%20...%20Pertanyaan%20saya%3A%20...">Tanya via WhatsApp</a>
 </div>
-<p class="fakta-baris"><b>Harga promo s.d. 31 Januari 2027, sekali bayar:</b> Paket Guru Rp300.000 (normal Rp399.000), Paket Sekolah Rp600.000 (normal Rp799.000), Paket Akreditasi Rp699.000 (normal Rp949.000). Bukan langganan bulanan. Aplikasi Windows, ditambah versi browser sebagai cadangan. Data tersimpan di perangkat Anda dan tidak berpindah sendiri ke perangkat lain.</p>
+<a class="video-link" href="https://youtu.be/taxJCsSxAPo">Tonton video cara pakai</a>
+<ul class="harga-chip" aria-label="Harga promo sekali bayar">
+<li><b>Paket Guru</b><span class="nominal">Rp300.000</span><span>sekali bayar, normal Rp399.000</span></li>
+<li><b>Paket Sekolah</b><span class="nominal">Rp600.000</span><span>sekali bayar, normal Rp799.000</span></li>
+<li><b>Paket Akreditasi</b><span class="nominal">Rp699.000</span><span>sekali bayar, normal Rp949.000</span></li>
+</ul>
+<ul class="bukti-angka">
+<li><b>11 alat</b> satu aplikasi</li>
+<li><b>100% offline</b> tanpa internet</li>
+<li><b>Sekali bayar</b> bukan langganan</li>
+<li>Promo s.d. <b>31 Januari 2027</b></li>
+</ul>
 </div>
 <figure class="bukti">
 <button type="button" data-doc="galeri/absensi.png" data-judul="Daftar hadir siswa dan rekap kehadiran" aria-label="Lihat daftar hadir siswa utuh, Paket Guru, data contoh"><img src="galeri/absensi.png" width="1700" height="3105" fetchpriority="high" alt="Daftar hadir siswa kelas 5A bulan Desember 2026 dari data contoh, ada tulisan DEMO"></button>
