@@ -410,6 +410,64 @@ header{background-image:radial-gradient(#dce6e0 1.2px,transparent 1.3px);backgro
  .btn:active{transform:translateY(0)}
 }
 ::selection{background:#fbeadd;color:#03382a}
+
+/* ===== MEJA LAYANAN x JALUR SEMESTER etalase (17 Des 2026) =====
+   Headline lebar satu kolom, indeks semester, dokumen bukti nyata
+   selebar halaman, paket tabel penawaran. Bukan hero dua kolom. */
+:root{--kertas:#f3f4ee;--bg:#f3f4ee;--line:#d9ddd0;--garis:#d9ddd0;--stabilo:#d8f24a;--serif:"Iowan Old Style","Palatino Linotype","Book Antiqua",Georgia,serif;--tinta:#16211c}
+body{background:var(--kertas)}
+.bar{background:#fff;border-bottom:2px solid var(--tinta)}
+.merek{font-family:var(--serif);font-size:21px}
+header{background:#fff;background-image:none;color:var(--tinta);border-bottom:2px solid var(--tinta)}
+.hero{display:block;padding:44px 0 0}
+.hero h1{font-family:var(--serif);font-size:clamp(38px,6.2vw,72px);line-height:1.02;letter-spacing:-.02em;max-width:21ch;margin:0 0 18px;color:var(--tinta)}
+.hero .janji{color:var(--tinta-2);font-size:18px;max-width:68ch}
+.hero .btn{background:var(--tinta);color:#fff;border-radius:2px;min-height:54px;padding:13px 26px;font-weight:800}
+.hero .btn.alt{background:#fff;color:var(--tinta);border:2px solid var(--tinta)}
+.video-link{color:var(--tinta);font-weight:700}
+.jalur{display:flex;list-style:none;margin:30px 0 0;padding:0;border-top:2px solid var(--tinta)}
+.jalur li{flex:1;min-width:0}
+.jalur a{display:block;padding:12px 12px 14px 0;text-decoration:none;color:var(--tinta);border-top:6px solid transparent;margin-top:-2px;min-height:72px}
+.jalur a:hover{border-top-color:var(--stabilo);background:var(--kertas)}
+.jalur b{display:block;font-family:var(--serif);font-size:26px;line-height:1}
+.jalur span{font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--tinta-2)}
+.harga-chip{display:block;border-top:1px solid var(--line);margin:0;padding:0;list-style:none}
+.harga-chip li{display:flex;gap:18px;align-items:baseline;background:none;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:12px 2px;box-shadow:none}
+.harga-chip li b{flex:0 1 220px;font-size:16px}
+.harga-chip .nominal{font-family:var(--serif);font-size:28px;font-weight:700;color:var(--tinta)}
+.bukti-angka{display:flex;flex-wrap:wrap;gap:8px 28px;border-bottom:2px solid var(--tinta);padding:12px 0;margin:0 0 26px;list-style:none}
+.bukti{border:2px solid var(--tinta);border-radius:0;box-shadow:none;padding:0;margin:0 0 40px;background:#fff}
+.bukti button{aspect-ratio:auto;height:340px}
+.bukti figcaption{padding:12px 16px;font-size:14.5px;border-top:1px solid var(--line)}
+section h2{font-family:var(--serif);font-size:clamp(28px,4vw,40px);letter-spacing:-.015em;color:var(--tinta)}
+/* Paket tabel penawaran */
+.pilih{display:block;border-top:2px solid var(--tinta);margin:0 0 14px}
+.pilih article{display:grid;grid-template-columns:minmax(190px,1.1fr) minmax(180px,.9fr) minmax(260px,1.6fr) minmax(200px,.9fr);grid-template-areas:"tanya harga isi tombol" "nama harga isi tombol" "untuk harga isi tombol";column-gap:28px;align-items:start;background:none;border:0;border-bottom:1px solid var(--line);border-radius:0;box-shadow:none;padding:24px 6px}
+.pilih article.utama{background:var(--hijau-900);color:#eef6f2;padding:24px 18px;border:0}
+.pilih article.utama p,.pilih article.utama li,.pilih article.utama .tanya{color:#cfe6da}
+.pilih article.utama .harga b{color:var(--stabilo)}
+.pilih .lencana{grid-area:tanya;justify-self:start;background:var(--stabilo);color:#243000;border-radius:2px;text-transform:uppercase;letter-spacing:.1em;font-size:11px;font-weight:800;padding:3px 9px;margin:0 0 6px}
+.pilih .tanya{grid-area:tanya;text-transform:uppercase;letter-spacing:.12em;font-size:12px}
+.pilih article.utama .tanya{margin-top:28px}
+.pilih h3{grid-area:nama;font-family:var(--serif);font-size:28px;margin:0;color:inherit}
+.pilih .untuk{grid-area:untuk;margin:4px 0 0}
+.pilih .harga{grid-area:harga;margin:0}
+.pilih .harga b{font-family:var(--serif);font-size:36px;color:var(--tinta)}
+.pilih ul{grid-area:isi;margin:0}
+.pilih .btn{grid-area:tombol;margin-top:0;border-radius:2px;font-weight:800;min-height:52px}
+@media(max-width:900px){.pilih article{grid-template-columns:1fr;grid-template-areas:"tanya" "nama" "untuk" "harga" "isi" "tombol";row-gap:8px}.jalur{flex-wrap:wrap}.jalur li{flex:1 1 30%}.bukti button{height:240px}}
+/* Isi paket: direktori register bernomor */
+#isi{counter-reset:alat}
+.baris-alat-etalase{counter-increment:alat;border-bottom:1px solid var(--line);padding:14px 2px;gap:16px}
+.baris-alat-etalase::before{content:counter(alat,decimal-leading-zero);font-family:var(--serif);font-weight:700;color:var(--tinta-2);min-width:36px}
+.baris-alat-etalase .ubin{border-radius:2px;background:#fff;border:1.5px solid var(--tinta);color:var(--tinta)}
+.chip-paket{border:1.5px solid var(--tinta);border-radius:2px;background:var(--stabilo);color:#243000;font-weight:800;text-transform:uppercase;letter-spacing:.06em;font-size:11px;padding:3px 8px}
+.galeri figure{border:1.5px solid var(--tinta);border-radius:0;box-shadow:none}
+.galeri figure:hover{transform:none;box-shadow:none}
+.ringkas-harga{background:none;border:0;border-top:2px solid var(--tinta);border-radius:0;padding:16px 0}
+.btn{border-radius:2px}
+@media(prefers-color-scheme:dark){header,.bar{background:#0d1f18;color:#eef6f2}.hero h1,section h2{color:#eef6f2}.jalur a{color:#eef6f2}.harga-chip .nominal{color:#eef6f2}}
+
 </style></head><body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
 <defs>
@@ -458,6 +516,7 @@ header{background-image:radial-gradient(#dce6e0 1.2px,transparent 1.3px);backgro
 <a class="btn alt" href="https://wa.me/6287787255806?text=Halo%20Siswa%20Telatan%2C%20saya%20mau%20bertanya%20soal%20DewantoroLABS.%20Paket%20yang%20saya%20pertimbangkan%3A%20...%20Pertanyaan%20saya%3A%20...">Tanya via WhatsApp</a>
 </div>
 <a class="video-link" href="https://youtu.be/taxJCsSxAPo">Tonton video cara pakai</a>
+<ol class="jalur" aria-label="Jalur semester"><li><a href="#isi"><b>01</b><span>Awal semester</span></a></li><li><a href="#isi"><b>02</b><span>KBM</span></a></li><li><a href="#isi"><b>03</b><span>Nilai</span></a></li><li><a href="#isi"><b>04</b><span>Rapor dan tutup</span></a></li><li><a href="#paket"><b>05</b><span>Akreditasi</span></a></li></ol>
 <ul class="harga-chip" aria-label="Harga promo sekali bayar">
 <li><b>Paket Guru</b><span class="nominal">Rp300.000</span><span>sekali bayar, normal Rp399.000</span></li>
 <li><b>Paket Sekolah</b><span class="nominal">Rp600.000</span><span>sekali bayar, normal Rp799.000</span></li>
