@@ -10,7 +10,8 @@
 <meta name="description" content="DewantoroLABS adalah aplikasi Windows untuk administrasi sekolah tanpa internet, ditambah versi browser sebagai cadangan. Paket Guru berisi 4 alat kelas, promo Rp300.000 (normal Rp399.000). Paket Sekolah berisi 11 alat, promo Rp600.000 (normal Rp799.000). Paket Akreditasi berisi semua isi Paket Sekolah ditambah modul akreditasi, promo Rp699.000 (normal Rp949.000). Promo s.d. 31 Januari 2027. Demo gratis memakai data contoh.">
 <style>
 *{box-sizing:border-box}
-:root{--kertas:#eef3f0;--kartu:#ffffff;--tinta:#04513a;--tinta-2:#4a5a52;--garis:#dce6e0;--garis-kuat:#bcd8cc;--fokus:#067a5b;--aksen:#067a5b;--aksen-gelap:#05573f}
+:root{--hijau-950:#03382a;--green-950:#03382a;--hijau-900:#04513a;--green-900:#04513a;--hijau-800:#05573f;--green-800:#05573f;--hijau-700:#067a5b;--green-700:#067a5b;--hijau-100:#dff0e8;--green-100:#dff0e8;--hijau-50:#eef6f2;--green-50:#eef6f2;--kertas:#eef3f0;--bg:#eef3f0;--kartu:#ffffff;--surface:#ffffff;--tinta:#16211c;--ink:#16211c;--tinta-2:#4a5a52;--muted:#4a5a52;--garis:#dce6e0;--line:#dce6e0;--garis-kuat:#bcd8cc;--fokus:#067a5b;--ok:#067a5b;--aksen:#067a5b;--aksen-gelap:#05573f;--accent:#c2510a;--accent-soft:#fbeadd;--bahaya:#b91c1c;--warn:#9a5200;--warn-bg:#fdf0dd;--warn-ink:#6b3d08;--cat-kelas:#067a5b;--cat-kelas-bg:#dff0e8;--cat-kantor:#1f639e;--cat-kantor-bg:#e0edf7;--cat-program:#5f45b0;--cat-program-bg:#eae5f8;--cat-barang:#a34d00;--cat-barang-bg:#fbeadd;--cat-akred:#a02c50;--cat-akred-bg:#f9e3eb}
+:root{--tinta:var(--hijau-900)} /* etalase Persuade: judul hijau identitas */
 html{scroll-behavior:smooth}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 .lewati{position:absolute;left:-9999px;top:0;background:var(--kartu);color:var(--tinta);padding:12px 16px;z-index:30}
@@ -136,6 +137,7 @@ h1{text-wrap:balance}
    Bukti sebelum syarat/harga: rule/value-before-interruption. */
 header{background-image:none;border-bottom:1px solid var(--line)}
 .hero{grid-template-columns:1fr 1.04fr;padding:26px 0 24px;gap:32px}
+.hero>*{min-width:0}.bukti{min-width:0}.bukti img{max-width:100%}
 .fakta-baris{margin:0;color:#d9f2e6;font-size:14.5px;max-width:48ch}
 .bukti{border-radius:8px;padding:12px;box-shadow:0 16px 36px rgba(0,0,0,.32)}
 .bukti button,.galeri button{display:block;width:100%;padding:0;border:0;background:#fff;cursor:zoom-in}
@@ -261,7 +263,7 @@ dialog.pratinjau::backdrop{background:rgba(20,24,32,.62)}
  }
 
 /* Navigasi B+A+C + gaya milenial 15 Des 2026: satu token/ikon/warna */
-:root{--green-900:#04513a;--green-800:#05573f;--green-700:#067a5b;--green-100:#dff0e8;--green-50:#eef6f2;--bg:#eef3f0;--surface:#ffffff;--ink:#16211c;--muted:#4a5a52;--line:#dce6e0;--accent:#c2510a;--cat-kelas:#067a5b;--cat-kelas-bg:#dff0e8;--cat-kantor:#1f639e;--cat-kantor-bg:#e0edf7;--cat-program:#5f45b0;--cat-program-bg:#eae5f8;--cat-barang:#a34d00;--cat-barang-bg:#fbeadd;--cat-akred:#a02c50;--cat-akred-bg:#f9e3eb;--font:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--r-md:12px;--r-lg:16px;--r-xl:22px;--r-pill:999px}
+:root{--font:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--r-md:12px;--r-lg:16px;--r-xl:22px;--r-pill:999px}
 body{font-family:var(--font)}
 h1,h2,h3{letter-spacing:-.01em}
 svg.ic{width:24px;height:24px;flex:none}
@@ -470,7 +472,7 @@ header{border-bottom:1px solid var(--line)}
 <section id="paket">
 <h2>Paket mana yang cocok untuk pekerjaan Anda?</h2>
 <p class="sub">Pilih menurut <b>pekerjaan</b>, bukan jumlah komputer. Kelas Anda sendiri: Paket Guru Rp300.000. Pekerjaan atas nama sekolah: Paket Sekolah Rp600.000. Sedang menyiapkan akreditasi: Paket Akreditasi Rp699.000. Harga itu harga promo s.d. 31 Januari 2027; harga normalnya Rp399.000, Rp799.000, dan Rp949.000.</p>
-<div class="toggle-harga" role="group" aria-label="Lihat harga promo atau harga normal"><button type="button" data-harga-mode="promo" aria-pressed="true">Harga promo s.d. 31 Jan 2027</button><button type="button" data-harga-mode="normal" aria-pressed="false">Harga normal sesudah promo</button></div>
+<div class="toggle-harga" role="group" aria-label="Lihat harga promo atau harga normal"><button type="button" data-harga-mode="promo" aria-pressed="true">Harga promo s.d. 31 Januari 2027</button><button type="button" data-harga-mode="normal" aria-pressed="false">Harga normal sesudah promo</button></div>
 <div class="pilih">
 <article><p class="tanya">Untuk guru &amp; wali kelas</p><h3>Paket Guru</h3><p class="untuk">Administrasi kelas Anda sendiri.</p>
 <p class="harga"><span class="coret" data-coret>Rp399.000</span><b data-harga-promo="Rp300.000" data-harga-normal="Rp399.000">Rp300.000</b><span class="sekali" data-sekali-promo="sekali bayar · promo s.d. 31 Januari 2027" data-sekali-normal="sekali bayar · harga normal sesudah 31 Januari 2027">sekali bayar · promo s.d. 31 Januari 2027</span></p>
@@ -479,11 +481,11 @@ header{border-bottom:1px solid var(--line)}
 <article class="utama"><p class="lencana">Pilihan untuk satu sekolah</p><p class="tanya">Untuk satu sekolah</p><h3>Paket Sekolah</h3><p class="untuk">TU, bendahara, waka, kepala sekolah, perpus, lab, sarpras.</p>
 <p class="harga"><span class="coret" data-coret>Rp799.000</span><b data-harga-promo="Rp600.000" data-harga-normal="Rp799.000">Rp600.000</b><span class="sekali" data-sekali-promo="sekali bayar · promo s.d. 31 Januari 2027" data-sekali-normal="sekali bayar · harga normal sesudah 31 Januari 2027">sekali bayar · promo s.d. 31 Januari 2027</span></p>
 <ul><li><b>11 alat</b>: 4 alat kelas + TU, Dana BOS (SPJ), Sarpras, Waka, Kepala Sekolah, Perpustakaan, Laboratorium</li><li>Untuk <b>5 laptop atau HP</b>, lisensi atas nama sekolah</li><li>Ditemani mulai memakai aplikasi 30 menit lewat WhatsApp, pada jam yang disepakati sesudah pembayaran</li><li class="tidak">Tanpa modul akreditasi</li></ul>
-<a class="btn" href="https://wa.me/6287787255806?text=Halo%20Siswa%20Telatan%2C%20saya%20mau%20beli%20DewantoroLABS%20Paket%20Sekolah%20Rp600.000%20%28promo%20s.d.%2031%20Januari%202027%2C%20normal%20Rp799.000%2C%2011%20alat%2C%205%20perangkat%20untuk%20satu%20sekolah%29.%20Nama%20sekolah%2Flisensi%3A%20...%20Mohon%20info%20cara%20membayar%20dan%20menerima%20aplikasinya." target="_blank" rel="noopener">Beli Paket Sekolah Rp600.000 via WhatsApp</a></article>
+<a class="btn" href="https://wa.me/6287787255806?text=Halo%20Siswa%20Telatan%2C%20saya%20mau%20beli%20DewantoroLABS%20Paket%20Sekolah%20Rp600.000%20%28promo%20s.d.%2031%20Januari%202027%2C%20normal%20Rp799.000%2C%2011%20alat%2C%205%20perangkat%20untuk%20satu%20sekolah%29.%20Nama%20sekolah%2Flisensi%3A%20...%20Yang%20membayar%20%28sekolah%2Fyayasan%2Fkomite%29%3A%20...%20Mohon%20info%20cara%20membayar%20dan%20menerima%20aplikasinya." target="_blank" rel="noopener">Beli Paket Sekolah Rp600.000 via WhatsApp</a></article>
 <article><p class="tanya">Untuk tenggat akreditasi</p><h3>Paket Akreditasi</h3><p class="untuk">Sekolah yang sedang menyiapkan bukti akreditasi.</p>
 <p class="harga"><span class="coret" data-coret>Rp949.000</span><b data-harga-promo="Rp699.000" data-harga-normal="Rp949.000">Rp699.000</b><span class="sekali" data-sekali-promo="sekali bayar · promo s.d. 31 Januari 2027" data-sekali-normal="sekali bayar · harga normal sesudah 31 Januari 2027">sekali bayar · promo s.d. 31 Januari 2027</span></p>
 <ul><li><b>Semua isi Paket Sekolah</b> ditambah modul akreditasi</li><li>Bukti terkumpul dari pekerjaan harian, DKA tidak mulai dari kertas kosong</li><li>Asesor datang, bukti ketemu dalam hitungan detik per butir</li><li>Untuk <b>5 laptop atau HP</b>, lisensi atas nama sekolah</li><li>Ditemani mulai memakai aplikasi 30 menit lewat WhatsApp, bukan pendampingan akreditasi</li><li>Alat bantu bukti, bukan janji lolos; penyusun DKA masih draf, periksa sebelum dipakai</li></ul>
-<a class="btn alt" href="https://wa.me/6287787255806?text=Halo%20Siswa%20Telatan%2C%20saya%20mau%20beli%20DewantoroLABS%20Paket%20Akreditasi%20Rp699.000%20sekali%20bayar%20%28promo%20s.d.%2031%20Januari%202027%2C%20normal%20Rp949.000%2C%20semua%20isi%20Paket%20Sekolah%20ditambah%20modul%20akreditasi%2C%205%20perangkat%20untuk%20satu%20sekolah%29.%20Saya%20paham%20modul%20ini%20alat%20bantu%20menyiapkan%20bukti%2C%20bukan%20janji%20lolos%20atau%20peringkat%2C%20tidak%20mengisi%20atau%20mengunggah%20Sispena%2C%20dan%20penyusun%20DKA%20masih%20draf.%20Nama%20sekolah%2Flisensi%3A%20...%20Mohon%20kirim%20invoice%20dan%20info%20cara%20membayar%20serta%20menerima%20aplikasinya." target="_blank" rel="noopener">Beli Paket Akreditasi Rp699.000 via WhatsApp</a></article>
+<a class="btn alt" href="https://wa.me/6287787255806?text=Halo%20Siswa%20Telatan%2C%20saya%20mau%20beli%20DewantoroLABS%20Paket%20Akreditasi%20Rp699.000%20sekali%20bayar%20%28promo%20s.d.%2031%20Januari%202027%2C%20normal%20Rp949.000%2C%20semua%20isi%20Paket%20Sekolah%20ditambah%20modul%20akreditasi%2C%205%20perangkat%20untuk%20satu%20sekolah%29.%20Saya%20paham%20modul%20ini%20alat%20bantu%20menyiapkan%20bukti%2C%20bukan%20janji%20lolos%20atau%20peringkat%2C%20tidak%20mengisi%20atau%20mengunggah%20Sispena%2C%20dan%20penyusun%20DKA%20masih%20draf.%20Nama%20sekolah%2Flisensi%3A%20...%20Yang%20membayar%20%28sekolah%2Fyayasan%2Fkomite%29%3A%20...%20Mohon%20kirim%20invoice%20dan%20info%20cara%20membayar%20serta%20menerima%20aplikasinya." target="_blank" rel="noopener">Beli Paket Akreditasi Rp699.000 via WhatsApp</a></article>
 </div>
 <table class="banding"><caption class="sub" style="text-align:left;caption-side:top;padding:0 0 8px"><b>Perbandingan isi</b></caption>
 <thead><tr><th scope="col"></th><th scope="col">Guru<br><span data-harga-promo="Rp300.000" data-harga-normal="Rp399.000">Rp300.000</span></th><th scope="col" class="kolom-utama">Sekolah<br><span data-harga-promo="Rp600.000" data-harga-normal="Rp799.000">Rp600.000</span></th><th scope="col">Akreditasi<br><span data-harga-promo="Rp699.000" data-harga-normal="Rp949.000">Rp699.000</span></th></tr></thead>
@@ -508,9 +510,10 @@ header{border-bottom:1px solid var(--line)}
 
 <section id="beli" data-slot-wa-penjual="6287787255806">
 <h2>Cara membeli</h2>
-<p class="sub">Anda membeli lewat WhatsApp penjual, <b>Siswa Telatan</b>, di <a href="https://wa.me/6287787255806?text=Halo%20Siswa%20Telatan%2C%20saya%20mau%20bertanya%20soal%20DewantoroLABS." target="_blank" rel="noopener">+62 877-8725-5806</a>. Anda tidak perlu membuat akun. Tombol beli di bagian paket membuka WhatsApp dengan pesan yang sudah terisi nama paket, isi alat, dan harganya.</p>
+<div class="kotak"><h3>Yang membayar bisa yayasan atau komite</h3><p>Yang membayar bisa yayasan atau komite sekolah. Invoice diterbitkan atas nama sekolah atau yayasan/komite yang membayar, lisensi atas nama sekolah yang memakai. Kepala sekolah atau TU mengajukan, yayasan atau komite menyetujui dan membayar, invoice mencatat nama pembayar dan persetujuannya. Jangan membeli aplikasi ini memakai Dana BOSP.</p></div>
+<p class="sub">Anda membeli lewat WhatsApp penjual, <b>Siswa Telatan</b>, di <a href="https://wa.me/6287787255806?text=Halo%20Siswa%20Telatan%2C%20saya%20mau%20bertanya%20soal%20DewantoroLABS.%20Paket%20yang%20saya%20pertimbangkan%3A%20...%20Pertanyaan%20saya%3A%20..." target="_blank" rel="noopener">+62 877-8725-5806</a>. Anda tidak perlu membuat akun. Tombol beli di bagian paket membuka WhatsApp dengan pesan yang sudah terisi nama paket, isi alat, dan harganya.</p>
 <div class="ragu" style="margin-bottom:14px"><p><b>Sudah membeli?</b> Tautan ini membuka versi berbayar, bukan demo gratis. Versi berbayar perlu kode aktivasi dari penjual sesudah pembayaran diperiksa.</p>
-<a class="btn alt" href="app/">Buka versi berbayar (perlu kode aktivasi)</a></div>
+<a class="btn alt" href="https://app.dewantoro.vvpp.cc/">Buka versi berbayar (perlu kode aktivasi)</a></div>
 <ol class="langkah">
 <li><b>Tekan tombol beli</b> pada paket pilihan Anda. Pesan WhatsApp-nya sudah terisi paket dan harga. Lengkapi nama lisensi Anda, lalu kirim pesan itu.</li>
 <li><b>Terima invoice dari penjual</b> di WhatsApp. Invoice menyebut nomor invoice, nama lisensi, paket, isi paket, total yang harus dibayar, tujuan pembayaran, dan batas waktu bayar. Periksa nama paket dan totalnya sebelum membayar. Bila naik paket, invoice menyebut harga paket tujuan, yang sudah dibayar untuk lisensi itu, dan tambahannya.</li>
@@ -546,7 +549,7 @@ header{border-bottom:1px solid var(--line)}
 <li>Internet hanya untuk mengunduh aplikasi dan bertukar kode aktivasi lewat WhatsApp. Sesudah aktif, aplikasi dipakai tanpa internet.</li>
 <li>Pakai aplikasi Windows atau versi browser, pilih satu saja di tiap perangkat. Kalau memakai versi browser, selalu buka file yang sama di browser yang sama. Jangan memakai mode privat dan jangan menghapus data situs di browser itu.</li>
 </ul></div>
-<div class="kotak"><h3>Versi 2026.12.16</h3><ul>
+<div class="kotak"><h3>Versi 2026.12.17</h3><ul>
 <li>Paket Guru berisi 4 alat kelas. Paket Sekolah berisi 11 alat. Paket Akreditasi berisi 11 alat ditambah modul akreditasi. Ketiganya ada di aplikasi Windows dan versi browser.</li>
 <li>Demo gratis hanya untuk melihat data contoh. Alat di demo diberi label paketnya, dan contoh dokumennya ada tulisan DEMO.</li>
 <li>Tiap perangkat diaktifkan sendiri. Sertifikat lisensi bisa dicetak dari aplikasi.</li>
@@ -575,14 +578,14 @@ header{border-bottom:1px solid var(--line)}
 <p><b>Data disimpan di mana?</b> Di perangkat Anda. Aplikasi Windows menyimpan data di folder aplikasi. Versi browser menyimpan data di browser. Data antarperangkat tidak sinkron otomatis. Aplikasi ini tidak mengirim data sekolah ke penjual dan tidak memakai akun.</p>
 <p><b>Apa risikonya?</b> Karena data hanya ada di perangkat Anda, data bisa hilang kalau data browser dihapus, browser diganti, atau perangkat rusak. Unduh file cadangan terkunci kata sandi secara berkala dan simpan di tempat lain. File cadangan terkunci kata sandi hanya bisa dibuka dengan kata sandi itu. Data yang sedang dibuka di aplikasi tidak terkunci seperti file cadangan itu, jadi kunci perangkat Anda. File cadangan tanpa kata sandi bisa dibaca siapa pun yang mendapatkan file itu.</p>
 <p><b>Siapa yang bertanggung jawab?</b> Sekolah atau pembeli yang mengisi data bertanggung jawab atas izin dan ketepatan data yang dimasukkan, termasuk persetujuan orang tua atau wali bila diperlukan. Penjual hanya menerima keterangan yang Anda kirim saat membeli dan aktivasi, misalnya nama lisensi dan ID instalasi.</p>
-<p><b>Ada keluhan atau pertanyaan?</b> Hubungi penjual <b>Siswa Telatan</b> lewat WhatsApp <a href="https://wa.me/6287787255806?text=Halo%20Siswa%20Telatan%2C%20saya%20mau%20bertanya%20soal%20DewantoroLABS." target="_blank" rel="noopener">+62 877-8725-5806</a>. Jangan mengirim file berisi data siswa untuk urusan aktivasi. Tombol <b>Minta bantuan aktivasi</b> di aplikasi menyiapkan teks bantuan tanpa data siswa.</p>
+<p><b>Ada keluhan atau pertanyaan?</b> Hubungi penjual <b>Siswa Telatan</b> lewat WhatsApp <a href="https://wa.me/6287787255806?text=Halo%20Siswa%20Telatan%2C%20saya%20mau%20bertanya%20soal%20DewantoroLABS.%20Paket%20yang%20saya%20pertimbangkan%3A%20...%20Pertanyaan%20saya%3A%20..." target="_blank" rel="noopener">+62 877-8725-5806</a>. Jangan mengirim file berisi data siswa untuk urusan aktivasi. Tombol <b>Minta bantuan aktivasi</b> di aplikasi menyiapkan teks bantuan tanpa data siswa.</p>
 </details>
 </section>
 
 </main>
 <footer><div class="in">
-<span><b>DewantoroLABS</b> versi 2026.12.16. Paket Guru berisi 4 alat kelas. Paket Sekolah berisi 11 alat. Paket Akreditasi berisi 11 alat ditambah modul akreditasi. Pembeli menerima aplikasi Windows dan versi browser sebagai cadangan. Aplikasi dipakai tanpa internet sesudah aktif.</span>
-<span data-slot-identitas-penjual="Siswa Telatan">Penjual: <b>Siswa Telatan</b>, WhatsApp <a href="https://wa.me/6287787255806?text=Halo%20Siswa%20Telatan%2C%20saya%20mau%20bertanya%20soal%20DewantoroLABS." target="_blank" rel="noopener">+62 877-8725-5806</a></span>
+<span><b>DewantoroLABS</b> versi 2026.12.17. Paket Guru berisi 4 alat kelas. Paket Sekolah berisi 11 alat. Paket Akreditasi berisi 11 alat ditambah modul akreditasi. Pembeli menerima aplikasi Windows dan versi browser sebagai cadangan. Aplikasi dipakai tanpa internet sesudah aktif.</span>
+<span data-slot-identitas-penjual="Siswa Telatan">Penjual: <b>Siswa Telatan</b>, WhatsApp <a href="https://wa.me/6287787255806?text=Halo%20Siswa%20Telatan%2C%20saya%20mau%20bertanya%20soal%20DewantoroLABS.%20Paket%20yang%20saya%20pertimbangkan%3A%20...%20Pertanyaan%20saya%3A%20..." target="_blank" rel="noopener">+62 877-8725-5806</a></span>
 <a href="tools-sekolah-all-in-one.html">Coba demo gratis</a>
 <a href="#paket">Lihat paket dan harga</a>
 <a href="https://youtu.be/taxJCsSxAPo">Tonton video cara pakai</a>

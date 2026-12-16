@@ -5,7 +5,8 @@
 <title>DewantoroLABS: Aplikasi Administrasi Sekolah</title>
 <style>
 *{box-sizing:border-box}
-:root{--aman-atas:env(safe-area-inset-top,0px);--aman-bawah:env(safe-area-inset-bottom,0px);--aman-kiri:env(safe-area-inset-left,0px);--aman-kanan:env(safe-area-inset-right,0px);--kertas:#eef3f0;--kartu:#ffffff;--tinta:#16211c;--tinta-2:#4a5a52;--garis:#dce6e0;--garis-kuat:#bcd8cc;--fokus:#067a5b;--aksen:#067a5b;--ok:#067a5b;--bahaya:#b91c1c;--green-950:#03382a;--green-900:#04513a;--green-800:#05573f;--green-700:#067a5b;--green-100:#dff0e8;--green-50:#eef6f2;--bg:#eef3f0;--surface:#ffffff;--ink:#16211c;--muted:#4a5a52;--line:#dce6e0;--accent:#c2510a;--accent-soft:#fbeadd;--cat-kelas:#067a5b;--cat-kelas-bg:#dff0e8;--cat-kantor:#1f639e;--cat-kantor-bg:#e0edf7;--cat-program:#5f45b0;--cat-program-bg:#eae5f8;--cat-barang:#a34d00;--cat-barang-bg:#fbeadd;--cat-akred:#a02c50;--cat-akred-bg:#f9e3eb;--warn:#9a5200;--warn-bg:#fdf0dd;--warn-ink:#6b3d08;--font:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--text-sm:13px;--text-base:14.5px;--text-md:16px;--text-lg:19px;--text-xl:30px;--s1:4px;--s2:8px;--s3:12px;--s4:16px;--s5:20px;--s6:24px;--s8:32px;--r-sm:8px;--r-md:12px;--r-lg:16px;--r-xl:22px;--r-pill:999px;--shadow:0 12px 32px rgba(4,60,44,.12),0 2px 8px rgba(4,60,44,.07);--ease:cubic-bezier(.22,1,.36,1);--dur:160ms;--icon:24px;--touch:48px}
+:root{--hijau-950:#03382a;--green-950:#03382a;--hijau-900:#04513a;--green-900:#04513a;--hijau-800:#05573f;--green-800:#05573f;--hijau-700:#067a5b;--green-700:#067a5b;--hijau-100:#dff0e8;--green-100:#dff0e8;--hijau-50:#eef6f2;--green-50:#eef6f2;--kertas:#eef3f0;--bg:#eef3f0;--kartu:#ffffff;--surface:#ffffff;--tinta:#16211c;--ink:#16211c;--tinta-2:#4a5a52;--muted:#4a5a52;--garis:#dce6e0;--line:#dce6e0;--garis-kuat:#bcd8cc;--fokus:#067a5b;--ok:#067a5b;--aksen:#067a5b;--aksen-gelap:#05573f;--accent:#c2510a;--accent-soft:#fbeadd;--bahaya:#b91c1c;--warn:#9a5200;--warn-bg:#fdf0dd;--warn-ink:#6b3d08;--cat-kelas:#067a5b;--cat-kelas-bg:#dff0e8;--cat-kantor:#1f639e;--cat-kantor-bg:#e0edf7;--cat-program:#5f45b0;--cat-program-bg:#eae5f8;--cat-barang:#a34d00;--cat-barang-bg:#fbeadd;--cat-akred:#a02c50;--cat-akred-bg:#f9e3eb}
+:root{--aman-atas:env(safe-area-inset-top,0px);--aman-bawah:env(safe-area-inset-bottom,0px);--aman-kiri:env(safe-area-inset-left,0px);--aman-kanan:env(safe-area-inset-right,0px);--font:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--text-sm:13px;--text-base:14.5px;--text-md:16px;--text-lg:19px;--text-xl:30px;--s1:4px;--s2:8px;--s3:12px;--s4:16px;--s5:20px;--s6:24px;--s8:32px;--r-sm:8px;--r-md:12px;--r-lg:16px;--r-xl:22px;--r-pill:999px;--shadow:0 12px 32px rgba(4,60,44,.12),0 2px 8px rgba(4,60,44,.07);--ease:cubic-bezier(.22,1,.36,1);--dur:160ms;--icon:24px;--touch:48px}
 html,body{height:100%}
 body{margin:0;background:var(--kertas);color:var(--tinta);font:15px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;display:flex;flex-direction:column}
 header{background:#04513a;color:#eef6f2;padding:calc(10px + var(--aman-atas)) calc(16px + var(--aman-kanan)) 10px calc(16px + var(--aman-kiri));border-bottom:1px solid var(--line)}
@@ -490,6 +491,8 @@ p.ket,.ket{max-width:78ch;line-height:1.6}
     <button type="button" class="utama" id="btnBackupTerkunci">Unduh file cadangan terkunci kata sandi</button>
     <button type="button" id="btnBackup">Unduh file cadangan tanpa kata sandi</button>
     <label class="btn">Pulihkan dari file cadangan<input type="file" id="fileRestore" accept=".json,application/json" class="sembunyi"></label>
+    <label class="btn">Gabung data dari perangkat lain<input type="file" id="fileGabung" accept=".json,application/json" class="sembunyi"></label>
+    <p class="ket" style="flex-basis:100%">Dua pilihan, beda akibat: <b>Pulihkan</b> mengganti data perangkat ini dengan isi file. <b>Gabung</b> menambahkan catatan dari file perangkat lain ke data yang sudah ada di sini, tanpa menghapus yang sudah ada. Nomor agenda surat yang tabrakan diberi nomor baru dan nomor asalnya dicatat di keterangan agenda. Sebelum keduanya, aplikasi mengunduh file pengaman data Anda yang sekarang.</p>
     <span class="pesan" id="pesanBackup" role="status" aria-live="polite"></span>
    </div></fieldset>
   </section>
@@ -722,7 +725,7 @@ function tautanUpgradeAkreditasiWa(){
 function kartuPaketHtml(){
   return '<div class="paket-app">'+
   '<article><h3>Paket Guru</h3>'+
-  '<p class="untuk">Guru dan wali kelas</p>'+
+  '<p class="untuk">Guru dan wali kelas</p><p class="hasil-paket">Absensi harian jadi rekap, nilai jadi leger dan rapor, tabungan anak tercatat rapi, perangkat ajar siap cetak.</p>'+
   '<div class="harga-besar"><span class="coret">Rp399.000</span>Rp300.000<small>sekali bayar, promo s.d. 31 Januari 2027</small></div>'+
   '<ul><li>4 alat kelas: Perangkat Pembelajaran, Absensi, Wali Kelas, Tabungan Siswa</li>'+
   '<li>2 perangkat terdaftar</li><li>Lisensi atas nama Anda</li>'+
@@ -730,23 +733,23 @@ function kartuPaketHtml(){
   '<a class="btn utama" href="https://wa.me/6287787255806?text=Halo%20Siswa%20Telatan%2C%20saya%20mau%20beli%20DewantoroLABS%20Paket%20Guru%20Rp300.000%20%28promo%20s.d.%2031%20Januari%202027%2C%20normal%20Rp399.000%2C%204%20alat%20kelas%2C%202%20perangkat%29.%20Nama%20lisensi%3A%20...%20Mohon%20info%20cara%20membayar%20dan%20menerima%20aplikasinya." target="_blank" rel="noopener">Beli Paket Guru Rp300.000 via WhatsApp</a>'+
   '<p class="catatan-promo">Sesudah 31 Januari 2027 harga normalnya Rp399.000.</p></article>'+
   '<article class="utama"><span class="lencana">Untuk satu sekolah</span><h3>Paket Sekolah</h3>'+
-  '<p class="untuk">TU, bendahara, kepala sekolah, waka, perpustakaan, laboratorium, sarpras, termasuk guru yang merangkap</p>'+
+  '<p class="untuk">TU, bendahara, kepala sekolah, waka, perpustakaan, laboratorium, sarpras, termasuk guru yang merangkap</p><p class="hasil-paket">Surat bernomor agenda urut, SPJ Dana BOS tersusun dari transaksi, supervisi dan rencana kerja terdokumentasi, inventaris dan peminjaman tercatat.</p>'+
   '<div class="harga-besar"><span class="coret">Rp799.000</span>Rp600.000<small>sekali bayar, promo s.d. 31 Januari 2027</small></div>'+
   '<ul><li>11 alat, termasuk 4 alat Paket Guru</li>'+
   '<li>5 perangkat terdaftar</li><li>Lisensi atas nama sekolah</li>'+
   '<li>Penjual menemani mulai memakai aplikasi 30 menit</li></ul>'+
-  '<a class="btn utama" href="https://wa.me/6287787255806?text=Halo%20Siswa%20Telatan%2C%20saya%20mau%20beli%20DewantoroLABS%20Paket%20Sekolah%20Rp600.000%20%28promo%20s.d.%2031%20Januari%202027%2C%20normal%20Rp799.000%2C%2011%20alat%2C%205%20perangkat%20untuk%20satu%20sekolah%29.%20Nama%20sekolah%2Flisensi%3A%20...%20Mohon%20info%20cara%20membayar%20dan%20menerima%20aplikasinya." target="_blank" rel="noopener">Beli Paket Sekolah Rp600.000 via WhatsApp</a>'+
+  '<a class="btn utama" href="https://wa.me/6287787255806?text=Halo%20Siswa%20Telatan%2C%20saya%20mau%20beli%20DewantoroLABS%20Paket%20Sekolah%20Rp600.000%20%28promo%20s.d.%2031%20Januari%202027%2C%20normal%20Rp799.000%2C%2011%20alat%2C%205%20perangkat%20untuk%20satu%20sekolah%29.%20Nama%20sekolah%2Flisensi%3A%20...%20Yang%20membayar%20%28sekolah%2Fyayasan%2Fkomite%29%3A%20...%20Mohon%20info%20cara%20membayar%20dan%20menerima%20aplikasinya." target="_blank" rel="noopener">Beli Paket Sekolah Rp600.000 via WhatsApp</a>'+
   '<p class="catatan-promo">Sesudah 31 Januari 2027 harga normalnya Rp799.000.</p></article>'+
   '<article><h3>Paket Akreditasi</h3>'+
-  '<p class="untuk">Sekolah yang sedang menyiapkan akreditasi</p>'+
+  '<p class="untuk">Sekolah yang sedang menyiapkan akreditasi</p><p class="hasil-paket">Bukti dari pekerjaan harian terkumpul dan terpetakan, DKA tidak mulai dari kertas kosong, asesor datang bukti ketemu cepat.</p>'+
   '<div class="harga-besar"><span class="coret">Rp949.000</span>Rp699.000<small>sekali bayar, promo s.d. 31 Januari 2027</small></div>'+
   '<ul><li>Semua isi Paket Sekolah</li>'+
   '<li>Modul akreditasi: bukti terkumpul dari pekerjaan harian, DKA tidak mulai dari kertas kosong</li>'+
   '<li>Asesor datang, bukti ketemu dalam hitungan detik per butir</li>'+
   '<li>5 perangkat terdaftar</li><li>Lisensi atas nama sekolah</li></ul>'+
-  '<a class="btn utama" href="https://wa.me/6287787255806?text=Halo%20Siswa%20Telatan%2C%20saya%20mau%20beli%20DewantoroLABS%20Paket%20Akreditasi%20Rp699.000%20sekali%20bayar%20%28promo%20s.d.%2031%20Januari%202027%2C%20normal%20Rp949.000%2C%20semua%20isi%20Paket%20Sekolah%20ditambah%20modul%20akreditasi%2C%205%20perangkat%20untuk%20satu%20sekolah%29.%20Saya%20paham%20modul%20ini%20alat%20bantu%20menyiapkan%20bukti%2C%20bukan%20janji%20lolos%20atau%20peringkat%2C%20tidak%20mengisi%20atau%20mengunggah%20Sispena%2C%20dan%20penyusun%20DKA%20masih%20draf.%20Nama%20sekolah%2Flisensi%3A%20...%20Mohon%20kirim%20invoice%20dan%20info%20cara%20membayar%20serta%20menerima%20aplikasinya." target="_blank" rel="noopener">Beli Paket Akreditasi Rp699.000 via WhatsApp</a>'+
+  '<a class="btn utama" href="https://wa.me/6287787255806?text=Halo%20Siswa%20Telatan%2C%20saya%20mau%20beli%20DewantoroLABS%20Paket%20Akreditasi%20Rp699.000%20sekali%20bayar%20%28promo%20s.d.%2031%20Januari%202027%2C%20normal%20Rp949.000%2C%20semua%20isi%20Paket%20Sekolah%20ditambah%20modul%20akreditasi%2C%205%20perangkat%20untuk%20satu%20sekolah%29.%20Saya%20paham%20modul%20ini%20alat%20bantu%20menyiapkan%20bukti%2C%20bukan%20janji%20lolos%20atau%20peringkat%2C%20tidak%20mengisi%20atau%20mengunggah%20Sispena%2C%20dan%20penyusun%20DKA%20masih%20draf.%20Nama%20sekolah%2Flisensi%3A%20...%20Yang%20membayar%20%28sekolah%2Fyayasan%2Fkomite%29%3A%20...%20Mohon%20kirim%20invoice%20dan%20info%20cara%20membayar%20serta%20menerima%20aplikasinya." target="_blank" rel="noopener">Beli Paket Akreditasi Rp699.000 via WhatsApp</a>'+
   '<p class="catatan-promo">Modul akreditasi alat bantu menyiapkan bukti, bukan janji lolos atau peringkat. Tidak mengisi atau mengunggah Sispena, penyusun DKA masih draf, periksa sebelum dipakai.</p></article>'+
-  '</div>';
+  '</div><p class="ket">Yang membayar bisa yayasan atau komite sekolah. Invoice diterbitkan atas nama sekolah atau yayasan/komite yang membayar, lisensi atas nama sekolah yang memakai. Jangan membeli aplikasi ini memakai Dana BOSP.</p>';
 }
 function gambarTerkunci(slug){
   var m=meta(slug),el=$("terkunciIsi");
@@ -791,6 +794,9 @@ if(!window.DL_MODE.jenis){
   var hookDecode = [];
   var hookGate = [];
   var hookMenu = [];
+  var hookCetak = [];
+  var hookBeranda = [];
+  var hookKepalaAlat = [];
 
   if(!window.DL) window.DL = {};
   var DL = window.DL;
@@ -818,6 +824,30 @@ if(!window.DL_MODE.jenis){
   DL.jalankanHookMenu = function(rute){
     for(var i = 0; i < hookMenu.length; i++) hookMenu[i](rute);
   };
+  /* Seam F1: overlay mendaftar hook, tidak menambal fungsi shell/print.
+     Hook cetak mengembalikan true bila cetak ditangani/diblokir. */
+  DL.daftarHookCetak = function(fn){
+    if(typeof fn === "function") hookCetak.push(fn);
+  };
+  DL.daftarHookBeranda = function(fn){
+    if(typeof fn === "function") hookBeranda.push(fn);
+  };
+  DL.daftarHookKepalaAlat = function(fn){
+    if(typeof fn === "function") hookKepalaAlat.push(fn);
+  };
+  DL.jalankanHookBeranda = function(){
+    for(var i = 0; i < hookBeranda.length; i++) hookBeranda[i]();
+  };
+  DL.jalankanHookKepalaAlat = function(slug){
+    for(var i = 0; i < hookKepalaAlat.length; i++) hookKepalaAlat[i](slug);
+  };
+  var cetakAsli = window.print;
+  window.print = function(){
+    for(var i = 0; i < hookCetak.length; i++){
+      if(hookCetak[i]() === true) return;
+    }
+    cetakAsli();
+  };
 })();
 
 function dlBacaMode(){
@@ -838,6 +868,230 @@ function dlBacaMode(){
     akreditasiTerbuka: akreditasiTerbuka
   };
 }
+/* ================= Gabung data antar-perangkat (F2) =================
+   Modul murni: gabungBackup(lokal, masuk, koleksi) -> {hasil, laporan}.
+   Tidak menyentuh localStorage/DOM; shell yang menulis atomik dengan
+   pengaman + rollback yang sama seperti restore. Aturan:
+   - Catatan sama (id sama, isi sama) tidak digandakan.
+   - Id tabrakan isi beda: catatan masuk disimpan dengan id baru dan
+     rujukan *Id di alat yang sama dipetakan ke id baru.
+   - Nomor agenda TU tabrakan (arah+tahun+nomor sama, isi beda):
+     catatan masuk diberi nomor berikutnya dan nomor asalnya dicatat
+     di keterangan, supaya surat yang sudah terlanjur bernomor bisa
+     dilacak. Nomor tidak pernah dipakai ulang.
+   - Profil/master: isian lokal menang, yang kosong diisi dari masuk;
+     daftar siswa/guru digabung tanpa dobel nama+kelas/NIP.
+   - Akreditasi: artefak digabung per id; peta DKA/dokumen/iklim lokal
+     menang, kunci yang belum ada diisi dari masuk. */
+(function(){
+function salin(o){return o==null?o:JSON.parse(JSON.stringify(o))}
+function sama(a,b){return JSON.stringify(a)===JSON.stringify(b)}
+function norm(s){return String(s==null?"":s).trim().toLowerCase().replace(/\s+/g," ")}
+
+function gabungKoleksi(lokal,masuk,laporan,label){
+  var hasil=(lokal||[]).map(salin), petaId={}, i, item;
+  var indeks={};
+  hasil.forEach(function(x){if(x&&x.id!=null)indeks[x.id]=x});
+  (masuk||[]).forEach(function(x0){
+    item=salin(x0);
+    if(item.id==null||indeks[item.id]==null){
+      hasil.push(item);
+      if(item.id!=null)indeks[item.id]=item;
+      laporan.ditambah++;
+      return;
+    }
+    if(sama(indeks[item.id],item)){laporan.sama++;return}
+    var idBaru=String(item.id)+"-gabung", n=2;
+    while(indeks[idBaru]){idBaru=String(item.id)+"-gabung"+n;n++}
+    petaId[item.id]=idBaru;
+    item.id=idBaru;
+    hasil.push(item);indeks[idBaru]=item;
+    laporan.ditambah++;laporan.idTabrakan++;
+  });
+  return{daftar:hasil,petaId:petaId};
+}
+
+function petakanRujukan(state,petaId){
+  if(!Object.keys(petaId).length)return;
+  Object.keys(state).forEach(function(k){
+    var v=state[k];
+    if(!Array.isArray(v))return;
+    v.forEach(function(item){
+      if(!item||typeof item!=="object")return;
+      Object.keys(item).forEach(function(f){
+        if(/Id$/.test(f)&&petaId[item[f]])item[f]=petaId[item[f]];
+      });
+    });
+  });
+}
+
+function gabungAgenda(lokal,masuk,laporan){
+  var hasil=(lokal||[]).map(salin);
+  function kunciIsi(a){
+    return [a.arah,a.tanggal,norm(a.pihak),norm(a.perihal),norm(a.nomor)].join("|");
+  }
+  function kunciNomor(a){
+    return a.arah+"|"+String(a.tanggal||"").slice(0,4)+"|"+a.agenda;
+  }
+  var isiAda={},nomorAda={},maks={};
+  hasil.forEach(function(a){
+    isiAda[kunciIsi(a)]=1;nomorAda[kunciNomor(a)]=a;
+    var k=a.arah+"|"+String(a.tanggal||"").slice(0,4);
+    maks[k]=Math.max(maks[k]||0,Number(a.agenda)||0);
+  });
+  var idAda={};hasil.forEach(function(a){idAda[a.id]=1});
+  /* Dua lintasan: nomor masuk yang bebas direservasi dulu, supaya
+     penomoran ulang yang tabrakan tidak menggeser nomor yang bebas. */
+  var antre=[];
+  (masuk||[]).forEach(function(a0){
+    var a=salin(a0);
+    if(isiAda[kunciIsi(a)]){laporan.sama++;return}
+    antre.push(a);
+    var k=a.arah+"|"+String(a.tanggal||"").slice(0,4);
+    if(!nomorAda[kunciNomor(a)])
+      maks[k]=Math.max(maks[k]||0,Number(a.agenda)||0);
+  });
+  antre.forEach(function(a){
+    if(nomorAda[kunciNomor(a)]){
+      var k=a.arah+"|"+String(a.tanggal||"").slice(0,4);
+      var asal=a.agenda;
+      maks[k]=(maks[k]||0)+1;a.agenda=maks[k];
+      a.ket=((a.ket||"").trim()+
+        " [Digabung dari perangkat lain: nomor agenda asal "+asal+
+        " sudah dipakai, nomor baru "+a.agenda+".]").trim();
+      laporan.agendaDinomoriUlang++;
+      laporan.agendaPeta.push({arah:a.arah,tahun:k.split("|")[1],
+        asal:asal,baru:a.agenda,perihal:a.perihal||""});
+    }
+    if(idAda[a.id]){
+      var idBaru=String(a.id)+"-gabung",n=2;
+      while(idAda[idBaru]){idBaru=String(a.id)+"-gabung"+n;n++}
+      a.id=idBaru;laporan.idTabrakan++;
+    }
+    hasil.push(a);idAda[a.id]=1;isiAda[kunciIsi(a)]=1;nomorAda[kunciNomor(a)]=a;
+    laporan.ditambah++;
+  });
+  return hasil;
+}
+
+function gabungOrang(lokal,masuk,laporan,jenis){
+  var hasil=(lokal||[]).map(salin),ada={};
+  function kunci(o){
+    return jenis==="siswa"
+      ? norm(o.nama)+"|"+norm(o.kelas||o.rombel||"")+"|"+norm(o.nisn||o.nis||"")
+      : norm(o.nama)+"|"+norm(o.nip||o.nuptk||"");
+  }
+  hasil.forEach(function(o){ada[kunci(o)]=1});
+  (masuk||[]).forEach(function(o){
+    if(ada[kunci(o)]){laporan.sama++;return}
+    hasil.push(salin(o));ada[kunci(o)]=1;laporan.ditambah++;
+  });
+  return hasil;
+}
+
+function gabungProfil(lokal,masuk){
+  if(!masuk)return salin(lokal);
+  if(!lokal)return salin(masuk);
+  var hasil=salin(lokal);
+  Object.keys(masuk).forEach(function(k){
+    var v=masuk[k];
+    if(k==="profil"&&v&&typeof v==="object"){
+      hasil.profil=hasil.profil||{};
+      Object.keys(v).forEach(function(f){
+        if(!String(hasil.profil[f]||"").trim()&&String(v[f]||"").trim())
+          hasil.profil[f]=v[f];
+      });
+      return;
+    }
+    if(typeof v==="string"&&!String(hasil[k]||"").trim()&&v.trim())
+      hasil[k]=v;
+  });
+  return hasil;
+}
+
+function gabungPeta(lokal,masuk){
+  var hasil=salin(lokal)||{};
+  Object.keys(masuk||{}).forEach(function(k){
+    if(!(k in hasil))hasil[k]=salin(masuk[k]);
+  });
+  return hasil;
+}
+
+function gabungBackup(lokal,masuk,koleksi){
+  var laporan={ditambah:0,sama:0,idTabrakan:0,agendaDinomoriUlang:0,
+    agendaPeta:[],perAlat:{}};
+  var hasil=salin(masuk);
+  hasil.exportedAt=new Date().toISOString();
+  hasil.profil=gabungProfil(lokal.profil,masuk.profil);
+  if(lokal.master||masuk.master){
+    hasil.master=salin(masuk.master)||{};
+    hasil.master.siswa=gabungOrang(
+      lokal.master&&lokal.master.siswa,masuk.master&&masuk.master.siswa,
+      laporan,"siswa");
+    hasil.master.guru=gabungOrang(
+      lokal.master&&lokal.master.guru,masuk.master&&masuk.master.guru,
+      laporan,"guru");
+  }
+  hasil.sinkron=gabungPeta(lokal.sinkron,masuk.sinkron);
+  if(lokal.akreditasi||masuk.akreditasi){
+    var akrL=lokal.akreditasi||{},akrM=salin(masuk.akreditasi)||{};
+    var g=gabungKoleksi(akrL.artefak,akrM.artefak,laporan,"akreditasi");
+    akrM.artefak=g.daftar;
+    ["dka","dokumen","iklim"].forEach(function(k){
+      akrM[k]=gabungPeta(akrL[k],akrM[k]);
+    });
+    hasil.akreditasi=akrM;
+  }
+  hasil.tools={};
+  var slugs={};
+  Object.keys(lokal.tools||{}).forEach(function(s){slugs[s]=1});
+  Object.keys(masuk.tools||{}).forEach(function(s){slugs[s]=1});
+  Object.keys(slugs).forEach(function(slug){
+    var lapAlat={ditambah:0,sama:0,idTabrakan:0,agendaDinomoriUlang:0,
+      agendaPeta:[]};
+    var kunciL=(lokal.tools[slug]||{}).kunci||{};
+    var kunciM=(masuk.tools[slug]||{}).kunci||{};
+    var kunciHasil={};
+    var namaKunci={};
+    Object.keys(kunciL).forEach(function(k){namaKunci[k]=1});
+    Object.keys(kunciM).forEach(function(k){namaKunci[k]=1});
+    Object.keys(namaKunci).forEach(function(k){
+      var stL=kunciL[k],stM=kunciM[k];
+      if(!stM){kunciHasil[k]=salin(stL);return}
+      if(!stL){kunciHasil[k]=salin(stM);return}
+      var st=salin(stM),petaGabung={};
+      (koleksi[slug]||[]).forEach(function(kol){
+        if(!Array.isArray(stL[kol])&&!Array.isArray(stM[kol]))return;
+        if(slug==="administrasi-tu"&&kol==="agenda"){
+          st[kol]=gabungAgenda(stL[kol],stM[kol],lapAlat);
+          return;
+        }
+        var g2=gabungKoleksi(stL[kol],stM[kol],lapAlat,slug+"."+kol);
+        st[kol]=g2.daftar;
+        Object.keys(g2.petaId).forEach(function(id){
+          petaGabung[id]=g2.petaId[id]});
+      });
+      petakanRujukan(st,petaGabung);
+      /* field non-koleksi: lokal menang bila terisi */
+      Object.keys(stL).forEach(function(f){
+        if((koleksi[slug]||[]).indexOf(f)>=0)return;
+        if(stL[f]!=null&&stL[f]!=="")st[f]=salin(stL[f]);
+      });
+      kunciHasil[k]=st;
+    });
+    hasil.tools[slug]={kunci:kunciHasil};
+    laporan.perAlat[slug]=lapAlat;
+    laporan.ditambah+=lapAlat.ditambah;
+    laporan.sama+=lapAlat.sama;
+    laporan.idTabrakan+=lapAlat.idTabrakan;
+    laporan.agendaDinomoriUlang+=lapAlat.agendaDinomoriUlang;
+    laporan.agendaPeta=laporan.agendaPeta.concat(lapAlat.agendaPeta);
+  });
+  return{hasil:hasil,laporan:laporan};
+}
+
+window.DLGabung={gabungBackup:gabungBackup,gabungAgenda:gabungAgenda};
+})();
 /* ================= Teaser Akreditasi DEMO (terkunci) =================
    P0 bedah CowAgent 16 Des 2026: file demo TIDAK memuat modul Akreditasi
    penuh (yang dijual dalam Paket Akreditasi). Yang ada di sini hanya
@@ -906,7 +1160,7 @@ function tampilTeaserDemo(elTarget){
     'satu lisensi ke harga tujuan yang berlaku saat naik: saat promo dari ' +
     'Paket Sekolah tambah Rp99.000, sesudah promo tambah Rp150.000.</p>' +
     '<div class="aksi">' +
-    '<a class="btn utama" href="https://wa.me/6287787255806?text=Halo%20Siswa%20Telatan%2C%20saya%20mau%20beli%20DewantoroLABS%20Paket%20Akreditasi%20Rp699.000%20sekali%20bayar%20%28promo%20s.d.%2031%20Januari%202027%2C%20normal%20Rp949.000%2C%20semua%20isi%20Paket%20Sekolah%20ditambah%20modul%20akreditasi%2C%205%20perangkat%20untuk%20satu%20sekolah%29.%20Saya%20paham%20modul%20ini%20alat%20bantu%20menyiapkan%20bukti%2C%20bukan%20janji%20lolos%20atau%20peringkat%2C%20tidak%20mengisi%20atau%20mengunggah%20Sispena%2C%20dan%20penyusun%20DKA%20masih%20draf.%20Nama%20sekolah%2Flisensi%3A%20...%20Mohon%20kirim%20invoice%20dan%20info%20cara%20membayar%20serta%20menerima%20aplikasinya." target="_blank" ' +
+    '<a class="btn utama" href="https://wa.me/6287787255806?text=Halo%20Siswa%20Telatan%2C%20saya%20mau%20beli%20DewantoroLABS%20Paket%20Akreditasi%20Rp699.000%20sekali%20bayar%20%28promo%20s.d.%2031%20Januari%202027%2C%20normal%20Rp949.000%2C%20semua%20isi%20Paket%20Sekolah%20ditambah%20modul%20akreditasi%2C%205%20perangkat%20untuk%20satu%20sekolah%29.%20Saya%20paham%20modul%20ini%20alat%20bantu%20menyiapkan%20bukti%2C%20bukan%20janji%20lolos%20atau%20peringkat%2C%20tidak%20mengisi%20atau%20mengunggah%20Sispena%2C%20dan%20penyusun%20DKA%20masih%20draf.%20Nama%20sekolah%2Flisensi%3A%20...%20Yang%20membayar%20%28sekolah%2Fyayasan%2Fkomite%29%3A%20...%20Mohon%20kirim%20invoice%20dan%20info%20cara%20membayar%20serta%20menerima%20aplikasinya." target="_blank" ' +
     'rel="noopener">Beli Paket Akreditasi Rp699.000 via WhatsApp</a>' +
     '<a class="btn" href="#/beranda">Kembali ke Beranda</a>' +
     '</div></section>';
@@ -1950,8 +2204,9 @@ function gambarKepalaAlat(slug,infoSuntik){
       (kosong(p.tahunAjaran)?"":" · tahun ajaran "+esc(p.tahunAjaran))+".")+
       ' <a href="#/profil">Ubah di Profil dan Data Master</a>';
   }else prof.textContent="";
+  DL.jalankanHookKepalaAlat(slug);
 }
-var VERSI_APLIKASI="2026.12.16";
+var VERSI_APLIKASI="2026.12.17";
 function probePenyimpanan(){
   var kunci="toolssekolah.probe."+Math.random().toString(36).slice(2);
   try{
@@ -2334,7 +2589,8 @@ function htmlOnboarding(peran,p){
     '<button type="button" data-cek="tutup">Tutup panduan mulai</button>'+
     "</section>";
 }
-function gambarBeranda(){
+function gambarBeranda(){gambarBerandaInti();DL.jalankanHookBeranda()}
+function gambarBerandaInti(){
   $("cepat").innerHTML=gambarKartuKerja();if($("hariIni")&&$("cepat"))$("hariIni").after($("cepat"));
   /* blok Mulai dari kosong (overlay) tinggal di slot bawah beranda;
      selamatkan sebelum kartu digambar ulang agar tidak hancur */
@@ -2929,7 +3185,7 @@ function ringkasanBackup(o){
     (akrTerbuka()?"":" (belum termasuk paket ini, tetap disimpan utuh dan terbuka sesudah modul Akreditasi aktif)"));
   return baris.join("\n");
 }
-function restoreBackup(file){
+function restoreBackup(file,mode){
   if(!gateAktif)return;
   var pesan=$("pesanBackup");
   if(file.size>64*1024*1024){
@@ -2947,22 +3203,32 @@ function restoreBackup(file){
       mintaSandi("Buka file cadangan terkunci","Masukkan kata sandi yang Anda buat saat file cadangan ini diunduh.").then(function(sandi){
       if(sandi===null){pesan.textContent="Pemulihan dari file cadangan dibatalkan. Data Anda tidak berubah.";pesan.className="pesan";return}
       pesan.textContent="Membuka file cadangan terkunci…";pesan.className="pesan";
-      dekripsiCadangan(o,sandi).then(function(terbuka){lanjutRestore(terbuka)})
+      dekripsiCadangan(o,sandi).then(function(terbuka){lanjutRestore(terbuka,mode)})
         .catch(function(){pesan.textContent="Kata sandi salah atau file cadangan rusak. Periksa kata sandinya, lalu pilih file itu lagi. Data Anda yang sekarang tidak berubah.";pesan.className="pesan err"});
       });
       return;
     }
-    lanjutRestore(o);
+    lanjutRestore(o,mode);
   }).catch(function(e){
     pesan.textContent="File belum bisa dibaca, jadi data belum dipulihkan. Pilih file cadangan DewantoroLABS yang benar, lalu coba lagi. Data Anda yang sekarang tidak berubah.";pesan.className="pesan err";
   });
 }
-function lanjutRestore(o){
+function lanjutRestore(o,mode){
   var pesan=$("pesanBackup");
   {
     var salah;try{salah=validasiRestore(o)}catch(e){salah=e.message}
     if(salah){pesan.textContent="Pemulihan ditolak: "+salah+". Pilih file cadangan lain yang utuh. Data Anda yang sekarang tidak berubah.";pesan.className="pesan err";return}
-    if(!confirm("Pulihkan data dari file cadangan ini?\n\n"+ringkasanBackup(o)+"\n\nData di perangkat ini untuk alat yang ada di file akan diganti dengan isi file. Alat yang tidak ada di file tidak berubah.\n\nSebelum data diganti, aplikasi mengunduh file pengaman berisi data Anda yang sekarang. File pengaman itu TANPA kata sandi dan berisi data anak. Simpan hanya di tempat pribadi, atau hapus sesudah data hasil pulihkan Anda periksa.\n\nLisensi dan ID instalasi perangkat ini tidak berubah.")){
+    var laporanGabung=null;
+    if(mode==="gabung"){
+      var gab=window.DLGabung.gabungBackup(buatBackup(),o,KOLEKSI);
+      o=gab.hasil;laporanGabung=gab.laporan;
+      var salahGabung=validasiRestore(o);
+      if(salahGabung){pesan.textContent="Penggabungan ditolak: "+salahGabung+". Data Anda yang sekarang tidak berubah.";pesan.className="pesan err";return}
+    }
+    var teksKonfirmasi=mode==="gabung"
+      ?"Gabung data dari file perangkat lain ke perangkat ini?\n\n"+ringkasanBackup(o)+"\n\nCatatan baru yang ditambahkan: "+laporanGabung.ditambah+". Catatan yang sama persis dilewati: "+laporanGabung.sama+". Nomor agenda yang tabrakan dan diberi nomor baru: "+laporanGabung.agendaDinomoriUlang+(laporanGabung.agendaPeta.length?" ("+laporanGabung.agendaPeta.map(function(x){return x.arah+" "+x.tahun+" nomor "+x.asal+" menjadi "+x.baru}).join("; ")+")":"")+".\n\nData yang sudah ada di perangkat ini tidak dihapus. Sebelum digabung, aplikasi mengunduh file pengaman berisi data Anda yang sekarang, TANPA kata sandi dan berisi data anak. Simpan hanya di tempat pribadi, atau hapus sesudah hasil gabungan Anda periksa.\n\nLisensi dan ID instalasi perangkat ini tidak berubah."
+      :"Pulihkan data dari file cadangan ini?\n\n"+ringkasanBackup(o)+"\n\nData di perangkat ini untuk alat yang ada di file akan diganti dengan isi file. Alat yang tidak ada di file tidak berubah.\n\nSebelum data diganti, aplikasi mengunduh file pengaman berisi data Anda yang sekarang. File pengaman itu TANPA kata sandi dan berisi data anak. Simpan hanya di tempat pribadi, atau hapus sesudah data hasil pulihkan Anda periksa.\n\nLisensi dan ID instalasi perangkat ini tidak berubah.";
+    if(!confirm(teksKonfirmasi)){
       pesan.textContent="Pemulihan dari file cadangan dibatalkan. Data Anda tidak berubah.";pesan.className="pesan";return;
     }
     /* atomik: snapshot -> tulis -> rollback bila gagal */
@@ -3001,13 +3267,14 @@ function lanjutRestore(o){
     var adaTerkunci=Object.keys(o.tools).some(function(slug){return alatTerkunciPaket(slug)})||
       (o.akreditasi!=null&&!akrTerbuka());
     catatSimpan("Data hasil pemulihan");
-    pesan.textContent="Pulihkan selesai "+jamID(new Date())+". Periksa isi alat sebelum melanjutkan pekerjaan. Lisensi dan ID instalasi perangkat ini tidak berubah. File pengaman data sebelumnya juga terunduh tanpa kata sandi, jadi simpan di tempat pribadi atau hapus sesudah pemeriksaan selesai."+
+    pesan.textContent=(mode==="gabung"?"Penggabungan selesai. Catatan baru "+laporanGabung.ditambah+", nomor agenda dinomori ulang "+laporanGabung.agendaDinomoriUlang+". ":"Pulihkan selesai ")+jamID(new Date())+". Periksa isi alat sebelum melanjutkan pekerjaan. Lisensi dan ID instalasi perangkat ini tidak berubah. File pengaman data sebelumnya juga terunduh tanpa kata sandi, jadi simpan di tempat pribadi atau hapus sesudah pemeriksaan selesai."+
       (adaTerkunci?" Data dalam file yang belum termasuk paket Anda tetap tersimpan dan terkunci. Data itu terbuka sesudah naik paket atau modul Akreditasi aktif.":"");
     pesan.className="pesan ok";
     gambarProfil();gambarBeranda();
   }
 }
-$("fileRestore").addEventListener("change",function(e){if(e.target.files[0])restoreBackup(e.target.files[0]);e.target.value=""});
+$("fileRestore").addEventListener("change",function(e){if(e.target.files[0])restoreBackup(e.target.files[0],"ganti");e.target.value=""});
+$("fileGabung").addEventListener("change",function(e){if(e.target.files[0])restoreBackup(e.target.files[0],"gabung");e.target.value=""});
 
 /* ---------- aktivasi UI ---------- */
 function salinTeksAktivasi(teks,berhasil,gagal){
@@ -4051,30 +4318,14 @@ DL.daftarHookDecode(function(html,slug){
 
 /* --- shell demo: tidak ada jalan menulis, aktivasi di file berbayar ---
    suntik/panen dinonaktifkan oleh cek mode data di shell. */
-/* Aktivasi mati total di demo (bukan cuma tombol nonaktif): API gate
-   ditolak, node melayang gate dibuang. Kode hanya bekerja di file full,
-   dan lisensi lama di origin yang sama tidak membuka demo ini. */
-if(window.ToolsSekolahGate){
-  ToolsSekolahGate.aktifkan=function(){
-    var e=new Error("Aktivasi dilakukan di aplikasi versi berbayar, bukan di demo ini. ID instalasi yang dikirim ke penjual adalah ID dari aplikasi versi berbayar, bukan ID demo ini.");
-    e.sebab="demo";
-    return Promise.reject(e);
-  };
-  /* Lisensi lama di origin yang sama tidak boleh membuka demo ini:
-     status yang dibaca shell selalu belum aktif di demo. */
-  var statusAsliDemo=ToolsSekolahGate.status;
-  ToolsSekolahGate.status=function(){
-    var st=statusAsliDemo();
-    st.aktif=false;st.nama=null;st.paket=null;st.cakupan=null;st.demo=true;
-    return st;
-  };
-}
+/* Aktivasi mati di demo lewat stub gate builder (status selalu demo,
+   aktivasi ditolak); overlay tidak menambal API gate lagi (F1). */
 document.addEventListener("DOMContentLoaded",function(){
   Array.prototype.forEach.call(
     document.querySelectorAll(".ts-gate-badge,.ts-gate-btn,.ts-gate-panel"),
     function(el){el.remove()});
 });
-window.print=function(){alert(PESAN)};
+DL.daftarHookCetak(function(){alert(PESAN);return true});
 
 var st=document.createElement("style");
 st.textContent="@media print{header,nav,main{display:none!important}body::after{content:'Demo gratis: data contoh hanya bisa dilihat. Mencetak tanpa tulisan DEMO ada di aplikasi berbayar.';font:600 16px sans-serif;padding:24px;display:block}}.ts-gate-badge,.ts-gate-btn,.ts-gate-panel{display:none!important}"
@@ -4157,7 +4408,16 @@ var ADEGAN=[
   kolom:["Barang","Jumlah","Keadaan"],
   baris:[["Meja siswa","28","Baik"],["Kursi siswa","26","Baik"],["Kursi siswa","2","Rusak ringan"],["Papan tulis whiteboard","1","Baik"]],
   kaki:"Empat baris ini barang ruang kelas 5A pada data contoh alat Sarpras.",
-  tutup:"Kartu Inventaris Ruangan ini dari alat Sarpras, termasuk Paket Sekolah."}
+  tutup:"Kartu Inventaris Ruangan ini dari alat Sarpras, termasuk Paket Sekolah."},
+ {id:"akreditasi",peran:"Akreditasi",paket:"Paket Akreditasi",slug:"akreditasi",
+  pagi:"Contoh menjelang akreditasi: asesor meminta bukti, bukan janji.",
+  kerja:"Pekerjaan harian di 11 alat dipanen jadi bukti per butir. Yang belum ada buktinya terlihat sebagai kekurangan, bukan ditutupi. Contoh di bawah data karangan, bukan isi modul akreditasi.",
+  angka:[["11","alat sumber bukti"],["6","layar modul akreditasi"],["0","janji lolos atau peringkat"]],
+  dokumen:"Contoh Peta Bukti per Butir (data contoh)",
+  kolom:["Butir","Bukti dari pekerjaan harian","Keadaan"],
+  baris:[["Pembelajaran","Modul ajar dan jurnal mengajar kelas 5A","Ada"],["Keuangan","Buku Kas Umum dan bukti pengeluaran","Ada"],["Sarana","Kartu Inventaris Ruangan kelas 5A","Ada"],["Kemitraan","Notulen rapat komite","Belum ada"]],
+  kaki:"Contoh peta bukti ini karangan untuk menunjukkan bentuk pekerjaannya. Modul akreditasi alat bantu menyiapkan dan memetakan bukti, bukan janji lolos atau peringkat, tidak mengisi atau mengunggah Sispena, dan penyusun DKA masih draf.",
+  tutup:"Modul akreditasi termasuk Paket Akreditasi, di atas semua isi Paket Sekolah."}
 ];
 var adeganAktif="guru";
 function gambarAdegan(){
@@ -4170,6 +4430,8 @@ function gambarAdegan(){
       return "<td"+(i>0?" class=\"angka\"":"")+">"+c+"</td>"}).join("")+"</tr>"}).join("");
   el.innerHTML="<div><span class=\"label-paket\">Termasuk "+a.paket+"</span>"+
    "<p class=\"pagi\"><b>"+a.pagi+"</b></p><p class=\"kerja\">"+a.kerja+"</p>"+
+   "<div class=\"angka-kerja\">"+a.angka.map(function(x){
+     return "<div><b>"+x[0]+"</b><span>"+x[1]+"</span></div>"}).join("")+"</div>"+
    "<p class=\"kerja\">"+a.tutup+"</p>"+
    "<div class=\"aksi\"><a class=\"btn utama\" href=\"#/"+a.slug+"\">Lihat contoh isi alatnya</a>"+
    "<a class=\"btn\" href=\"#/aktivasi\">Lihat paket dan harga</a></div></div>"+
@@ -4260,7 +4522,6 @@ function kunciShell(){
 DL.daftarHookGate(kunciShell);
 /* Di demo tombol utama alat tidak bisa mengerjakan apa-apa: labelnya
    diganti jujur, kliknya tetap membuka bagian contoh yang dimaksud. */
-var gambarKepalaAlatAsli=gambarKepalaAlat;
 var LABEL_CONTOH={
  "absensi":"Lihat contoh rekap absensi",
  "perangkat-pembelajaran":"Lihat contoh modul ajar",
@@ -4274,14 +4535,13 @@ var LABEL_CONTOH={
  "perpustakaan":"Lihat contoh kartu buku",
  "laboratorium":"Lihat contoh kartu stok alat"
 };
-gambarKepalaAlat=function(slug,infoSuntik){
-  gambarKepalaAlatAsli(slug,infoSuntik);
+DL.daftarHookKepalaAlat(function(slug){
   var btn=$("btnUtamaAlat");
   if(btn){var lbl=LABEL_CONTOH[slug]||("Lihat contoh "+meta(slug).label);
     btn.textContent=lbl;
     btn.setAttribute("aria-label",lbl+" di "+meta(slug).label);
     btn.title="Di demo gratis data contoh hanya bisa dilihat. Mengisi data sendiri ada di aplikasi berbayar."}
-};
+});
 DL.daftarHookMenu(function(ruteAktif){
   var a=document.querySelector("#menu a[href=\"#/aktivasi\"] .lbl");
   if(a)a.textContent="Cara membeli";
