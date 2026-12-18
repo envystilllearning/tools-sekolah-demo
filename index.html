@@ -1,836 +1,186 @@
 <!doctype html>
-<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>DewantoroLABS: Aplikasi Administrasi Sekolah untuk Windows</title>
-<meta name="theme-color" content="#04513a">
-<meta property="og:title" content="DewantoroLABS: aplikasi administrasi sekolah untuk Windows, tanpa internet">
-<meta property="og:description" content="Paket Guru berisi 4 alat kelas, promo Rp300.000 sekali bayar (normal Rp399.000). Paket Sekolah berisi 11 alat, termasuk Administrasi TU dan Dana BOS (SPJ), promo Rp600.000 sekali bayar (normal Rp799.000). Paket Akreditasi berisi semua isi Paket Sekolah ditambah modul akreditasi, promo Rp699.000 sekali bayar (normal Rp949.000). Promo s.d. 31 Januari 2027. Demo gratis memakai data contoh.">
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DewantoroLABS: absensi, BKU, dan SPJ untuk sekolah</title>
+<meta name="description" content="Guru dan bendahara sekolah kecil: absensi dan rekap, BKU satu kali tulis, saldo terhitung, SPJ periode dibuat dari transaksi final. Contoh sebelum bayar.">
+<link rel="stylesheet" href="style.css">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#16265C">
+<meta property="og:title" content="DewantoroLABS: absensi, BKU, dan SPJ untuk sekolah">
+<meta property="og:description" content="Contoh, periksa contoh dokumen dan invoice, lalu pilih paket.">
 <meta property="og:type" content="website">
-<meta property="og:image" content="galeri/absensi.png">
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%20112%2072%27%3E%3Cstyle%3E.b%7Bfill%3A%23263B35%7D.k%7Bfill%3A%23F2EBDD%7D.r%7Bstroke%3A%23B65D40%7D%40media%28prefers-color-scheme%3Adark%29%7B.b%7Bfill%3A%23E7D9BD%7D.k%7Bfill%3A%23263B35%7D.r%7Bstroke%3A%23D9825F%7D%7D%3C%2Fstyle%3E%3Cpath%20class%3D%27r%27%20d%3D%27M57%207%2050%2021l11%2015-10%2014%206%2015%27%20fill%3D%27none%27%20stroke-width%3D%279%27%2F%3E%3Cg%20class%3D%27b%27%3E%3Cpath%20d%3D%27M15%207h37l-7%2014%2011%2015-10%2014%206%2015H15a9%209%200%200%201-9-9V16a9%209%200%200%201%209-9Z%27%2F%3E%3Cpath%20d%3D%27M63%207h34a9%209%200%200%201%209%209v40a9%209%200%200%201-9%209H60l7-15-10-14%209-15-3-14Z%27%2F%3E%3C%2Fg%3E%3Cg%20class%3D%27k%27%3E%3Crect%20x%3D%2714%27%20y%3D%2715%27%20width%3D%2712%27%20height%3D%2710%27%20rx%3D%272%27%2F%3E%3Crect%20x%3D%2714%27%20y%3D%2729%27%20width%3D%2712%27%20height%3D%2710%27%20rx%3D%272%27%2F%3E%3Crect%20x%3D%2730%27%20y%3D%2715%27%20width%3D%2712%27%20height%3D%2710%27%20rx%3D%272%27%2F%3E%3Crect%20x%3D%2730%27%20y%3D%2729%27%20width%3D%2712%27%20height%3D%2710%27%20rx%3D%272%27%2F%3E%3Crect%20x%3D%2770%27%20y%3D%2715%27%20width%3D%2712%27%20height%3D%2710%27%20rx%3D%272%27%2F%3E%3Crect%20x%3D%2770%27%20y%3D%2729%27%20width%3D%2712%27%20height%3D%2710%27%20rx%3D%272%27%2F%3E%3Crect%20x%3D%2786%27%20y%3D%2715%27%20width%3D%2712%27%20height%3D%2710%27%20rx%3D%272%27%2F%3E%3Crect%20x%3D%2786%27%20y%3D%2729%27%20width%3D%2712%27%20height%3D%2710%27%20rx%3D%272%27%2F%3E%3Crect%20x%3D%2724%27%20y%3D%2746%27%20width%3D%2724%27%20height%3D%279%27%20rx%3D%273%27%2F%3E%3Crect%20x%3D%2765%27%20y%3D%2746%27%20width%3D%2724%27%20height%3D%279%27%20rx%3D%273%27%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E">
-<meta name="description" content="DewantoroLABS adalah aplikasi Windows untuk administrasi sekolah tanpa internet, ditambah versi browser sebagai cadangan. Paket Guru berisi 4 alat kelas, promo Rp300.000 (normal Rp399.000). Paket Sekolah berisi 11 alat, promo Rp600.000 (normal Rp799.000). Paket Akreditasi berisi semua isi Paket Sekolah ditambah modul akreditasi, promo Rp699.000 (normal Rp949.000). Promo s.d. 31 Januari 2027. Demo gratis memakai data contoh.">
-<style>
-*{box-sizing:border-box}
-:root{--hijau-950:#03382a;--green-950:#03382a;--hijau-900:#04513a;--green-900:#04513a;--hijau-800:#05573f;--green-800:#05573f;--hijau-700:#067a5b;--green-700:#067a5b;--hijau-100:#dff0e8;--green-100:#dff0e8;--hijau-50:#eef6f2;--green-50:#eef6f2;--kertas:#eef3f0;--bg:#eef3f0;--kartu:#ffffff;--surface:#ffffff;--tinta:#16211c;--ink:#16211c;--tinta-2:#4a5a52;--muted:#4a5a52;--garis:#dce6e0;--line:#dce6e0;--garis-kuat:#bcd8cc;--fokus:#067a5b;--ok:#067a5b;--aksen:#067a5b;--aksen-gelap:#05573f;--accent:#c2510a;--accent-soft:#fbeadd;--bahaya:#b91c1c;--warn:#9a5200;--warn-bg:#fdf0dd;--warn-ink:#6b3d08;--cat-kelas:#067a5b;--cat-kelas-bg:#dff0e8;--cat-kantor:#1f639e;--cat-kantor-bg:#e0edf7;--cat-program:#5f45b0;--cat-program-bg:#eae5f8;--cat-barang:#a34d00;--cat-barang-bg:#fbeadd;--cat-akred:#a02c50;--cat-akred-bg:#f9e3eb}
-:root{--tinta:var(--hijau-900)} /* etalase Persuade: judul hijau identitas */
-html{scroll-behavior:smooth}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-.lewati{position:absolute;left:-9999px;top:0;background:var(--kartu);color:var(--tinta);padding:12px 16px;z-index:30}
-.lewati:focus{left:8px;top:8px}
-body{margin:0;background:var(--kertas);color:var(--tinta);font:15.5px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif}
-.in{max-width:1080px;margin:0 auto;padding:0 20px}
-a{color:var(--aksen)}
-:focus-visible{outline:3px solid var(--fokus);outline-offset:2px}
-/* bar atas */
-.bar{position:sticky;top:0;z-index:20;background:rgba(238,243,240,.96);border-bottom:1px solid var(--garis)}
-.bar .in{display:flex;align-items:center;gap:18px;min-height:56px}
-.merek{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-weight:700;font-size:17px;color:var(--tinta);text-decoration:none;margin-right:auto;white-space:nowrap;display:inline-flex;align-items:center;gap:9px}
-/* Logo Split Keyboard DewantoroLABS: SVG inline, warna ikut tema. */
-:root{--logo-ink:#04513a;--logo-aksen:#c2510a;--logo-latar:#ffffff}
-.logo-slot{flex:0 0 48px;width:48px;height:31px;display:inline-flex}
-.logo-slot svg{display:block;width:100%;height:100%}
-.bar nav{display:flex;gap:16px}
-.bar nav a{color:var(--tinta-2);text-decoration:none;font-size:14px;font-weight:600;display:inline-flex;align-items:center;min-height:44px;padding:0 2px}
-.bar nav a:hover{color:var(--tinta)}
-/* Menu HP (spec 3.3 kepala): nav masuk tombol berlabel "Menu", bukan
-   disembunyikan. Tombol asli supaya Enter/Space jalan, Escape menutup
-   dan fokus kembali ke tombol: rule/navigation-vs-action,
-   rule/keyboard-complete-flow, rule/accessible-name-required.
-   Label terlihat, bukan ikon hamburger telanjang (antislop-layoutmobile
-   The Bare Hamburger). Target minimum 44px: R-03. */
-.sembunyi-hp{margin-left:.28em}
-.bar .menu-btn{display:none;align-items:center;gap:6px;min-width:44px;min-height:44px;padding:8px 12px;border:1.5px solid var(--garis-kuat);border-radius:6px;background:var(--kartu);color:var(--tinta);font:inherit;font-size:14px;font-weight:700;cursor:pointer}
-.bar .menu-btn:hover{border-color:var(--aksen);color:var(--aksen)}
-.bar .menu-btn[aria-expanded="true"]{border-color:var(--aksen);color:var(--aksen)}
-.bar .menu-btn .panah{display:inline-block}
-.bar .menu-btn[aria-expanded="true"] .panah{transform:rotate(180deg)}
-@media(prefers-reduced-motion:no-preference){.bar .menu-btn .panah{transition:transform .18s ease}}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;background:var(--aksen);color:#ffffff;text-decoration:none;font-weight:700;padding:11px 22px;border-radius:8px;border:1.5px solid var(--aksen)}
-.btn:hover{background:var(--aksen-gelap)}
-.btn.kecil{min-height:44px;padding:7px 16px;font-size:14px}
-.btn.alt{background:transparent;color:var(--aksen)}
-.btn.alt:hover{background:#dff0e8}
-/* hero: kertas register bergaris */
-header{background:#04513a;color:#eef6f2;border-bottom:4px solid var(--aksen);}
-.hero{display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:center;padding:52px 0 46px}
-h1{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-weight:600;font-size:clamp(30px,4.6vw,44px);line-height:1.15;margin:0 0 14px}
-.hero .janji{margin:0 0 22px;color:#d9f2e6;font-size:16.5px;max-width:52ch}
-.hero .aksi{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 12px}
-.hero .btn.alt{color:#eef6f2;border-color:#8aa79a}
-.hero .btn.alt:hover{background:rgba(238,246,242,.08)}
-.bukti{margin:0;background:var(--kartu);border-radius:6px;padding:10px 10px 4px;box-shadow:0 18px 40px rgba(0,0,0,.35);}
-.bukti img{display:block;width:100%;height:300px;object-fit:cover;object-position:top;border:1px solid var(--garis)}
-.bukti figcaption{color:var(--tinta-2);font-size:13px;padding:8px 4px 6px}
-.bukti figcaption b{color:var(--tinta)}
-/* strip harga */
-.strip{background:var(--kartu);border-bottom:1px solid var(--garis)}
-.strip .in{display:flex;flex-wrap:wrap;align-items:center;gap:8px 26px;padding-top:14px;padding-bottom:14px}
-.strip p{margin:0;font-size:14.5px;color:var(--tinta-2)}
-.strip b{color:var(--tinta)}
-.strip .nominal{font-size:19px;color:var(--aksen);font-weight:800}
-.strip a{margin-left:auto;font-weight:700;display:inline-flex;align-items:center;min-height:44px}
-footer a{display:inline-flex;align-items:center;min-height:44px}
-.merek{min-height:44px}
-/* isi */
-main{padding:8px 0 10px}
-section{padding:34px 0 6px;scroll-margin-top:64px}
-h2{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-weight:600;font-size:26px;margin:0 0 6px}
-.sub{color:var(--tinta-2);max-width:72ch;margin:0 0 18px}
-details.grup,details.faq{background:var(--kartu);border:1px solid var(--garis);border-radius:10px;padding:4px 20px;margin:0 0 8px}
-summary{cursor:pointer;font-weight:700;min-height:48px;display:flex;align-items:center;gap:10px;list-style:none}
-summary::-webkit-details-marker{display:none}
-summary::after{content:"+";margin-left:auto;font-size:20px;color:var(--aksen);font-weight:400}
-details[open ] summary::after{content:"–"}
-summary .peran{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:17px}
-summary .ringkas{color:var(--tinta-2);font-weight:400;font-size:14px}
-details.grup ul{margin:0 0 16px;padding:0;list-style:none}
-details.grup li{padding:9px 0;border-top:1px dashed var(--garis);font-size:14.5px;color:var(--tinta-2)}
-details.grup li b{color:var(--tinta)}
-details.faq p{color:var(--tinta-2);margin:0 0 16px;max-width:72ch}
-.galeri{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
-.galeri figure{margin:0;background:var(--kartu);border:1px solid var(--garis);border-radius:10px;overflow:hidden}
-.galeri img{display:block;width:100%;height:200px;object-fit:cover;object-position:top;border-bottom:1px solid var(--garis)}
-.galeri figcaption{padding:10px 14px;font-size:13.5px;color:var(--tinta-2)}
-.galeri figcaption b{color:var(--tinta)}
-.paket{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;align-items:stretch}
-.paket article{background:var(--kartu);border:1px solid var(--garis);border-radius:12px;padding:20px;display:flex;flex-direction:column;min-width:0}
-.paket article.utama{border:2px solid var(--aksen);box-shadow:0 10px 28px rgba(0,0,0,.14)}
-.lencana{align-self:flex-start;background:var(--aksen);color:#ffffff;font-size:12px;font-weight:800;letter-spacing:.05em;padding:3px 10px;border-radius:999px;margin:0 0 10px}
-.paket h3{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-weight:600;font-size:19px;margin:0 0 2px}
-.paket .untuk{color:var(--tinta-2);font-size:13.5px;margin:0 0 12px}
-.harga{margin:0 0 4px}
-.harga b{display:block;font-size:27px;line-height:1.15;color:var(--aksen)}
-.harga .sekali{font-size:13px;color:var(--tinta-2)}
-.paket ul{margin:8px 0 12px;padding:0;list-style:none;font-size:14px}
-.paket li{padding:4px 0 4px 22px;position:relative}
-.paket li::before{content:"✓";position:absolute;left:0;color:var(--aksen);font-weight:800}
-.paket .btn{margin-top:auto;width:100%}
-.paket .catatan{margin:auto 0 0;font-size:13px;color:var(--tinta-2)}
-.langkah{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:0;padding:0;list-style:none;counter-reset:langkah}
-.langkah li{background:var(--kartu);border:1px solid var(--garis);border-radius:10px;padding:16px;font-size:14px;color:var(--tinta-2)}
-.langkah li::before{counter-increment:langkah;content:counter(langkah);display:flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:50%;background:#04513a;color:#eef3f0;font-weight:700;margin-bottom:10px}
-.langkah b{display:block;color:var(--tinta);margin-bottom:2px}
-.kotak{background:var(--kartu);border:1px solid var(--garis);border-radius:10px;padding:8px 22px}
-.kotak li{margin:10px 0}
-.kotak p{max-width:78ch}
-footer{border-top:1px solid var(--garis);margin-top:28px;padding:16px 0 30px;color:var(--tinta-2);font-size:13.5px}
-footer .in{display:flex;flex-wrap:wrap;gap:8px 24px}
+</head>
+<body>
+<a class="skip-link" href="#isi-utama">Lewati ke isi utama</a>
+<header class="rel">
+<a class="brand" href="index.html" aria-label="DewantoroLABS, ke Beranda">Dewantoro<span>LABS</span></a>
+<nav class="nav nav-publik" aria-label="Utama"><a href="index.html#contoh-kerja">Contoh</a><a href="harga.html#paket">Harga</a><a href="bantuan.html">Bantuan</a><a class="rel-app" href="https://app.dewantoro.vvpp.cc/">Buka aplikasi</a></nav>
+</header>
+<div class="page">
+<main id="isi-utama" tabindex="-1">
+<div class="hero-blue"><div class="wrap">
+<p class="label-tempel">Bukan pengganti ARKAS. Data disimpan di perangkat Anda.</p>
+<h1>Absensi, BKU, dan SPJ<br>dalam satu aplikasi.</h1>
+<p class="hero-lead">Untuk <b>guru dan bendahara sekolah kecil</b>. Tandai absensi, lalu rekap bulan ini dihitung dari tanda itu. Catat pengeluaran di BKU, finalkan, lalu SPJ periode memakai transaksi final yang sama.</p>
+<div class="cta-row hero-cta">
+<a class="btn" href="#contoh-kerja">Contoh</a>
+<a class="btn ghost-light" href="harga.html#paket">Harga</a>
+</div>
+<div class="harga-strip" aria-label="Harga tiga paket">
+<a href="harga.html?paket=guru#beli"><span>Paket Guru</span><b>Rp499.000</b><small>Pilih</small></a>
+<a href="harga.html?paket=sekolah#beli"><span>Paket Sekolah</span><b>Rp999.000</b><small>Pilih</small></a>
+<a href="harga.html?paket=akreditasi#beli"><span>Paket Akreditasi</span><b>Rp1.499.000</b><small>Pilih</small></a>
+</div>
+<p class="hero-sub">Harga termasuk pendampingan awal sesuai paket, dukungan dan update 12 bulan pertama, garansi teknis 7 hari sejak aktivasi, invoice, dan sertifikat lisensi.</p>
+<div class="map-zone" id="contoh-kerja">
+<div class="map">
+<div class="map-page kiri">
+<span class="tab-label">Catat pengeluaran</span>
+<h2 id="contoh-title">Catat pengeluaran</h2>
+<p class="note">Isian contoh ini dapat diubah. Jangan masukkan data siswa atau transaksi asli. Pada aplikasi, transaksi dicatat sebagai draf, difinalkan, dan dapat dikoreksi dengan dua langkah. Aplikasi juga menyediakan impor CSV dan salinan cadangan.</p>
+<form id="contoh-form">
+<div class="field"><label for="contoh-bukti-input">Nomor kwitansi</label>
+<input id="contoh-bukti-input" value="KW-004" autocomplete="off"></div>
+<div class="field"><label for="contoh-uraian">Uraian pengeluaran</label>
+<input id="contoh-uraian" value="Kertas HVS dan tinta printer" autocomplete="off"></div>
+<div class="grid2">
+<div class="field"><label for="contoh-jumlah">Jumlah (Rp)</label>
+<input id="contoh-jumlah" type="number" min="1" step="1" value="150000" inputmode="numeric"></div>
+<div class="field"><label for="contoh-sumber">Sumber dana transaksi</label>
+<select id="contoh-sumber"><option>Komite</option><option>Yayasan</option><option>Pribadi</option></select></div>
+</div>
+<button class="btn" type="submit" style="width:100%">Catat dan finalkan pengeluaran</button>
+<p class="note" id="contoh-msg" role="status" aria-live="polite"></p>
+</form>
+</div>
+<div class="spine" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+<div class="map-page kanan">
+<span class="tab-label stabilo">SPJ periode</span>
+<p class="saldo-label">Saldo BKU</p>
+<p class="saldo-besar" id="contoh-saldo">Rp12.350.000</p>
+<div class="contoh-meta">
+<span>Sudah masuk SPJ<b id="contoh-spj">2 baris final</b></span>
+<span>Bukti akreditasi<b id="contoh-bukti">2 dari 3 butir</b></span>
+<span>Draf<b id="contoh-draf">1 baris draf, belum masuk saldo dan SPJ</b></span>
+</div>
+<p class="saldo-label">Baris SPJ bulan ini</p>
+<ul class="contoh-rows" id="contoh-rows"></ul>
+<div class="cta-row" style="margin-top:14px">
+<button class="btn biru small" id="contoh-unduh-spj" type="button">Unduh contoh SPJ</button>
+<a class="btn secondary small" href="contoh-dokumen.html">Contoh</a>
+<button class="btn secondary small" id="contoh-reset" type="button">Kosongkan isian contoh</button>
+</div>
+</div>
 
-/* Rombak profesional: register ledger, pola landing/pricing 21st.dev
-   ditiru strukturnya saja (sticky nav, hero bukti, kartu harga sejajar,
-   tabel perbandingan, FAQ), identitas kertas/tinta/terracotta dipertahankan.
-   Ditolak: gradien, glass, bento, logo bar, testimoni karangan, ikon dekoratif. */
-body{font-size:16px}
-.in{max-width:1120px}
-section{padding:18px 0 6px}
-#adegan{padding-top:24px}
-#paket{padding-top:26px}
-#contoh{padding-top:16px}
-#isi{padding-top:20px}
-#beli{padding-top:24px}
-#faq{padding-top:24px}
-h2{font-size:29px;letter-spacing:-.01em;text-wrap:balance;margin:0 0 4px}
-.sub{font-size:16px;margin-bottom:10px}
-h1{text-wrap:balance}
-/* Hero hasil-dulu tahap 1 immersif (spec 3.3): eyebrow dan chip fakta
-   dibuang, satu baris fakta, dokumen Guru besar terbaca di kanan.
-   Satu tombol utama demo, video sekunder: rule/one-primary-action.
-   Bukti sebelum syarat/harga: rule/value-before-interruption. */
-header{background-image:none;border-bottom:1px solid var(--line)}
-.hero{grid-template-columns:1fr 1.04fr;padding:26px 0 24px;gap:32px}
-.hero>*{min-width:0}.bukti{min-width:0}.bukti img{max-width:100%}
-.fakta-baris{margin:0;color:#d9f2e6;font-size:14.5px;max-width:48ch}
-.bukti{border-radius:8px;padding:12px;box-shadow:0 16px 36px rgba(0,0,0,.32)}
-.bukti button,.galeri button{display:block;width:100%;padding:0;border:0;background:#fff;cursor:zoom-in}
-.bukti button{overflow:hidden}
-/* Potongan kiri atas dokumen (nama siswa dan tanda hadir) diperbesar
-   supaya terbaca, bukan dua halaman diperkecil utuh; klik membuka
-   pratinjau utuh lewat dialog data-doc yang sudah ada. */
-.bukti button{height:auto;aspect-ratio:4/3;overflow:hidden}
-.bukti img{width:100%;height:100%;object-fit:cover;object-position:top;background:#fff}
-@media(max-width:960px){.hero{gap:28px}.bukti button{height:420px}}
-.bukti .klik{display:block;margin-top:6px;font-weight:700;color:var(--aksen)}
-/* Strip promo kini di bagian paket, bukan menyambut di hero (spec 2.1/3.3). */
-#paket .strip{border:1px solid var(--garis);border-radius:8px;margin:0 0 14px}
-#paket .strip .in{max-width:none;padding:14px 18px}
-.galeri{gap:12px}
-.galeri figure{border-radius:8px}
-.galeri button{aspect-ratio:4/3;overflow:hidden}
-.galeri img{height:100%;aspect-ratio:auto;object-fit:cover;object-position:top;background:#fff}
-.galeri figcaption{padding:12px 14px 14px}
-.galeri .klik{display:block;margin-top:6px;font-weight:700;color:var(--aksen)}
-.paket article{border-radius:8px;padding:22px}
-.paket article.utama{box-shadow:none}
-details.grup,details.faq,.kotak,.langkah li{border-radius:8px}
-.btn{border-radius:6px}
-.lencana{border-radius:4px;letter-spacing:.03em}
-.spek{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-.spek .kotak{padding:18px 22px}
-.spek h3{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-weight:600;font-size:19px;margin:0 0 8px}
-.spek ul{margin:0;padding-left:20px;color:var(--tinta-2)}
-.spek li{margin:6px 0}
-dialog.pratinjau{border:1px solid var(--garis-kuat);border-radius:10px;padding:0;max-width:min(1100px,96vw);width:1100px;max-height:94vh;background:var(--kartu);color:var(--tinta)}
-dialog.pratinjau::backdrop{background:rgba(20,24,32,.62)}
-.pratinjau-kepala{display:flex;align-items:center;gap:14px;padding:14px 18px;border-bottom:1px solid var(--garis)}
-.pratinjau-kepala b{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:18px}
-.pratinjau-kepala span{color:var(--tinta-2);font-size:13.5px}
-.pratinjau-kepala button{margin-left:auto;min-height:44px;padding:8px 16px;border:1px solid var(--garis-kuat);border-radius:6px;background:var(--kartu);color:var(--tinta);font:inherit;font-weight:700;cursor:pointer}
-.pratinjau-isi{overflow:auto;max-height:calc(94vh - 74px);background:#dce6e0;padding:16px}
-.pratinjau-isi img{display:block;width:100%;height:auto;background:#fff;box-shadow:0 8px 28px rgba(0,0,0,.22)}
-@media(max-width:760px){
- .bar .btn{white-space:nowrap;padding:7px 10px;font-size:13px}
- .bar .in{flex-wrap:wrap;gap:6px;padding-top:6px;padding-bottom:6px}
- .bar .menu-btn{display:inline-flex;order:2}
- .bar .btn.kecil{order:1}
- /* Panel nav: baris penuh di bawah merek/demo/Menu, tiap tautan
-    setinggi 48px supaya jempol tidak menekan tetangganya (R-03). */
- .bar nav{display:none;order:3;flex:1 1 100%;flex-direction:column;gap:0;border-top:1px solid var(--garis);padding:6px 0 2px}
- .bar nav.terbuka{display:flex}
- .bar nav a{display:flex;min-height:48px;padding:10px 4px;font-size:15px;border-bottom:1px solid var(--garis)}
- .bar nav a:last-child{border-bottom:0}
- .sembunyi-hp{display:none}
- .merek{font-size:14.5px;gap:7px}.logo-slot{flex-basis:34px;width:34px}
- .spek{grid-template-columns:1fr}.pratinjau-isi{padding:8px}.pratinjau-kepala span{display:none}
-}
-/* HP sempit: merek + demo + Menu harus tetap sebaris, bar lengket
-   dua baris memakan layar (antislop-layoutmobile Sticky Nav). */
-@media(max-width:420px){
- .merek{font-size:13.5px;gap:6px}.logo-slot{flex-basis:28px;width:28px}
- .bar .btn{font-size:12.5px;padding:7px 8px}
- .bar .menu-btn{font-size:13.5px;padding:8px 9px}
-}
-@media(max-width:960px){.paket{grid-template-columns:1fr 1fr}.langkah{grid-template-columns:1fr 1fr}.galeri{grid-template-columns:1fr 1fr}}
-@media(max-width:760px){
- .hero{grid-template-columns:1fr;gap:24px;padding:26px 0 24px}
- /* HP: dokumen dipotong ke bagian kiri atas yang terbaca (nama dan
-    tanda hadir), bukan diperkecil utuh; pratinjau utuh tetap satu ketukan. */
- .bukti{transform:none}.bukti button{height:auto;aspect-ratio:4/3}.bukti img{width:100%;height:100%;object-fit:cover;object-position:top}
- .strip a{margin-left:0}
- summary .ringkas{display:none}
-}
-@media(max-width:560px){
- section{padding:18px 0 6px}
- .in{padding:0 16px}
- .paket,.langkah,.galeri{grid-template-columns:1fr}
-    .hero .aksi .btn{flex:1 1 100%}
- .merek{font-size:15.5px}
-}
-
-/* Adegan per peran ringkas (spec 3.3 butir 3, rancangan 3.4): pembeli
-   mengenali pekerjaannya sebelum membandingkan alat. Pemilih peran
-   berupa tab asli, tanpa putar otomatis. Terpilih ditandai tebal +
-   bingkai aksen + latar, bukan warna saja (R-39). */
-.adegan-pilih{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
-.adegan-pilih button{min-height:48px;padding:10px 16px;border:1.5px solid var(--garis-kuat);border-radius:6px;background:var(--kartu);color:var(--tinta-2);font:inherit;font-size:15px;font-weight:600;cursor:pointer}
-.adegan-pilih button:hover{color:var(--tinta);border-color:var(--aksen)}
-.adegan-pilih button[aria-selected="true"]{color:var(--tinta);font-weight:800;border:2px solid var(--aksen);background:#dff0e8;padding:9px 15px}
-.adegan-panel{background:var(--kartu);border:1px solid var(--garis);border-radius:8px;padding:16px 20px}
-.adegan-panel .label-paket{margin:0 0 12px;font-size:13px;font-weight:800;letter-spacing:.03em;color:var(--aksen)}
-.adegan-panel ol{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-.adegan-panel li{color:var(--tinta-2);font-size:15px;min-width:0}
-.adegan-panel li b{display:block;color:var(--tinta);margin-bottom:3px}
-.adegan-panel .ke-paket{display:inline-flex;align-items:center;min-height:44px;margin-top:10px;font-weight:700}
-@media(max-width:760px){.adegan-panel ol{grid-template-columns:1fr;gap:12px}.adegan-pilih button{flex:1 1 42%}}
-@media(prefers-color-scheme:dark){.adegan-pilih button[aria-selected="true"]{background:#1d3a2d}}
-
-/* Alur pilih paket: pertanyaan penentu -> rekomendasi -> tombol beli.
-   Ditambah 14 Des 2026 karena 4 kartu sejajar membuat user bingung. */
-.pilih{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:0 0 14px}
-.pilih article{background:var(--kartu);border:1px solid var(--garis);border-radius:8px;padding:18px;display:flex;flex-direction:column;min-width:0}
-.pilih article.utama{border:2px solid var(--aksen)}
-.pilih .tanya{font-size:13px;font-weight:800;letter-spacing:.04em;color:var(--aksen);margin:0 0 6px}
-.pilih h3{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-weight:600;font-size:21px;margin:0 0 8px}
-.pilih p{color:var(--tinta-2);margin:0 0 10px}
-.pilih .rekomendasi{color:var(--tinta);font-size:17px}
-.pilih .harga{margin:6px 0 14px}
-.pilih .btn{margin-top:auto;width:100%;font-size:14px;text-align:center;padding-left:6px;padding-right:10px}
-.sama{background:var(--kartu);border:1px solid var(--garis);border-radius:8px;padding:12px 20px;margin:0 0 10px}
-.sama b.judul{display:block;margin-bottom:6px}
-.sama ul{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:2px 24px;font-size:14.5px;color:var(--tinta-2)}
-.sama li{padding:3px 0 3px 22px;position:relative}
-.sama li::before{content:"✓";position:absolute;left:0;color:var(--aksen);font-weight:800}
-.ragu{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;background:var(--kartu);border:1px dashed var(--garis-kuat);border-radius:8px;padding:16px 22px;margin:0 0 6px}
-.ragu p{margin:0;flex:1 1 420px;color:var(--tinta-2)}
-.ragu p b{color:var(--tinta)}
-@media(max-width:760px){.pilih{grid-template-columns:1fr}.sama ul{grid-template-columns:1fr}}
-@media(prefers-color-scheme:dark){
- :root{--kertas:#0d1f18;--kartu:#14261e;--tinta:#eef6f2;--tinta-2:#bcd8cc;--garis:#2a4438;--fokus:#f08a3c;--aksen:#f08a3c;--aksen-gelap:#fbeadd}
- .bar{background:rgba(13,31,24,.96)}
- .btn{color:#0d1f18}.btn.alt{color:var(--aksen)}.btn.alt:hover{background:#1d3a2d}
- header{background-color:#03382a}.hero .btn.alt{color:#eef6f2}
- .lencana{color:#0d1f18}
- :root{--logo-ink:#ffffff;--logo-aksen:#f08a3c;--logo-latar:#04513a}
- .langkah li::before{background:#eef6f2;color:#0d1f18}
- }
-
-/* Navigasi B+A+C + gaya milenial 15 Des 2026: satu token/ikon/warna */
-:root{--font:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--r-md:12px;--r-lg:16px;--r-xl:22px;--r-pill:999px}
-body{font-family:var(--font)}
-h1,h2,h3{letter-spacing:-.01em}
-svg.ic{width:24px;height:24px;flex:none}
-.ubin{width:44px;height:44px;border-radius:var(--r-md);display:grid;place-items:center;flex:none}
-.t-kelas{background:var(--cat-kelas-bg);color:var(--cat-kelas)}
-.t-kantor{background:var(--cat-kantor-bg);color:var(--cat-kantor)}
-.t-program{background:var(--cat-program-bg);color:var(--cat-program)}
-.t-barang{background:var(--cat-barang-bg);color:var(--cat-barang)}
-.t-akred{background:var(--cat-akred-bg);color:var(--cat-akred)}
-.grup-label{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:700;margin:20px 0 4px}
-.grup-label i{width:9px;height:9px;border-radius:3px;flex:none}
-.grup-label span{margin-left:auto;font-weight:500;color:var(--muted);font-size:12.5px}
-.baris-alat-etalase{display:flex;gap:12px;align-items:center;border-bottom:1px solid var(--line);padding:12px 2px;min-height:64px}
-.baris-alat-etalase .tumbuh{flex:1;min-width:0}
-.baris-alat-etalase b{display:block}
-.baris-alat-etalase p{margin:1px 0 0;color:var(--muted);font-size:14.5px}
-.chip-paket{font-size:11.5px;font-weight:700;padding:4px 8px;border-radius:var(--r-pill);background:var(--green-50);color:var(--muted);white-space:nowrap}
-.chip-paket.minat{background:var(--cat-akred-bg);color:var(--cat-akred)}
-.btn{border-radius:var(--r-md)}
-.paket article,.kotak,.langkah li,details.faq,.adegan-panel,.pilih article,.sama,.ragu{border-radius:var(--r-lg)}
-header{border-bottom:1px solid var(--line)}
-@media(prefers-color-scheme:dark){:root{--muted:#bcd8cc;--ink:#eef6f2;--surface:#14261e;--bg:#0d1f18;--line:#2a4438;--green-50:#14261e;--green-100:#1d3a2d}}
-
-/* F3: ringkasan harga awal, ritme galeri, target WA 44px */
-.ringkas-harga{background:var(--kartu);border:1px solid var(--garis);border-radius:8px;padding:14px 18px;margin:16px 0 4px}
-.ringkas-harga h2{font-size:18px;margin:0 0 8px}
-.ringkas-harga ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:10px 18px}
-.ringkas-harga li{color:var(--tinta-2);font-size:14.5px}
-.ringkas-harga b{color:var(--tinta)}
-.ringkas-harga .nominal{color:var(--aksen);font-weight:800;font-size:18px}
-.galeri figure:first-child{grid-column:span 2}
-.galeri figure:first-child button{aspect-ratio:16/10}
-.in p a[href*="wa.me"], footer a[href*="wa.me"]{display:inline-flex;align-items:center;min-height:44px}
-@media(max-width:960px){.ringkas-harga ul{grid-template-columns:1fr}.pilih{grid-template-columns:1fr 1fr}.galeri figure:first-child{grid-column:auto}}
-@media(max-width:560px){.pilih{grid-template-columns:1fr}.ringkas-harga ul{grid-template-columns:1fr}}
-
-/* Paket 20261216b: kartu harga sejajar, harga di atas, isi ceklis */
-.pilih{align-items:stretch}
-.pilih article{padding:22px 20px}
-.pilih .tanya{text-transform:uppercase}
-.pilih h3{font-size:23px;margin-bottom:2px}
-.pilih .untuk{color:var(--tinta-2);font-size:14.5px;min-height:44px;margin:0 0 14px}
-.pilih .harga{margin:0 0 16px;padding-bottom:16px;border-bottom:1px solid var(--garis)}
-.pilih .harga b{font-size:34px;letter-spacing:-.02em}
-.pilih ul{list-style:none;margin:0 0 18px;padding:0;font-size:14.5px}
-.pilih li{padding:5px 0 5px 24px;position:relative;color:var(--tinta-2)}
-.pilih li b{color:var(--tinta)}
-.pilih li::before{content:"✓";position:absolute;left:0;color:var(--aksen);font-weight:800}
-.pilih li.tidak{color:#8a9790}.pilih li.tidak::before{content:"–";color:#8a9790}
-.banding{width:100%;border-collapse:collapse;background:var(--kartu);border:1px solid var(--garis);border-radius:12px;overflow:hidden;font-size:14.5px;margin:0 0 14px}
-.banding th,.banding td{padding:11px 14px;border-bottom:1px solid var(--garis);text-align:left;vertical-align:top}
-.banding thead th{background:#e7f2ec;font-size:15px}
-.banding tbody th{font-weight:600;color:var(--tinta-2);width:28%}
-.banding td{text-align:center;width:24%}
-.banding .ya{color:var(--aksen);font-weight:800}
-.banding tr:last-child th,.banding tr:last-child td{border-bottom:0}
-.ketiga{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:0 0 14px}
-.ketiga div{background:var(--kartu);border:1px solid var(--garis);border-radius:12px;padding:16px 18px}
-.ketiga b{display:block;margin-bottom:4px}.ketiga p{margin:0;color:var(--tinta-2);font-size:14.5px}
-@media(max-width:760px){.ketiga{grid-template-columns:1fr}.pilih .untuk{min-height:0}.banding{font-size:12.5px;table-layout:fixed}.banding th,.banding td{word-wrap:break-word}.banding th,.banding td{padding:9px 8px}}
-
-/* ATM pola pricing 16 Des 2026: kartu tengah menonjol, anchor harga
-   normal tercoret, toggle promo/normal, kolom tengah tabel ditandai.
-   Identitas kertas/tinta dipertahankan, tanpa merek/aset pihak lain. */
-.toggle-harga{display:inline-flex;flex-wrap:wrap;gap:0;border:1.5px solid var(--garis-kuat);border-radius:999px;padding:4px;background:var(--kartu);margin:0 0 16px}
-.toggle-harga button{min-height:44px;padding:8px 16px;border:0;border-radius:999px;background:transparent;color:var(--tinta-2);font:inherit;font-size:14px;font-weight:700;cursor:pointer}
-.toggle-harga button[aria-pressed="true"]{background:var(--aksen);color:#fff}
-.pilih .harga .coret{display:block;font-size:15px;font-weight:600;color:var(--tinta-2);text-decoration:line-through}
-.pilih article.utama{border:2.5px solid var(--aksen);box-shadow:0 16px 36px rgba(4,81,58,.18);background:linear-gradient(180deg,#eef7f1,var(--kartu) 42%)}
-@media(min-width:961px){.pilih article.utama{transform:translateY(-10px)}}
-.pilih article.utama .lencana{background:var(--aksen);color:#fff}
-.banding .kolom-utama{background:#e7f2ec}
-@media(prefers-color-scheme:dark){.pilih article.utama{background:var(--kartu)}.banding .kolom-utama{background:#1d3a2d}.toggle-harga button[aria-pressed="true"]{color:#0d1f18}}
-
-/* Visual 17 Des 2026 — ATM pola referensi (REFERENSI-VISUAL-20261217):
-   Linear produk-asli-sebagai-hero + Stripe bukti angka verifiable +
-   Notion CTA pair label identik + Jurnal bullet "semua isi X, plus".
-   Siluet dibalik: hero terang hangat, bukan blok hijau tua; CTA primer
-   terracotta kontras (audit: hijau-di-atas-hijau tenggelam); harga jadi
-   chip kartu, bukan paragraf (audit hero dinding teks).
-   impeccable Persuade; antislop R-01/R-15/R-29/R-31; product-design
-   rule/one-primary-action, rule/value-before-interruption. */
-body{background:#faf8f2}
-.bar{background:rgba(250,248,242,.97)}
-header{background:#faf8f2;color:var(--tinta);border-bottom:1px solid var(--garis)}
-.hero{grid-template-columns:1.05fr .95fr;gap:48px;padding:64px 0 56px}
-h1{font-size:clamp(36px,5vw,56px);font-weight:800;line-height:1.05;letter-spacing:-.025em;color:#03382a;margin:0 0 18px}
-.hero .janji{color:var(--tinta-2);font-size:18px;line-height:1.6;margin:0 0 26px}
-.hero .aksi{gap:12px;margin:0 0 14px}
-.btn{background:#c2510a;border-color:#c2510a;border-radius:999px;padding:13px 26px;font-size:16px;box-shadow:0 8px 20px rgba(194,81,10,.28)}
-.btn:hover{background:#a84308}
-.btn.alt{background:#fff;color:#04513a;border-color:#bcd8cc;box-shadow:none}
-.btn.alt:hover{background:#eef6f2}
-.hero .btn.alt{color:#04513a;border-color:#bcd8cc}
-.hero .btn.alt:hover{background:#eef6f2}
-.video-link{display:inline-flex;align-items:center;min-height:44px;font-weight:700;color:#04513a}
-.bukti{background:#fff;border:1px solid var(--garis);border-radius:16px;padding:14px;box-shadow:0 24px 48px rgba(3,56,42,.16);transform:rotate(.6deg)}
-.bukti figcaption{font-size:14px}
-.harga-chip{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:22px 0 0;padding:0;list-style:none}
-.harga-chip li{background:#fff;border:1px solid var(--garis);border-radius:14px;padding:12px 14px}
-.harga-chip b{display:block;font-size:13px;color:var(--tinta-2);font-weight:700}
-.harga-chip .nominal{display:block;font-size:20px;font-weight:800;color:#c2510a;font-variant-numeric:tabular-nums;line-height:1.2}
-.harga-chip span{font-size:12.5px;color:var(--tinta-2)}
-.bukti-angka{display:flex;flex-wrap:wrap;gap:8px 22px;margin:18px 0 0;padding:14px 0 0;border-top:1px solid var(--garis);list-style:none;font-size:14px;color:var(--tinta-2)}
-.bukti-angka b{color:#03382a;font-size:16px}
-.ringkas-harga{display:none}
-h2{font-size:32px;font-weight:800;letter-spacing:-.02em;color:#03382a}
-section{padding:40px 0 10px}
-.pilih article{border-radius:18px;box-shadow:0 4px 16px rgba(3,56,42,.06)}
-.pilih article.utama{border-color:#c2510a;box-shadow:0 20px 40px rgba(194,81,10,.18)}
-.pilih .harga b{color:#c2510a}
-.adegan-panel,.kotak,details.faq,.galeri figure{border-radius:16px}
-@media(max-width:760px){
- .hero{grid-template-columns:1fr;gap:28px;padding:36px 0 40px}
- h1{font-size:38px}
- .hero .aksi .btn{flex:1 1 100%}
- .harga-chip{grid-template-columns:1fr}
- .bukti{transform:none}
-}
-@media(prefers-color-scheme:dark){
- body{background:#0d1f18}.bar{background:rgba(13,31,24,.97)}
- header{background:#0d1f18;color:#eef6f2}
- h1,h2{color:#eef6f2}.hero .janji{color:#bcd8cc}
- .btn{color:#fff}.btn.alt{background:transparent;color:#f08a3c;border-color:#2a4438}
- .hero .btn.alt{color:#f08a3c;border-color:#2a4438}
- .harga-chip li{background:#14261e;border-color:#2a4438}
- .bukti-angka b{color:#eef6f2}.video-link{color:#f08a3c}
-}
-/* Sistem visual utuh 17 Des 2026 (SISTEM-VISUAL-20261217.md):
-   layout grid 1120, hierarki display 56/32/18, motion satu momen
-   masuk hero + hover kartu (impeccable craft-floor: satu authored
-   moment, ease-out, dari keadaan terlihat), grafis = dokumen asli
-   galeri + motif titik register hemat. Kuota sekolah: nol video
-   autoplay, nol font eksternal, animasi transform/opacity saja. */
-header{background-image:radial-gradient(#dce6e0 1.2px,transparent 1.3px);background-size:22px 22px}
-@media(prefers-reduced-motion:no-preference){
- .hero>div{animation:masuk .7s cubic-bezier(.16,1,.3,1) both}
- .hero .bukti{animation:masuk .7s .12s cubic-bezier(.16,1,.3,1) both}
- @keyframes masuk{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
- .pilih article,.galeri figure,.harga-chip li{transition:transform .25s cubic-bezier(.16,1,.3,1),box-shadow .25s}
- .pilih article:hover,.galeri figure:hover{transform:translateY(-4px);box-shadow:0 18px 36px rgba(3,56,42,.14)}
- .btn{transition:transform .2s cubic-bezier(.16,1,.3,1),background .2s}
- .btn:hover{transform:translateY(-1px)}
- .btn:active{transform:translateY(0)}
-}
-::selection{background:#fbeadd;color:#03382a}
-
-/* ===== MEJA LAYANAN x JALUR SEMESTER etalase (17 Des 2026) =====
-   Headline lebar satu kolom, indeks semester, dokumen bukti nyata
-   selebar halaman, paket tabel penawaran. Bukan hero dua kolom. */
-:root{--kertas:#f3f4ee;--bg:#f3f4ee;--line:#d9ddd0;--garis:#d9ddd0;--stabilo:#d8f24a;--serif:"Iowan Old Style","Palatino Linotype","Book Antiqua",Georgia,serif;--tinta:#16211c}
-body{background:var(--kertas)}
-.bar{background:#fff;border-bottom:2px solid var(--tinta)}
-.merek{font-family:var(--serif);font-size:21px}
-header{background:#fff;background-image:none;color:var(--tinta);border-bottom:2px solid var(--tinta)}
-.hero{display:block;padding:44px 0 0}
-.hero h1{font-family:var(--serif);font-size:clamp(38px,6.2vw,72px);line-height:1.02;letter-spacing:-.02em;max-width:21ch;margin:0 0 18px;color:var(--tinta)}
-.hero .janji{color:var(--tinta-2);font-size:18px;max-width:68ch}
-.hero .btn{background:var(--tinta);color:#fff;border-radius:2px;min-height:54px;padding:13px 26px;font-weight:800}
-.hero .btn.alt{background:#fff;color:var(--tinta);border:2px solid var(--tinta)}
-.video-link{color:var(--tinta);font-weight:700}
-.jalur{display:flex;list-style:none;margin:30px 0 0;padding:0;border-top:2px solid var(--tinta)}
-.jalur li{flex:1;min-width:0}
-.jalur a{display:block;padding:12px 12px 14px 0;text-decoration:none;color:var(--tinta);border-top:6px solid transparent;margin-top:-2px;min-height:72px}
-.jalur a:hover{border-top-color:var(--stabilo);background:var(--kertas)}
-.jalur b{display:block;font-family:var(--serif);font-size:26px;line-height:1}
-.jalur span{font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--tinta-2)}
-.harga-chip{display:block;border-top:1px solid var(--line);margin:0;padding:0;list-style:none}
-.harga-chip li{display:flex;gap:18px;align-items:baseline;background:none;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:12px 2px;box-shadow:none}
-.harga-chip li b{flex:0 1 220px;font-size:16px}
-.harga-chip .nominal{font-family:var(--serif);font-size:28px;font-weight:700;color:var(--tinta)}
-.bukti-angka{display:flex;flex-wrap:wrap;gap:8px 28px;border-bottom:2px solid var(--tinta);padding:12px 0;margin:0 0 26px;list-style:none}
-.bukti{border:2px solid var(--tinta);border-radius:0;box-shadow:none;padding:0;margin:0 0 40px;background:#fff}
-.bukti button{aspect-ratio:auto;height:340px}
-.bukti figcaption{padding:12px 16px;font-size:14.5px;border-top:1px solid var(--line)}
-section h2{font-family:var(--serif);font-size:clamp(28px,4vw,40px);letter-spacing:-.015em;color:var(--tinta)}
-/* Paket tabel penawaran */
-.pilih{display:block;border-top:2px solid var(--tinta);margin:0 0 14px}
-.pilih article{display:grid;grid-template-columns:minmax(190px,1.1fr) minmax(180px,.9fr) minmax(260px,1.6fr) minmax(200px,.9fr);grid-template-areas:"tanya harga isi tombol" "nama harga isi tombol" "untuk harga isi tombol";column-gap:28px;align-items:start;background:none;border:0;border-bottom:1px solid var(--line);border-radius:0;box-shadow:none;padding:24px 6px}
-.pilih article.utama{background:var(--hijau-900);color:#eef6f2;padding:24px 18px;border:0}
-.pilih article.utama p,.pilih article.utama li,.pilih article.utama .tanya{color:#cfe6da}
-.pilih article.utama .harga b{color:var(--stabilo)}
-.pilih .lencana{grid-area:tanya;justify-self:start;background:var(--stabilo);color:#243000;border-radius:2px;text-transform:uppercase;letter-spacing:.1em;font-size:11px;font-weight:800;padding:3px 9px;margin:0 0 6px}
-.pilih .tanya{grid-area:tanya;text-transform:uppercase;letter-spacing:.12em;font-size:12px}
-.pilih article.utama .tanya{margin-top:28px}
-.pilih h3{grid-area:nama;font-family:var(--serif);font-size:28px;margin:0;color:inherit}
-.pilih .untuk{grid-area:untuk;margin:4px 0 0}
-.pilih .harga{grid-area:harga;margin:0}
-.pilih .harga b{font-family:var(--serif);font-size:36px;color:var(--tinta)}
-.pilih ul{grid-area:isi;margin:0}
-.pilih .btn{grid-area:tombol;margin-top:0;border-radius:2px;font-weight:800;min-height:52px}
-@media(max-width:900px){.pilih article{grid-template-columns:1fr;grid-template-areas:"tanya" "nama" "untuk" "harga" "isi" "tombol";row-gap:8px}.jalur{flex-wrap:wrap}.jalur li{flex:1 1 30%}.bukti button{height:240px}}
-/* Isi paket: direktori register bernomor */
-#isi{counter-reset:alat}
-.baris-alat-etalase{counter-increment:alat;border-bottom:1px solid var(--line);padding:14px 2px;gap:16px}
-.baris-alat-etalase::before{content:counter(alat,decimal-leading-zero);font-family:var(--serif);font-weight:700;color:var(--tinta-2);min-width:36px}
-.baris-alat-etalase .ubin{border-radius:2px;background:#fff;border:1.5px solid var(--tinta);color:var(--tinta)}
-.chip-paket{border:1.5px solid var(--tinta);border-radius:2px;background:var(--stabilo);color:#243000;font-weight:800;text-transform:uppercase;letter-spacing:.06em;font-size:11px;padding:3px 8px}
-.galeri figure{border:1.5px solid var(--tinta);border-radius:0;box-shadow:none}
-.galeri figure:hover{transform:none;box-shadow:none}
-.ringkas-harga{background:none;border:0;border-top:2px solid var(--tinta);border-radius:0;padding:16px 0}
-.btn{border-radius:2px}
-@media(prefers-color-scheme:dark){header,.bar{background:#0d1f18;color:#eef6f2}.hero h1,section h2{color:#eef6f2}.jalur a{color:#eef6f2}.harga-chip .nominal{color:#eef6f2}}
-
-</style></head><body>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
-<defs>
-<style>.duo{fill:currentColor;opacity:.14;stroke:none}</style>
-<symbol id="i-home" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path class="duo" d="M12 3.8 20 10.6V19a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 19v-8.4z"/><path d="m4 11 8-7.2L20 11v8a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 19z"/><path d="M9.5 20.5v-5.5h5v5.5"/></symbol>
-<symbol id="i-grid" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect class="duo" x="4" y="4" width="7" height="7" rx="2"/><rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/></symbol>
-<symbol id="i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle class="duo" cx="11" cy="11" r="7"/><circle cx="11" cy="11" r="7"/><path d="m20.5 20.5-4.6-4.6"/></symbol>
-<symbol id="i-help" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle class="duo" cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="9"/><path d="M9.6 9.4a2.5 2.5 0 1 1 2.4 2.9v1.2M12 16.8v.2"/></symbol>
-<symbol id="i-absensi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect class="duo" x="5" y="4" width="14" height="17" rx="2"/><rect x="5" y="4" width="14" height="17" rx="2"/><rect x="9" y="2.5" width="6" height="3.5" rx="1.2"/><path d="m8.2 12.2 1.6 1.6 2.8-3M8.2 17.2l1.6 1.6 2.8-3M15 11.5h1.8M15 16.5h1.8"/></symbol>
-<symbol id="i-perangkat" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path class="duo" d="M12 6c-1.8-1.6-4.4-2.2-8-2v14c3.6-.2 6.2.4 8 2 1.8-1.6 4.4-2.2 8-2V4c-3.6-.2-6.2.4-8 2z"/><path d="M12 6c-1.8-1.6-4.4-2.2-8-2v14c3.6-.2 6.2.4 8 2 1.8-1.6 4.4-2.2 8-2V4c-3.6-.2-6.2.4-8 2z"/><path d="M12 6v14"/></symbol>
-<symbol id="i-wali" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect class="duo" x="3.5" y="4.5" width="17" height="15" rx="2"/><rect x="3.5" y="4.5" width="17" height="15" rx="2"/><path d="M3.5 9.5h17M3.5 14.5h17M9.2 9.5v10M15 9.5v10"/></symbol>
-<symbol id="i-tabungan" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path class="duo" d="M5 10.5C5 7.5 8.1 5 12 5c.8 0 1.6.1 2.3.3L16 4l.4 2.2c2 .9 3.6 2.4 3.6 4.3 0 .4 0 .8-.1 1.2l1.1 1.8-1.6.7c-.5 1.6-1.7 2.9-3.4 3.7V20h-3v-1.4c-.7.1-1.3.1-2 0V20H8v-2.4C6.2 16.4 5 13.7 5 10.5z"/><path d="M16.4 6.2 16 4l-1.7 1.3M19.9 12l1.1 1.8-1.6.7"/><path d="M5 10.5C5 7.5 8.1 5 12 5c4.4 0 8 2.5 8 5.5s-3.6 5.9-8 5.9-7-2.9-7-5.9z"/><path d="M8 17.6V20h3v-1.4M13 18.6V20h3v-2.1M9.5 8.5h5M16.8 10.8v.2"/></symbol>
-<symbol id="i-tu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect class="duo" x="3" y="5.5" width="18" height="13" rx="2"/><rect x="3" y="5.5" width="18" height="13" rx="2"/><path d="m3.8 7 8.2 6 8.2-6"/></symbol>
-<symbol id="i-bos" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path class="duo" d="M6 3.5h13v17H6z"/><path d="M6 3.5h12.5v17H6a1.5 1.5 0 0 1-1.5-1.5v-14A1.5 1.5 0 0 1 6 3.5z"/><path d="M4.5 17.5A1.5 1.5 0 0 1 6 16h12.5M9.5 8h5M9.5 11.5h3.5"/><circle cx="16" cy="15.5" r="3.2"/><path d="M16 13.8v3.4M14.9 14.7c.3-.3.7-.4 1.1-.4.7 0 1.2.4 1.2.9s-.5.9-1.2.9c-.4 0-.8-.1-1.1-.4"/></symbol>
-<symbol id="i-waka" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect class="duo" x="3.5" y="5" width="17" height="15.5" rx="2"/><rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/><circle cx="12" cy="15.3" r="3.2"/><path d="M12 13.6v1.7l1.2.8"/></symbol>
-<symbol id="i-kepsek" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path class="duo" d="M4 20.5V10l8-4 8 4v10.5z"/><path d="M12 6V2.8M12 2.8l4 1.4-4 1.4"/><path d="M4 20.5V10l8-4 8 4v10.5M2.5 20.5h19"/><path d="M10 20.5v-4.5h4v4.5M7 12.5h.2M17 12.5h.2"/></symbol>
-<symbol id="i-sarpras" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path class="duo" d="m12 3.2 8 4.3v9l-8 4.3-8-4.3v-9z"/><path d="m12 3.2 8 4.3v9l-8 4.3-8-4.3v-9z"/><path d="m4 7.5 8 4.3 8-4.3M12 11.8v9M8 5.4l8 4.3"/></symbol>
-<symbol id="i-perpus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect class="duo" x="4" y="4" width="4.5" height="16" rx="1"/><rect x="4" y="4" width="4.5" height="16" rx="1"/><rect x="10" y="4" width="4.5" height="16" rx="1"/><path d="m16.6 5.2 3.9-.9 3.4 15.6-3.9.9z"/><path d="M4 8h4.5M10 8h4.5"/></symbol>
-<symbol id="i-lab" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path class="duo" d="M7.2 14.5h9.6l2.2 4a2 2 0 0 1-1.8 3H6.8A2 2 0 0 1 5 18.5z"/><path d="M9.5 3h5M10.5 3v5.4L5 18.5a2 2 0 0 0 1.8 3h10.4a2 2 0 0 0 1.8-3L13.5 8.4V3"/><path d="M7.2 14.5h9.6M10.5 17.8v.2M13.8 16.6v.2"/></symbol>
-<symbol id="i-akred" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path class="duo" d="M12 3 19 5.5v5.7c0 4.6-3 7.7-7 9.3-4-1.6-7-4.7-7-9.3V5.5z"/><path d="M12 3 19 5.5v5.7c0 4.6-3 7.7-7 9.3-4-1.6-7-4.7-7-9.3V5.5z"/><path d="m8.8 11.8 2.3 2.3 4.2-4.6"/></symbol>
-<symbol id="i-warn" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path class="duo" d="M12 4 21 20H3z"/><path d="M12 4 21 20H3z"/><path d="M12 10v4.5M12 17.3v.2"/></symbol>
-<symbol id="i-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></symbol>
-<symbol id="i-profil" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle class="duo" cx="12" cy="8" r="4"/><circle cx="12" cy="8" r="4"/><path d="M4.5 20.5c1.4-3.4 4.2-5 7.5-5s6.1 1.6 7.5 5"/></symbol>
-<symbol id="i-kunci" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle class="duo" cx="8" cy="15" r="5"/><circle cx="8" cy="15" r="5"/><path d="m11.5 11.5 8-8M16 7l3 3M13.5 9.5l2.5 2.5"/></symbol>
-<symbol id="i-privasi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect class="duo" x="5" y="10.5" width="14" height="10" rx="2"/><rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5M12 15v2"/></symbol>
-<symbol id="i-chat" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path class="duo" d="M4 5.5A1.5 1.5 0 0 1 5.5 4h13A1.5 1.5 0 0 1 20 5.5v9A1.5 1.5 0 0 1 18.5 16H9l-5 4z"/><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4h13A1.5 1.5 0 0 1 20 5.5v9A1.5 1.5 0 0 1 18.5 16H9l-5 4z"/><path d="M8.5 9.5h.2M12 9.5h.2M15.5 9.5h.2"/></symbol>
-</defs>
-</svg>
-<a class="lewati" href="#isi">Lewati ke isi</a>
-
-<div class="bar"><div class="in">
-<a class="merek" href="#"><span class="logo-slot" data-logo><svg viewBox="0 0 112 72" role="img" aria-label="Logo DewantoroLABS" focusable="false"><path d="M57 7 50 21l11 15-10 14 6 15" fill="none" stroke="var(--logo-aksen)" stroke-width="6"/><g fill="var(--logo-ink)"><path d="M15 7h37l-7 14 11 15-10 14 6 15H15a9 9 0 0 1-9-9V16a9 9 0 0 1 9-9Z"/><path d="M63 7h34a9 9 0 0 1 9 9v40a9 9 0 0 1-9 9H60l7-15-10-14 9-15-3-14Z"/></g><g fill="var(--logo-latar)"><rect x="13" y="13" width="10" height="8" rx="2"/><rect x="13" y="24" width="10" height="8" rx="2"/><rect x="13" y="35" width="10" height="8" rx="2"/><rect x="26" y="13" width="10" height="8" rx="2"/><rect x="26" y="24" width="10" height="8" rx="2"/><rect x="26" y="35" width="10" height="8" rx="2"/><rect x="39" y="13" width="10" height="8" rx="2"/><rect x="39" y="24" width="10" height="8" rx="2"/><rect x="39" y="35" width="10" height="8" rx="2"/><rect x="64" y="13" width="10" height="8" rx="2"/><rect x="64" y="24" width="10" height="8" rx="2"/><rect x="64" y="35" width="10" height="8" rx="2"/><rect x="77" y="13" width="10" height="8" rx="2"/><rect x="77" y="24" width="10" height="8" rx="2"/><rect x="77" y="35" width="10" height="8" rx="2"/><rect x="90" y="13" width="10" height="8" rx="2"/><rect x="90" y="24" width="10" height="8" rx="2"/><rect x="90" y="35" width="10" height="8" rx="2"/><rect x="24" y="47" width="24" height="8" rx="3"/><rect x="65" y="47" width="24" height="8" rx="3"/></g></svg></span>DewantoroLABS</a>
-<button type="button" class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="navUtama">Menu <span class="panah" aria-hidden="true">▾</span></button>
-<nav id="navUtama" aria-label="Bagian halaman">
-<a href="#isi">Isi paket</a><a href="#contoh">Contoh dokumen</a><a href="#paket">Harga</a><a href="#beli">Cara membeli</a><a href="#faq">Tanya jawab</a>
-</nav>
-<a class="btn kecil" href="tools-sekolah-all-in-one.html" aria-label="Coba demo gratis">Coba demo<span class="sembunyi-hp">gratis</span></a>
+</div>
+</div>
 </div></div>
 
-<header><div class="in"><div class="hero">
-<div>
-<h1>Absensi, nilai, surat, dan Dana BOS dikerjakan di laptop Anda, tanpa internet.</h1>
-<p class="janji">Isi nama siswa dan guru sekali. Nama itu dipakai di absensi, nilai, Tabungan Siswa, surat, dan Dana BOS (SPJ), lalu dokumennya dicetak dari aplikasi. Periksa contoh dokumen di bawah dan bandingkan dengan format dinas atau yayasan Anda sebelum membeli.</p>
-<div class="aksi">
-<a class="btn" href="tools-sekolah-all-in-one.html">Lihat demo gratis</a>
-<a class="btn alt" href="https://wa.me/6287787255806?text=Halo%20Siswa%20Telatan%2C%20saya%20mau%20bertanya%20soal%20DewantoroLABS.%20Paket%20yang%20saya%20pertimbangkan%3A%20...%20Pertanyaan%20saya%3A%20...">Tanya via WhatsApp</a>
-</div>
-<a class="video-link" href="https://youtu.be/JGYTzuc8fHg">Tonton video cara pakai</a>
-<ol class="jalur" aria-label="Jalur semester"><li><a href="#isi"><b>01</b><span>Awal semester</span></a></li><li><a href="#isi"><b>02</b><span>KBM</span></a></li><li><a href="#isi"><b>03</b><span>Nilai</span></a></li><li><a href="#isi"><b>04</b><span>Rapor dan tutup</span></a></li><li><a href="#paket"><b>05</b><span>Akreditasi</span></a></li></ol>
-<ul class="harga-chip" aria-label="Harga promo sekali bayar">
-<li><b>Paket Guru</b><span class="nominal">Rp300.000</span><span>sekali bayar, normal Rp399.000</span></li>
-<li><b>Paket Sekolah</b><span class="nominal">Rp600.000</span><span>sekali bayar, normal Rp799.000</span></li>
-<li><b>Paket Akreditasi</b><span class="nominal">Rp699.000</span><span>sekali bayar, normal Rp949.000</span></li>
-</ul>
-<ul class="bukti-angka">
-<li><b>11 alat</b> satu aplikasi</li>
-<li><b>100% offline</b> tanpa internet</li>
-<li><b>Sekali bayar</b> bukan langganan</li>
-<li>Promo s.d. <b>31 Januari 2027</b></li>
-</ul>
-</div>
-<figure class="bukti">
-<button type="button" data-doc="galeri/absensi.png" data-judul="Daftar hadir siswa dan rekap kehadiran" aria-label="Lihat daftar hadir siswa utuh, Paket Guru, data contoh"><img src="galeri/absensi.png" width="1700" height="3105" fetchpriority="high" alt="Daftar hadir siswa kelas 5A bulan Desember 2026 dari data contoh, ada tulisan DEMO"></button>
-<figcaption><b>Daftar hadir siswa dari Paket Guru,</b> data contoh kelas 5A selama satu bulan. Sesudah membeli, dokumen dicetak dengan data kelas Anda dan tanpa tulisan DEMO.<span class="klik">Tekan gambar untuk melihat dokumen utuh</span></figcaption>
-</figure>
-</div></div></header>
-
-<main class="in">
-
-<section id="harga-ringkas" class="ringkas-harga" aria-label="Ringkasan harga paket">
-<h2>Ringkasan harga</h2>
-<ul>
-<li><b>Paket Guru</b> <span class="nominal">Rp300.000</span> sekali bayar, harga promo s.d. 31 Januari 2027, sesudah itu Rp399.000. 4 alat kelas, untuk 2 laptop atau HP.</li>
-<li><b>Paket Sekolah</b> <span class="nominal">Rp600.000</span> sekali bayar, harga promo s.d. 31 Januari 2027, sesudah itu Rp799.000. 11 alat, untuk 5 laptop atau HP.</li>
-<li><b>Paket Akreditasi</b> <span class="nominal">Rp699.000</span> sekali bayar, harga promo s.d. 31 Januari 2027, sesudah itu Rp949.000. Isi Paket Sekolah ditambah modul akreditasi, untuk 5 laptop atau HP.</li>
-</ul>
-</section>
-
-<section id="adegan">
-<h2>Pilih pekerjaan Anda, lihat dokumen jadinya</h2>
-<p class="sub">Contoh di bawah memakai data contoh, sama seperti di demo gratis.</p>
-<div class="adegan-pilih" role="tablist" aria-label="Pilih peran">
-<button type="button" role="tab" id="tab-guru" aria-controls="adegan-guru" aria-selected="true" data-adegan="adegan-guru">Guru dan Wali Kelas</button>
-<button type="button" role="tab" id="tab-tu" aria-controls="adegan-tu" aria-selected="false" tabindex="-1" data-adegan="adegan-tu">Tata Usaha</button>
-<button type="button" role="tab" id="tab-bendahara" aria-controls="adegan-bendahara" aria-selected="false" tabindex="-1" data-adegan="adegan-bendahara">Bendahara</button>
-<button type="button" role="tab" id="tab-kepsek" aria-controls="adegan-kepsek" aria-selected="false" tabindex="-1" data-adegan="adegan-kepsek">Kepala Sekolah</button>
-</div>
-<div class="adegan-panel" role="tabpanel" id="adegan-guru" aria-labelledby="tab-guru">
-<p class="label-paket">Paket Guru, data contoh</p>
-<ol>
-<li><b>Pagi hari</b>Kelas 5A dengan 28 siswa contoh. Kehadiran 20 hari tercatat dan rekapnya perlu dibuat.</li>
-<li><b>Yang dikerjakan aplikasi</b>Rekap hadir, sakit, izin, dan alpa dihitung dari absensi harian. Nilai dan Tabungan Siswa memakai nama siswa yang sama, jadi nama tidak diketik ulang.</li>
-<li><b>Dokumen jadi</b>Daftar hadir satu bulan, leger nilai kelas, dan buku Tabungan Siswa. Ketiganya siap dicetak.</li>
-</ol>
-<a class="ke-paket" href="#paket">Lihat paket untuk peran ini</a>
-</div>
-<div class="adegan-panel" role="tabpanel" id="adegan-tu" aria-labelledby="tab-tu" hidden>
-<p class="label-paket">Paket Sekolah, data contoh</p>
-<ol>
-<li><b>Pagi hari</b>Surat keluar butuh nomor agenda sebelum ditandatangani, dan nama siswa tidak boleh salah ketik.</li>
-<li><b>Yang dikerjakan aplikasi</b>Nomor agenda dibuat berurutan di perangkat ini. Bila surat dibuat di dua perangkat, nomornya bisa sama, jadi pakai satu perangkat untuk agenda surat. Nama diambil dari daftar siswa dan guru, jadi tidak diketik ulang di tiap surat.</li>
-<li><b>Dokumen jadi</b>Surat berkop sekolah dan buku agenda surat masuk dan keluar.</li>
-</ol>
-<a class="ke-paket" href="#paket">Lihat paket untuk peran ini</a>
-</div>
-<div class="adegan-panel" role="tabpanel" id="adegan-bendahara" aria-labelledby="tab-bendahara" hidden>
-<p class="label-paket">Paket Sekolah, data contoh</p>
-<ol>
-<li><b>Pagi hari</b>Uang Dana BOS bulan ini masuk dan keluar. Buktinya harus rapi sebelum pemeriksaan.</li>
-<li><b>Yang dikerjakan aplikasi</b>Buku Kas Umum dihitung dari transaksi yang Anda masukkan. Saldo bank dan saldo tunai dicatat terpisah.</li>
-<li><b>Dokumen jadi</b>Buku Kas Umum dan bukti kas pengeluaran. Ini alat bantu di sekolah, bukan aplikasi pelaporan resmi. Jangan membeli aplikasi ini memakai Dana BOSP.</li>
-</ol>
-<a class="ke-paket" href="#paket">Lihat paket untuk peran ini</a>
-</div>
-<div class="adegan-panel" role="tabpanel" id="adegan-kepsek" aria-labelledby="tab-kepsek" hidden>
-<p class="label-paket">Paket Sekolah, data contoh</p>
-<ol>
-<li><b>Pagi hari</b>Supervisi guru dan rencana kerja sekolah menunggu dibaca dan ditandatangani.</li>
-<li><b>Yang dikerjakan aplikasi</b>Skor supervisi dan catatan hasil pengamatan disimpan di alat Kepala Sekolah, bersama Daftar Bukti Kerja Kepala Sekolah.</li>
-<li><b>Dokumen jadi</b>Lembar supervisi guru dan lembar pengesahan rencana kerja.</li>
-</ol>
-<a class="ke-paket" href="#paket">Lihat paket untuk peran ini</a>
-</div>
-</section>
-
-<section id="contoh">
-<h2>Dokumen jadinya seperti ini</h2>
-<p class="sub">Tekan gambar untuk melihat dokumennya utuh. Nama dan angka di contoh ini bukan data sekolah sungguhan, dan ada tulisan DEMO di dokumennya. Sesudah membeli, dokumen dicetak dengan data sekolah Anda dan tanpa tulisan DEMO.</p>
-<div class="galeri">
-<figure><button type="button" data-doc="galeri/absensi.png" data-judul="Daftar hadir siswa dan rekap kehadiran"><img src="galeri/absensi.png" width="1700" height="3105" loading="lazy" alt="Contoh daftar hadir siswa dan rekap kehadiran dari data contoh, ada tulisan DEMO"></button><figcaption><b>Daftar hadir siswa (ada di semua paket).</b> Satu bulan penuh, dengan rekap hadir, sakit, izin, dan alpa.<span class="klik">Tekan untuk melihat dokumen utuh</span></figcaption></figure>
-<figure><button type="button" data-doc="galeri/laporan-bos.png" data-judul="Buku Kas Umum Dana BOS"><img src="galeri/laporan-bos.png" width="1500" height="1210" loading="lazy" alt="Contoh Buku Kas Umum Dana BOS dari data contoh, ada tulisan DEMO"></button><figcaption><b>Buku Kas Umum Dana BOS (Paket Sekolah dan Paket Akreditasi).</b> Contohnya memakai data bulan Januari.<span class="klik">Tekan untuk melihat dokumen utuh</span></figcaption></figure>
-<figure><button type="button" data-doc="galeri/program-tahunan.png" data-judul="Program tahunan perangkat pembelajaran"><img src="galeri/program-tahunan.png" width="1320" height="665" loading="lazy" alt="Contoh program tahunan dari data contoh, ada tulisan DEMO"></button><figcaption><b>Program tahunan (ada di semua paket).</b> Dibuat di alat Perangkat Pembelajaran dari tujuan pembelajaran dan jumlah jam pelajaran yang Anda isi.<span class="klik">Tekan untuk melihat dokumen utuh</span></figcaption></figure>
-<figure><button type="button" data-doc="galeri/leger-nilai.png" data-judul="Leger nilai kelas"><img src="galeri/leger-nilai.png" width="1320" height="1767" loading="lazy" alt="Contoh leger nilai kelas dari data contoh, ada tulisan DEMO"></button><figcaption><b>Leger nilai kelas (ada di semua paket).</b> Untuk catatan wali kelas di sekolah. Rapor tetap dibuat lewat e-Rapor.<span class="klik">Tekan untuk melihat dokumen utuh</span></figcaption></figure>
-<figure><button type="button" data-doc="galeri/buku-tabungan.png" data-judul="Buku Tabungan Siswa"><img src="galeri/buku-tabungan.png" width="1320" height="753" loading="lazy" alt="Contoh buku Tabungan Siswa dari data contoh, ada tulisan DEMO"></button><figcaption><b>Buku Tabungan Siswa (ada di semua paket).</b> Setoran, penarikan, dan sisa uang tiap siswa.<span class="klik">Tekan untuk melihat dokumen utuh</span></figcaption></figure>
-<figure><button type="button" data-doc="galeri/inventaris.png" data-judul="Kartu inventaris ruangan"><img src="galeri/inventaris.png" width="1320" height="10761" loading="lazy" alt="Contoh kartu inventaris ruangan dari data contoh, ada tulisan DEMO"></button><figcaption><b>Kartu inventaris ruangan atau KIR (Paket Sekolah dan Paket Akreditasi).</b> Barang di tiap ruangan, keadaannya, dan nilainya.<span class="klik">Tekan untuk melihat dokumen utuh</span></figcaption></figure>
-</div>
-</section>
-
-<section id="isi">
-<h2>Isi paketnya apa saja?</h2>
-<p class="sub">Paket Guru berisi 4 alat untuk pekerjaan kelas. Paket Sekolah berisi 11 alat, yaitu 4 alat kelas itu ditambah 7 alat untuk pekerjaan sekolah. Paket Akreditasi berisi 11 alat itu ditambah modul akreditasi. Di demo gratis, kesebelas alat bisa dibuka untuk melihat data contohnya. Isi modul akreditasi tidak bisa dicoba di demo, yang terlihat hanya namanya dan harganya. Tiap alat diberi label paketnya.</p>
-<p class="grup-label"><i style="background:var(--cat-kelas)"></i>Kelas saya<span>termasuk Paket Guru</span></p><div class="baris-alat-etalase"><span class="ubin t-kelas"><svg class="ic" aria-hidden="true"><use href="#i-perangkat"/></svg></span><span class="tumbuh"><b>Perangkat Pembelajaran</b><p>Tujuan pembelajaran, program tahunan dan semester, modul ajar, jurnal mengajar, dan analisis hasil belajar.</p></span></div><div class="baris-alat-etalase"><span class="ubin t-kelas"><svg class="ic" aria-hidden="true"><use href="#i-absensi"/></svg></span><span class="tumbuh"><b>Absensi</b><p>Kehadiran siswa dan guru, rekap sakit, izin, dan alpa, jurnal kelas, dan surat izin.</p></span></div><div class="baris-alat-etalase"><span class="ubin t-kelas"><svg class="ic" aria-hidden="true"><use href="#i-wali"/></svg></span><span class="tumbuh"><b>Wali Kelas</b><p>Nilai dan leger, kehadiran, catatan wali kelas, dan kokurikuler.</p></span></div><div class="baris-alat-etalase"><span class="ubin t-kelas"><svg class="ic" aria-hidden="true"><use href="#i-tabungan"/></svg></span><span class="tumbuh"><b>Tabungan Siswa</b><p>Setoran dan penarikan tiap siswa, sisa uangnya, rekap kelas, dan buku Tabungan Siswa.</p></span></div><p class="grup-label"><i style="background:var(--cat-kantor)"></i>Kantor dan uang sekolah<span>2 alat</span></p><div class="baris-alat-etalase"><span class="ubin t-kantor"><svg class="ic" aria-hidden="true"><use href="#i-tu"/></svg></span><span class="tumbuh"><b>Administrasi TU</b><p>Buku induk siswa, agenda surat masuk dan keluar, nomor surat, dan mutasi siswa.</p></span><span class="chip-paket">Paket Sekolah</span></div><div class="baris-alat-etalase"><span class="ubin t-kantor"><svg class="ic" aria-hidden="true"><use href="#i-bos"/></svg></span><span class="tumbuh"><b>Dana BOS (SPJ)</b><p>Buku Kas Umum, buku pembantu, K7A, SPTJM, dan bukti kas pengeluaran.</p></span><span class="chip-paket">Paket Sekolah</span></div><p class="grup-label"><i style="background:var(--cat-program)"></i>Program dan pimpinan<span>2 alat</span></p><div class="baris-alat-etalase"><span class="ubin t-program"><svg class="ic" aria-hidden="true"><use href="#i-kepsek"/></svg></span><span class="tumbuh"><b>Kepala Sekolah</b><p>Rencana kerja jangka menengah dan rencana kerja tahunan, supervisi guru, Daftar Bukti Kerja Kepala Sekolah, dan notulen rapat. Daftar itu bukan modul akreditasi.</p></span><span class="chip-paket">Paket Sekolah</span></div><div class="baris-alat-etalase"><span class="ubin t-program"><svg class="ic" aria-hidden="true"><use href="#i-waka"/></svg></span><span class="tumbuh"><b>Waka Kurikulum</b><p>Pembagian tugas mengajar, jumlah jam mengajar tiap guru, surat keputusan pembagian tugas, dan jadwal.</p></span><span class="chip-paket">Paket Sekolah</span></div><p class="grup-label"><i style="background:var(--cat-barang)"></i>Barang, buku, dan alat<span>3 alat</span></p><div class="baris-alat-etalase"><span class="ubin t-barang"><svg class="ic" aria-hidden="true"><use href="#i-sarpras"/></svg></span><span class="tumbuh"><b>Sarpras</b><p>Daftar barang di ruangan dan barang sekolah, peminjaman, dan pemeliharaan.</p></span><span class="chip-paket">Paket Sekolah</span></div><div class="baris-alat-etalase"><span class="ubin t-barang"><svg class="ic" aria-hidden="true"><use href="#i-perpus"/></svg></span><span class="tumbuh"><b>Perpustakaan</b><p>Daftar buku dan jumlahnya, anggota, pinjam dan kembali, label buku, dan kartu anggota.</p></span><span class="chip-paket">Paket Sekolah</span></div><div class="baris-alat-etalase"><span class="ubin t-barang"><svg class="ic" aria-hidden="true"><use href="#i-lab"/></svg></span><span class="tumbuh"><b>Laboratorium</b><p>Alat dan bahan, kartu stok, peminjaman, jadwal praktikum, dan jurnal.</p></span><span class="chip-paket">Paket Sekolah</span></div><p class="grup-label"><i style="background:var(--cat-akred)"></i>Akreditasi<span>termasuk Paket Akreditasi</span></p><div class="baris-alat-etalase"><span class="ubin t-akred"><svg class="ic" aria-hidden="true"><use href="#i-akred"/></svg></span><span class="tumbuh"><b>Modul Akreditasi</b><p>Bukti terkumpul dari pekerjaan harian Anda: catatan di Dana BOS, Kepala Sekolah, Perangkat Pembelajaran, Waka Kurikulum, dan Sarpras ditarik menjadi calon bukti per butir, Anda memeriksanya lalu memasukkannya, jadi tidak mulai dari folder kosong. DKA tidak mulai dari kertas kosong: drafnya tersusun dari bukti yang sudah terpetakan, tugas Anda memeriksa dan mengubahnya, bukan menulis dari nol. Asesor datang, bukti ketemu dalam hitungan detik: cari per butir, langsung terlihat mana yang sudah ada buktinya, mana yang belum, dan siapa penanggung jawabnya. Ini alat bantu menyiapkan bukti, bukan janji lolos atau peringkat, dan tidak mengisi Sispena. Penyusun DKA masih draf: periksa dan ubah isinya sebelum dipakai.</p></span><span class="chip-paket">Paket Akreditasi</span></div><p class="sub">Di aplikasi, lima kelompok ini selalu terlihat di Semua Alat. Beranda menampilkan kartu pekerjaan hari ini, dan Cari mengantar sampai ke itemnya, misalnya leger atau BKU.</p>
-</section>
-
-<section id="paket">
-<h2>Paket mana yang cocok untuk pekerjaan Anda?</h2>
-<p class="sub">Pilih menurut <b>pekerjaan</b>, bukan jumlah komputer. Kelas Anda sendiri: Paket Guru Rp300.000. Pekerjaan atas nama sekolah: Paket Sekolah Rp600.000. Sedang menyiapkan akreditasi: Paket Akreditasi Rp699.000. Harga itu harga promo s.d. 31 Januari 2027; harga normalnya Rp399.000, Rp799.000, dan Rp949.000.</p>
-<div class="toggle-harga" role="group" aria-label="Lihat harga promo atau harga normal"><button type="button" data-harga-mode="promo" aria-pressed="true">Harga promo s.d. 31 Januari 2027</button><button type="button" data-harga-mode="normal" aria-pressed="false">Harga normal sesudah promo</button></div>
-<div class="pilih">
-<article><p class="tanya">Untuk guru &amp; wali kelas</p><h3>Paket Guru</h3><p class="untuk">Administrasi kelas Anda sendiri.</p>
-<p class="harga"><span class="coret" data-coret>Rp399.000</span><b data-harga-promo="Rp300.000" data-harga-normal="Rp399.000">Rp300.000</b><span class="sekali" data-sekali-promo="sekali bayar · promo s.d. 31 Januari 2027" data-sekali-normal="sekali bayar · harga normal sesudah 31 Januari 2027">sekali bayar · promo s.d. 31 Januari 2027</span></p>
-<ul><li><b>4 alat kelas</b>: Perangkat Pembelajaran, Absensi, Wali Kelas, Tabungan Siswa</li><li>Untuk <b>2 laptop atau HP</b>, lisensi atas nama guru</li><li>Belajar sendiri lewat panduan dan video</li><li class="tidak">Tanpa alat TU, Dana BOS, dan modul akreditasi</li></ul>
-<a class="btn alt" href="https://wa.me/6287787255806?text=Halo%20Siswa%20Telatan%2C%20saya%20mau%20beli%20DewantoroLABS%20Paket%20Guru%20Rp300.000%20%28promo%20s.d.%2031%20Januari%202027%2C%20normal%20Rp399.000%2C%204%20alat%20kelas%2C%202%20perangkat%29.%20Nama%20lisensi%3A%20...%20Mohon%20info%20cara%20membayar%20dan%20menerima%20aplikasinya." target="_blank" rel="noopener">Beli Paket Guru Rp300.000 via WhatsApp</a></article>
-<article class="utama"><p class="lencana">Pilihan untuk satu sekolah</p><p class="tanya">Untuk satu sekolah</p><h3>Paket Sekolah</h3><p class="untuk">TU, bendahara, waka, kepala sekolah, perpus, lab, sarpras.</p>
-<p class="harga"><span class="coret" data-coret>Rp799.000</span><b data-harga-promo="Rp600.000" data-harga-normal="Rp799.000">Rp600.000</b><span class="sekali" data-sekali-promo="sekali bayar · promo s.d. 31 Januari 2027" data-sekali-normal="sekali bayar · harga normal sesudah 31 Januari 2027">sekali bayar · promo s.d. 31 Januari 2027</span></p>
-<ul><li><b>11 alat</b>: 4 alat kelas + TU, Dana BOS (SPJ), Sarpras, Waka, Kepala Sekolah, Perpustakaan, Laboratorium</li><li>Untuk <b>5 laptop atau HP</b>, lisensi atas nama sekolah</li><li>Ditemani mulai memakai aplikasi 30 menit lewat WhatsApp, pada jam yang disepakati sesudah pembayaran</li><li class="tidak">Tanpa modul akreditasi</li></ul>
-<a class="btn" href="https://wa.me/6287787255806?text=Halo%20Siswa%20Telatan%2C%20saya%20mau%20beli%20DewantoroLABS%20Paket%20Sekolah%20Rp600.000%20%28promo%20s.d.%2031%20Januari%202027%2C%20normal%20Rp799.000%2C%2011%20alat%2C%205%20perangkat%20untuk%20satu%20sekolah%29.%20Nama%20sekolah%2Flisensi%3A%20...%20Yang%20membayar%20%28sekolah%2Fyayasan%2Fkomite%29%3A%20...%20Mohon%20info%20cara%20membayar%20dan%20menerima%20aplikasinya." target="_blank" rel="noopener">Beli Paket Sekolah Rp600.000 via WhatsApp</a></article>
-<article><p class="tanya">Untuk tenggat akreditasi</p><h3>Paket Akreditasi</h3><p class="untuk">Sekolah yang sedang menyiapkan bukti akreditasi.</p>
-<p class="harga"><span class="coret" data-coret>Rp949.000</span><b data-harga-promo="Rp699.000" data-harga-normal="Rp949.000">Rp699.000</b><span class="sekali" data-sekali-promo="sekali bayar · promo s.d. 31 Januari 2027" data-sekali-normal="sekali bayar · harga normal sesudah 31 Januari 2027">sekali bayar · promo s.d. 31 Januari 2027</span></p>
-<ul><li><b>Semua isi Paket Sekolah</b> ditambah modul akreditasi</li><li>Bukti terkumpul dari pekerjaan harian, DKA tidak mulai dari kertas kosong</li><li>Asesor datang, bukti ketemu dalam hitungan detik per butir</li><li>Untuk <b>5 laptop atau HP</b>, lisensi atas nama sekolah</li><li>Ditemani mulai memakai aplikasi 30 menit lewat WhatsApp, bukan pendampingan akreditasi</li><li>Alat bantu bukti, bukan janji lolos; penyusun DKA masih draf, periksa sebelum dipakai</li></ul>
-<a class="btn alt" href="https://wa.me/6287787255806?text=Halo%20Siswa%20Telatan%2C%20saya%20mau%20beli%20DewantoroLABS%20Paket%20Akreditasi%20Rp699.000%20sekali%20bayar%20%28promo%20s.d.%2031%20Januari%202027%2C%20normal%20Rp949.000%2C%20semua%20isi%20Paket%20Sekolah%20ditambah%20modul%20akreditasi%2C%205%20perangkat%20untuk%20satu%20sekolah%29.%20Saya%20paham%20modul%20ini%20alat%20bantu%20menyiapkan%20bukti%2C%20bukan%20janji%20lolos%20atau%20peringkat%2C%20tidak%20mengisi%20atau%20mengunggah%20Sispena%2C%20dan%20penyusun%20DKA%20masih%20draf.%20Nama%20sekolah%2Flisensi%3A%20...%20Yang%20membayar%20%28sekolah%2Fyayasan%2Fkomite%29%3A%20...%20Mohon%20kirim%20invoice%20dan%20info%20cara%20membayar%20serta%20menerima%20aplikasinya." target="_blank" rel="noopener">Beli Paket Akreditasi Rp699.000 via WhatsApp</a></article>
-</div>
-<table class="banding"><caption class="sub" style="text-align:left;caption-side:top;padding:0 0 8px"><b>Perbandingan isi</b></caption>
-<thead><tr><th scope="col"></th><th scope="col">Guru<br><span data-harga-promo="Rp300.000" data-harga-normal="Rp399.000">Rp300.000</span></th><th scope="col" class="kolom-utama">Sekolah<br><span data-harga-promo="Rp600.000" data-harga-normal="Rp799.000">Rp600.000</span></th><th scope="col">Akreditasi<br><span data-harga-promo="Rp699.000" data-harga-normal="Rp949.000">Rp699.000</span></th></tr></thead>
+<section class="kertas" id="masalah" aria-labelledby="sakit-title"><div class="wrap">
+<p class="eyebrow">Cara lama</p>
+<h2 class="sec" id="sakit-title">Pekerjaan yang biasanya<br>dikerjakan dua kali.</h2>
+<div class="table-wrap tabel-cara"><table aria-label="Cara lama dibanding DewantoroLABS">
+<thead><tr><th>Pekerjaan</th><th>Cara lama</th><th>Dengan DewantoroLABS</th></tr></thead>
 <tbody>
-<tr><th scope="row">4 alat kelas</th><td class="ya">✓</td><td class="ya">✓</td><td class="ya">✓</td></tr>
-<tr><th scope="row">7 alat sekolah (TU, BOS, dll.)</th><td>–</td><td class="ya">✓</td><td class="ya">✓</td></tr>
-<tr><th scope="row">Modul akreditasi</th><td>–</td><td>–</td><td class="ya">✓</td></tr>
-<tr><th scope="row">Laptop atau HP yang bisa diaktifkan</th><td>2</td><td class="kolom-utama">5</td><td>5</td></tr>
-<tr><th scope="row">Tambah laptop atau HP, sekali bayar</th><td>Rp79.000</td><td class="kolom-utama">Rp99.000</td><td>Rp99.000</td></tr>
-<tr><th scope="row">Perpanjangan pembaruan per tahun, pilihan</th><td>Rp79.000</td><td class="kolom-utama">Rp149.000</td><td>Rp199.000</td></tr>
-<tr><th scope="row">Lisensi atas nama</th><td>Guru</td><td>Sekolah</td><td>Sekolah</td></tr>
-<tr><th scope="row">Ditemani mulai 30 menit</th><td>–</td><td class="ya">✓</td><td class="ya">✓</td></tr>
-</tbody></table>
-<div class="ketiga">
-<div><b>Naik paket bayar selisihnya</b><p>Total bayar Anda tidak pernah melebihi harga paket tujuan yang berlaku saat naik. Saat promo: Guru ke Sekolah tambah Rp300.000, Guru ke Akreditasi tambah Rp399.000, Sekolah ke Akreditasi tambah Rp99.000. Sesudah promo: Guru ke Sekolah tambah Rp400.000, Sekolah ke Akreditasi tambah Rp150.000. Data tetap dipakai.</p></div>
-<div><b>Tambah laptop atau HP</b><p>Paket Guru Rp79.000 per perangkat, Paket Sekolah dan Akreditasi Rp99.000 per perangkat, sekali bayar. Data di perangkat tambahan itu tersimpan sendiri dan tidak berpindah sendiri dari perangkat lain.</p></div>
-<div><b>Perpanjangan pembaruan</b><p>12 bulan pertama gratis. Sesudahnya pilihan per tahun: Guru Rp79.000, Sekolah Rp149.000, Akreditasi Rp199.000. Tanpa perpanjangan aplikasi tetap jalan.</p></div>
-</div>
-<div class="ragu"><p>Merangkap TU atau bendahara? Ambil Paket Sekolah sejak awal, jangan mulai dari Paket Guru. Sudah peringkat A dan lama dinilai lagi? Jangan beli Paket Akreditasi dulu. Belum yakin format dokumennya cocok? Buka demo gratis dan periksa contoh dokumennya sebelum membayar.</p>
-<a class="btn alt" href="tools-sekolah-all-in-one.html">Coba demo gratis</a></div>
-</section>
+<tr><td>Catat pengeluaran</td><td>Ditulis di buku atau berkas terpisah, lalu disalin lagi pada akhir bulan</td><td>Dicatat sebagai draf, diperiksa, lalu difinalkan dan terkunci</td></tr>
+<tr><td>Saldo</td><td>Dihitung ulang, selisih dicari manual</td><td>Dihitung dari transaksi final saja. Draf tidak mengubah saldo.</td></tr>
+<tr><td>SPJ akhir bulan</td><td>BKU disalin ke format SPJ, nomor bukti dicek satu-satu</td><td>SPJ dibuat dari transaksi final pada periode yang dipilih, siap cetak dengan kop sekolah dan ruang tanda tangan</td></tr>
+<tr><td>Salah sesudah final</td><td>Baris dicoret atau dihapus tanpa catatan perubahan</td><td>Koreksi dua langkah dengan petunjuk, baris lama tetap terlihat</td></tr>
+<tr><td>Absensi Guru dan Siswa</td><td>Tanda di kertas, rekap dihitung ulang akhir bulan</td><td>Tanda absensi dicatat satu kali dan rekap bulan ini terhitung dari tanda tersebut</td></tr>
+<tr><td>Akreditasi</td><td>Bukti dikumpulkan menjelang visitasi dari berkas yang tersebar</td><td>Ditautkan sedikit demi sedikit, yang kurang kelihatan lebih awal</td></tr>
+<tr><td>Data dan backup</td><td>Berkas tersebar, tidak jelas mana yang terakhir</td><td>Data aplikasi di perangkat sendiri, backup satu berkas berkode pemeriksa, pulih dengan konfirmasi isi</td></tr>
+<tr><td>Internet mati</td><td>Berkas online tidak bisa dibuka</td><td>Sesudah dibuka sekali saat online, jalan offline di browser yang sama</td></tr>
+</tbody></table></div>
+<p class="bridge">Transaksi final di BKU langsung menjadi baris SPJ. Anda tidak menyalinnya lagi.</p>
+</div></section>
 
-<section id="beli" data-slot-wa-penjual="6287787255806">
-<h2>Cara membeli</h2>
-<div class="kotak"><h3>Yang membayar bisa yayasan atau komite</h3><p>Yang membayar bisa yayasan atau komite sekolah. Invoice diterbitkan atas nama sekolah atau yayasan/komite yang membayar, lisensi atas nama sekolah yang memakai. Kepala sekolah atau TU mengajukan, yayasan atau komite menyetujui dan membayar, invoice mencatat nama pembayar dan persetujuannya. Jangan membeli aplikasi ini memakai Dana BOSP.</p></div>
-<p class="sub">Anda membeli lewat WhatsApp penjual, <b>Siswa Telatan</b>, di <a href="https://wa.me/6287787255806?text=Halo%20Siswa%20Telatan%2C%20saya%20mau%20bertanya%20soal%20DewantoroLABS.%20Paket%20yang%20saya%20pertimbangkan%3A%20...%20Pertanyaan%20saya%3A%20..." target="_blank" rel="noopener">+62 877-8725-5806</a>. Anda tidak perlu membuat akun. Tombol beli di bagian paket membuka WhatsApp dengan pesan yang sudah terisi nama paket, isi alat, dan harganya.</p>
-<div class="ragu" style="margin-bottom:14px"><p><b>Sudah membeli?</b> Tautan ini membuka versi berbayar, bukan demo gratis. Versi berbayar perlu kode aktivasi dari penjual sesudah pembayaran diperiksa.</p>
-<a class="btn alt" href="https://app.dewantoro.vvpp.cc/">Buka versi berbayar (perlu kode aktivasi)</a></div>
-<ol class="langkah">
-<li><b>Tekan tombol beli</b> pada paket pilihan Anda. Pesan WhatsApp-nya sudah terisi paket dan harga. Lengkapi nama lisensi Anda, lalu kirim pesan itu.</li>
-<li><b>Terima invoice dari penjual</b> di WhatsApp. Invoice menyebut nomor invoice, nama lisensi, paket, isi paket, total yang harus dibayar, tujuan pembayaran, dan batas waktu bayar. Periksa nama paket dan totalnya sebelum membayar. Bila naik paket, invoice menyebut harga paket tujuan, yang sudah dibayar untuk lisensi itu, dan tambahannya.</li>
-<li><b>Bayar sesuai invoice itu.</b> Pembayaran belum bisa dilakukan otomatis di halaman ini. Jangan membayar tanpa invoice, dan jangan membayar ke nomor atau rekening selain tujuan yang tertulis di invoice. Kirim bukti bayar ke penjual di percakapan yang sama.</li>
-<li><b>Penjual memeriksa pembayaran</b>, lalu mengirim tanda terima pembayaran beserta file aplikasi. Simpan invoice dan tanda terima itu sebagai bukti pembelian untuk aktivasi, naik paket, dan ganti perangkat.</li>
-<li><b>Terima file aplikasi</b> dari penjual sesudah pembayaran diperiksa: aplikasi Windows, versi browser sebagai cadangan, panduan aktivasi, dan panduan mulai 15 menit.</li>
-<li><b>Aktifkan aplikasi.</b> Pasang aplikasi Windows, atau buka versi browser di browser. Kirim ID instalasi perangkat itu ke penjual, lalu tempel kode aktivasi balasan penjual ke aplikasi. Tiap perangkat punya ID instalasi dan kode aktivasi sendiri. Satu kode aktivasi hanya berlaku untuk satu ID instalasi, jadi perangkat kedua harus mengirim ID instalasinya sendiri.</li>
+<section class="kertas" id="paket" aria-labelledby="paket-title"><div class="wrap">
+<p class="eyebrow">Paket dan isinya</p>
+<h2 class="sec" id="paket-title">Isi tiap paket.</h2>
+<p class="lead">Pilih paket untuk melihat isinya. Menu di luar paket tetap terlihat dengan tanda terkunci.</p>
+<div data-paket-tabs-root data-prefix="isi"></div>
+<p class="note" style="margin-top:18px">Perangkat tambahan Rp149.000 per perangkat. Naik paket membayar selisih harga paket. Pembeli lama tetap memakai jatah perangkat pada lisensi lamanya.</p>
+</div></section>
+
+<section class="coba-band" id="periksa" aria-labelledby="periksa-title"><div class="wrap">
+<p class="eyebrow">Periksa sebelum bayar</p>
+<h2 class="sec" id="periksa-title">Periksa contoh dokumen sebelum membeli</h2>
+<ol class="coba-labels">
+<li><span class="no">LANGKAH 1</span><b>Catat pengeluaran</b>Gunakan formulir contoh di bagian atas halaman ini. Periksa baris final yang masuk SPJ dan baris draf yang belum mengubah saldo.</li>
+<li><span class="no">LANGKAH 2</span><b>Unduh contoh dokumen</b><a href="contoh-dokumen.html">Contoh BKU, SPJ, rekap, dan bukti</a> dengan kop nama sekolah Anda, serta contoh invoice dan sertifikat lisensi.</li>
+<li><span class="no">LANGKAH 3</span><b>Pilih paket dan sumber dana</b>Formulir pembelian menanyakan sumber dana lebih dulu. Sesudah sumber dana dipilih, tombol WhatsApp aktif dan pesan berisi paket serta harga.</li>
 </ol>
-</section>
+<p><button class="btn biru" id="install-btn" type="button" hidden>Pasang aplikasi di layar utama</button></p>
+<p class="note" id="install-msg" role="status" aria-live="polite"></p>
+</div></section>
 
-<section>
-<h2>Syarat yang perlu diketahui</h2>
-<div class="kotak"><ul>
-<li><b>Isi tiap paket.</b> Paket Guru berisi 4 alat kelas: Perangkat Pembelajaran, Absensi, Wali Kelas, dan Tabungan Siswa. Lisensinya atas nama guru pembeli, untuk 2 laptop atau HP. Paket Sekolah berisi 11 alat: 4 alat kelas itu ditambah Administrasi TU, Dana BOS (SPJ), Sarpras, Waka Kurikulum, Kepala Sekolah, Perpustakaan, dan Laboratorium. Lisensinya atas nama sekolah, untuk 5 laptop atau HP. Penjual menemani pembeli Paket Sekolah mulai memakai aplikasi selama 30 menit. Guru yang merangkap tata usaha, bendahara, atau jabatan sekolah lain memakai Paket Sekolah, berapa pun komputernya.</li>
-<li><b>Paket Akreditasi Rp699.000 promo sekali bayar s.d. 31 Januari 2027, harga normal Rp949.000.</b> Isinya semua isi Paket Sekolah ditambah modul akreditasi, lisensi atas nama sekolah untuk 5 laptop atau HP. Bukti terkumpul dari pekerjaan harian Anda: catatan di Dana BOS, Kepala Sekolah, Perangkat Pembelajaran, Waka Kurikulum, dan Sarpras ditarik menjadi calon bukti per butir, Anda memeriksanya lalu memasukkannya, jadi tidak mulai dari folder kosong. DKA tidak mulai dari kertas kosong: drafnya tersusun dari bukti yang sudah terpetakan, tugas Anda memeriksa dan mengubahnya, bukan menulis dari nol. Asesor datang, bukti ketemu dalam hitungan detik: cari per butir, langsung terlihat mana yang sudah ada buktinya, mana yang belum, dan siapa penanggung jawabnya. Ini alat bantu menyiapkan bukti, bukan janji lolos atau peringkat, dan tidak mengisi Sispena. Modul ini bukan produk resmi BSANP, BAN-PDM, atau Kemendikdasmen, bukan janji lolos atau peringkat, tidak mengisi atau mengunggah Sispena atas nama sekolah, dan persen kelengkapan bukti di dalamnya bukan skor dan bukan perkiraan peringkat. Penyusun DKA masih draf karena redaksi indikatornya belum dikunci dari panduan resmi: teksnya berlabel DRAFT, tombol salin final untuk Sispena terkunci, dan sekolah wajib memeriksa draf itu sebelum dipakai. Kerangka KSP dan kalender akademik berlabel draf, bukan dokumen final. Sebagian bukti diambil dari catatan di 5 alat (Dana BOS (SPJ), Kepala Sekolah, Perangkat Pembelajaran, Waka Kurikulum, Sarpras) dan Anda memeriksa bukti itu sebelum dimasukkan; bukti lain dicatat sendiri. Demo gratis tidak membuka isi modul.</li>
-<li><b>Aktif di beberapa perangkat tidak berarti datanya tersambung.</b> Paket Guru boleh aktif di 2 laptop atau HP, Paket Sekolah dan Paket Akreditasi di 5 laptop atau HP. Perangkat tambahan bisa dibeli sekali bayar dan jatah lisensi yang sama bertambah permanen: Paket Guru Rp79.000 per perangkat, Paket Sekolah dan Paket Akreditasi Rp99.000 per perangkat. Pembayaran perangkat tambahan tidak dihitung sebagai kredit naik paket. Data tiap perangkat tetap tersimpan sendiri-sendiri dan tidak sinkron otomatis ke perangkat lain. Data dipindah memakai file cadangan. Memulihkan file cadangan mengganti seluruh data di perangkat tujuan, bukan menggabungkan dua data.</li>
-<li><b>File yang diterima pembeli.</b> Pembeli menerima <b>aplikasi Windows</b> dan <b>versi browser</b> sebagai cadangan. Aplikasi Windows menyimpan data di folder aplikasi. Versi browser menyimpan data di browser. Data keduanya tidak otomatis sama. Pakai satu saja di tiap perangkat, lalu pindah data memakai file cadangan bila perlu. Mengaktifkan keduanya di komputer yang sama memakai dua jatah perangkat terdaftar.</li>
-<li><b>Bayar sekali untuk aplikasi yang dibeli.</b> Perbaikan dan pembaruan kecil gratis selama 12 bulan sejak aktivasi pertama. Sesudah 12 bulan, pembaruan kecil gratis itu berhenti dan aplikasi yang sudah dibeli tetap bisa dipakai. Perpanjangan pembaruan sesudah 12 bulan bersifat pilihan, per tahun: Paket Guru Rp79.000, Paket Sekolah Rp149.000, Paket Akreditasi Rp199.000. Perpanjangan berisi perbaikan dan pembaruan kecil, termasuk penyesuaian format dan instrumen akreditasi yang terbit dalam masa perpanjangan aktif. Tanpa perpanjangan aplikasi tetap jalan; yang berhenti hanya pembaruannya. Ganti perangkat gratis 1 kali dalam 12 bulan, dengan bukti pembelian.</li>
-<li><b>Garansi 7 hari bila aplikasi tidak bisa dipakai.</b> Uang kembali bila, dalam 7 hari sejak file diterima, aplikasi tidak bisa dibuka, aktivasi gagal, atau pekerjaan utama aplikasi tidak jalan di perangkat Anda dan penjual tidak bisa memperbaikinya. Ajukan lewat WhatsApp penjual dengan bukti pembelian; uang dikembalikan ke tujuan pembayaran Anda sesudah penjual memeriksa kendalanya. Garansi ini tidak berlaku bila Anda berubah pikiran sesudah aplikasi aktif dan dipakai. Lihat demo gratis dulu sebelum membeli.</li>
-<li><b>Naik paket dihitung dari yang sudah dibayar.</b> Naik paket bayar selisihnya saja, dihitung dari yang sudah dibayar untuk satu lisensi ke harga paket tujuan yang berlaku saat naik. Saat promo: Guru ke Sekolah tambah Rp300.000, Guru ke Akreditasi tambah Rp399.000, Sekolah ke Akreditasi tambah Rp99.000. Sesudah promo: Guru Rp399.000 ke Sekolah Rp799.000 tambah Rp400.000, ke Akreditasi Rp949.000 tambah Rp550.000; Sekolah Rp799.000 ke Akreditasi tambah Rp150.000. Bila membeli saat promo lalu naik sesudah promo, tambahannya adalah harga tujuan saat naik dikurangi yang sudah dibayar. Total tidak melebihi harga tujuan yang berlaku saat naik; pembayaran beberapa lisensi tidak bisa digabung. Data yang sudah diisi dan perangkat yang sudah aktif tetap dipakai. Lisensi lama yang membuka semua 11 alat tetap membuka 11 alat itu, tetapi tidak otomatis termasuk modul akreditasi. Bila naik dari Paket Guru atas nama pribadi ke Paket Sekolah atau Paket Akreditasi, lisensi barunya atas nama sekolah dan kode aktivasi diterbitkan ulang atas nama itu.</li>
-<li><b>Alat bantu, bukan pengganti aplikasi resmi.</b> DewantoroLABS tidak menggantikan Dapodik, e-Rapor, ARKAS, atau SLiMS. Jangan membeli aplikasi ini memakai Dana BOSP. Petunjuk teknis BOSP melarang dana itu dipakai membeli perangkat lunak pelaporan dan pendataan. Pembayaran harus dari dana pribadi, yayasan, komite, atau sumber lain yang memang boleh dipakai untuk membeli aplikasi ini, dan sumber itu dicatat pembeli sendiri di invoice.</li>
+<section class="kertas" aria-labelledby="cocok-title"><div class="wrap">
+<p class="eyebrow">Dibaca sebelum beli</p>
+<h2 class="sec" id="cocok-title">Siapa yang cocok,<br>siapa yang tidak</h2>
+<div class="dua-halaman">
+<div class="map-page kiri"><span class="tab-label stabilo">Cocok</span>
+<h3>Cocok kalau</h3>
+<ul class="check">
+<li>Guru yang masih menghitung rekap absensi secara manual pada akhir bulan.</li>
+<li>Bendahara sekolah kecil yang masih menyalin baris BKU ke SPJ setiap akhir bulan.</li>
+<li>Sekolah yang akan visitasi yang buktinya mau dikumpulkan sedikit demi sedikit.</li>
+<li>Pembelian dibayar dari dana komite, yayasan, atau pribadi, dan salinan cadangan dibuat berkala.</li>
 </ul></div>
-</section>
+<div class="spine" aria-hidden="true"><i></i><i></i><i></i></div>
+<div class="map-page kanan"><span class="tab-label">Jangan beli</span>
+<h3>Aplikasi ini tidak cocok bila</h3>
+<ul class="check">
+<li>Anda memerlukan pengganti Dapodik, ARKAS, atau e-Rapor. Aplikasi resmi tersebut tetap harus dipakai.</li>
+<li>Anda mengharapkan jaminan lolos akreditasi. Keputusan akreditasi berada pada asesor.</li>
 
-<section id="sistem">
-<h2>Perangkat yang dibutuhkan dan versi aplikasi</h2>
-<p class="sub">DewantoroLABS dipasang sebagai aplikasi Windows di laptop. Versi browser ikut dikirim sebagai cadangan. Anda tidak perlu membuat akun, dan data sekolah tidak disimpan di komputer penjual. Aplikasi Windows menyimpan data di folder aplikasi. Versi browser menyimpan data di browser. Data keduanya tidak otomatis sama.</p>
-<div class="spek">
-<div class="kotak"><h3>Perangkat yang dibutuhkan</h3><ul>
-<li>Windows 10 atau 11 untuk aplikasi Windows. Versi browser dibuka di browser yang masih diperbarui, misalnya Chrome, Edge, Firefox, atau Safari.</li>
-<li>Ruang kosong paling sedikit 50 MB untuk file aplikasi, data, dan file cadangan.</li>
-<li>Printer untuk mencetak dokumen. Ukuran kertas tiap dokumen terlihat di pratinjau cetak. Periksa ukuran itu dan kertas di printer Anda sebelum mencetak banyak.</li>
-<li>Internet hanya untuk mengunduh aplikasi dan bertukar kode aktivasi lewat WhatsApp. Sesudah aktif, aplikasi dipakai tanpa internet.</li>
-<li>Pakai aplikasi Windows atau versi browser, pilih satu saja di tiap perangkat. Kalau memakai versi browser, selalu buka file yang sama di browser yang sama. Jangan memakai mode privat dan jangan menghapus data situs di browser itu.</li>
-</ul></div>
-<div class="kotak"><h3>Versi 2026.12.17</h3><ul>
-<li>Paket Guru berisi 4 alat kelas. Paket Sekolah berisi 11 alat. Paket Akreditasi berisi 11 alat ditambah modul akreditasi. Ketiganya ada di aplikasi Windows dan versi browser.</li>
-<li>Demo gratis hanya untuk melihat data contoh. Alat di demo diberi label paketnya, dan contoh dokumennya ada tulisan DEMO.</li>
-<li>Tiap perangkat diaktifkan sendiri. Sertifikat lisensi bisa dicetak dari aplikasi.</li>
-<li>Pembeli menerima panduan aktivasi dan panduan mulai 15 menit.</li>
-<li>Perbaikan dan pembaruan kecil gratis selama 12 bulan sejak aktivasi pertama.</li>
+<li>Anda memerlukan data yang tersimpan di server dan dibuka banyak orang bersamaan, atau tidak dapat membuat salinan cadangan berkala.</li>
 </ul></div>
 </div>
-</section>
+</div></section>
 
-<section id="faq">
-<h2>Pertanyaan sebelum membeli</h2>
-<details class="faq"><summary>Apakah harus selalu ada internet?</summary><p>Tidak. Internet hanya untuk mengunduh file dan bertukar kode aktivasi lewat WhatsApp. Sesudah aktif, alat di paket Anda dipakai tanpa internet.</p></details>
-<details class="faq"><summary>Data saya disimpan di mana?</summary><p>Di perangkat Anda sendiri. Aplikasi Windows menyimpan data di folder aplikasi. Versi browser menyimpan data di browser. Data tidak dikirim ke penjual. Data di perangkat yang berbeda dan data di aplikasi Windows serta versi browser tidak sinkron otomatis. Karena itu, unduh file cadangan terkunci kata sandi secara berkala dan simpan di tempat lain. Baca juga bagian Privasi dan data sekolah di bawah.</p></details>
-<details class="faq"><summary>Kalau aktif di dua perangkat, datanya sama?</summary><p>Tidak otomatis sama. Data tiap perangkat tersimpan sendiri dan dipindah memakai file cadangan. Rinciannya ada di bagian Syarat yang perlu diketahui di atas.</p></details>
-<details class="faq"><summary>Ganti laptop, lisensi hangus?</summary><p>Tidak. Ganti perangkat gratis 1 kali dalam 12 bulan. Kirim ID instalasi perangkat baru ke penjual, beserta bukti pembelian.</p></details>
-<details class="faq"><summary>Saya guru merangkap tata usaha atau bendahara. Ambil paket apa?</summary><p>Paket Sekolah. Administrasi TU dan Dana BOS (SPJ) adalah pekerjaan atas nama sekolah. Kedua alat itu termasuk Paket Sekolah, berapa pun komputer yang Anda pakai, termasuk kalau sekolah Anda hanya punya satu komputer. Paket Guru hanya berisi 4 alat kelas: Perangkat Pembelajaran, Absensi, Wali Kelas, dan Tabungan Siswa.</p></details>
-<details class="faq"><summary>Sudah beli Paket Guru, bisa naik ke Paket Sekolah?</summary><p>Bisa, bayar selisihnya saja. Saat promo tambah Rp300.000 (total Rp600.000); sesudah promo, dari harga normal Guru Rp399.000 ke Sekolah Rp799.000 tambah Rp400.000. Tambahan dihitung dari yang sudah Anda bayar untuk satu lisensi ke harga tujuan yang berlaku saat naik, dan perangkat yang sudah aktif tetap dipakai. Rincian lengkapnya ada di bagian Syarat yang perlu diketahui di atas.</p></details>
-<details class="faq"><summary>Paket Akreditasi sudah bisa dibeli? Harganya berapa?</summary><p>Sudah bisa dibeli, Rp699.000 sekali bayar harga promo s.d. 31 Januari 2027, sesudah itu Rp949.000, untuk 5 laptop atau HP atas nama sekolah. Naik dari Paket Sekolah saat promo tambah Rp99.000, sesudah promo tambah Rp150.000. Modul ini alat bantu menyiapkan bukti, bukan janji lolos atau peringkat, tidak mengisi Sispena, dan penyusun DKA masih draf. Rincian isi dan batasnya ada di bagian Syarat yang perlu diketahui di atas.</p></details>
-<details class="faq"><summary>Harga promo sampai kapan, sesudah itu berapa?</summary><p>Harga promo berlaku s.d. 31 Januari 2027: Paket Guru Rp300.000, Paket Sekolah Rp600.000, Paket Akreditasi Rp699.000, semuanya sekali bayar. Sesudah tanggal itu harga normalnya Rp399.000, Rp799.000, dan Rp949.000. Tekan tombol Harga normal sesudah promo di bagian paket untuk melihat kartu harganya.</p></details>
-<details class="faq"><summary>Siapa yang tidak perlu membeli Paket Akreditasi?</summary><p>Guru biasa yang hanya mengerjakan administrasi kelasnya, sekolah yang sudah peringkat A dan masih lama dinilai lagi atau perpanjangan peringkatnya berjalan otomatis, dan sekolah yang hanya butuh contoh berkas. Paket ini untuk sekolah dengan tenggat akreditasi nyata yang administrasi hariannya sudah jalan dan buktinya perlu dipetakan.</p></details>
-<details class="faq"><summary>Bagaimana invoice dan bukti pembayarannya?</summary><p>Penjual mengirim invoice di WhatsApp sebelum Anda membayar. Invoice menyebut nomor invoice, nama lisensi, paket, total, tujuan pembayaran, dan batas waktu bayar. Sesudah pembayaran diperiksa, penjual mengirim tanda terima pembayaran beserta file aplikasi. Jangan membayar tanpa invoice atau ke tujuan selain yang tertulis di invoice.</p></details>
-<details class="faq"><summary>Apakah format dokumennya sama dengan yang diminta dinas atau yayasan saya?</summary><p>Belum tentu sama. Periksa contoh dokumen di halaman ini, lalu bandingkan dengan format yang diminta dinas atau yayasan Anda sebelum mencetak untuk keperluan resmi. DewantoroLABS adalah alat bantu kerja di sekolah. Aplikasi ini tidak menggantikan Dapodik, e-Rapor, ARKAS, atau SLiMS.</p></details>
-<details class="faq"><summary>Boleh dibeli memakai Dana BOS?</summary><p>Jangan. Petunjuk teknis BOSP melarang Dana BOSP dipakai membeli perangkat lunak pelaporan dan pendataan. Pakai dana pribadi atau dana lain yang memang boleh dipakai untuk membeli aplikasi ini.</p></details>
-<details class="faq" id="privasi"><summary>Privasi dan data sekolah</summary>
-<p><b>Data apa saja yang disimpan aplikasi?</b> Data yang Anda isi sendiri: nama sekolah dan pejabatnya, nama siswa dan guru, NIS dan NISN, kelas, kehadiran, nilai, surat, inventaris, Tabungan Siswa, dan transaksi Dana BOS. Kolom NIK dari file Dapodik tidak disimpan. Nama dan nilai siswa adalah data pribadi anak. Isi seperlunya saja, dan jangan memasukkan data asli ke demo gratis.</p>
-<p><b>Data disimpan di mana?</b> Di perangkat Anda. Aplikasi Windows menyimpan data di folder aplikasi. Versi browser menyimpan data di browser. Data antarperangkat tidak sinkron otomatis. Aplikasi ini tidak mengirim data sekolah ke penjual dan tidak memakai akun.</p>
-<p><b>Apa risikonya?</b> Karena data hanya ada di perangkat Anda, data bisa hilang kalau data browser dihapus, browser diganti, atau perangkat rusak. Unduh file cadangan terkunci kata sandi secara berkala dan simpan di tempat lain. File cadangan terkunci kata sandi hanya bisa dibuka dengan kata sandi itu. Data yang sedang dibuka di aplikasi tidak terkunci seperti file cadangan itu, jadi kunci perangkat Anda. File cadangan tanpa kata sandi bisa dibaca siapa pun yang mendapatkan file itu.</p>
-<p><b>Siapa yang bertanggung jawab?</b> Sekolah atau pembeli yang mengisi data bertanggung jawab atas izin dan ketepatan data yang dimasukkan, termasuk persetujuan orang tua atau wali bila diperlukan. Penjual hanya menerima keterangan yang Anda kirim saat membeli dan aktivasi, misalnya nama lisensi dan ID instalasi.</p>
-<p><b>Ada keluhan atau pertanyaan?</b> Hubungi penjual <b>Siswa Telatan</b> lewat WhatsApp <a href="https://wa.me/6287787255806?text=Halo%20Siswa%20Telatan%2C%20saya%20mau%20bertanya%20soal%20DewantoroLABS.%20Paket%20yang%20saya%20pertimbangkan%3A%20...%20Pertanyaan%20saya%3A%20..." target="_blank" rel="noopener">+62 877-8725-5806</a>. Jangan mengirim file berisi data siswa untuk urusan aktivasi. Tombol <b>Minta bantuan aktivasi</b> di aplikasi menyiapkan teks bantuan tanpa data siswa.</p>
-</details>
-</section>
+<section class="kertas" id="faq" aria-labelledby="faq-title"><div class="wrap">
+<p class="eyebrow">Pertanyaan umum</p>
+<h2 class="sec" id="faq-title">Yang paling sering ditanyakan</h2>
+<div class="faq-arsip">
+<details><span class="no-arsip">01</span><summary>Apakah aplikasi dapat dipakai bila internet sekolah sering terputus?</summary><p>Bisa, asal aplikasinya pernah dibuka sekali saat ada internet, di browser yang sama. Sesudah itu mencatat, membuka SPJ, dan mencetak tidak butuh jaringan. Ganti browser atau hapus data situs bisa menghilangkan data dan ID instalasi, jadi backup berkala wajib.</p></details>
+<details><span class="no-arsip">02</span><summary>Di mana data aplikasi disimpan?</summary><p>Data aplikasi disimpan di perangkat Anda sendiri, bukan di server penjual. Membuka halaman ini menghubungi penyedia halaman web. Mengirim pesan menghubungi WhatsApp. Data transaksi, siswa, dan absensi tidak dikirim ke server penjual. Perangkat rusak atau data browser dihapus tanpa backup, data ikut hilang.</p></details>
+<details><span class="no-arsip">03</span><summary>Apakah aplikasi ini pengganti ARKAS atau aplikasi resmi?</summary><p>Bukan. ARKAS dan Dapodik tetap dipakai untuk keperluan resmi. DewantoroLABS membantu pekerjaan guru dan bendahara. Aplikasi ini tidak masuk ke akun resmi mana pun. Impornya memakai berkas CSV umum, bukan format resmi Dapodik atau ARKAS.</p></details>
+<details><span class="no-arsip">04</span><summary>Bagaimana bila jumlah transaksi yang sudah final ternyata salah?</summary><p>Baris final tidak diubah diam-diam. Koreksi dua langkah dengan petunjuk membuat baris pembalik dan transaksi pengganti; yang salah dan pembetulannya sama-sama kelihatan. Berhenti di tengah membuat saldo salah, jadi selesaikan kedua langkahnya.</p></details>
+<details><span class="no-arsip">05</span><summary>Apakah harus memasang APK atau EXE?</summary><p>Tidak ada APK, tidak ada EXE. Dibuka dari browser dan bisa dipasang ke layar utama bila browser menawarkannya. Perangkat tambahan Rp149.000 per perangkat. Aktivasi sekali per perangkat/browser.</p></details>
+<details><span class="no-arsip">06</span><summary>Bagaimana bila format SPJ di daerah saya berbeda?</summary><p>SPJ di sini dibuat dari transaksi final periode dengan kop dan tanda tangan sekolah. Bila format dinas di daerah Anda memerlukan kolom tambahan, sesuaikan hasil cetaknya. Baris transaksinya tidak perlu diketik ulang, dan tidak ada janji format ini diterima dinas tertentu.</p></details>
+<details><span class="no-arsip">07</span><summary>Bagaimana bila aplikasi tidak dapat dibuka pada perangkat saya?</summary><p>Garansi teknis 7 hari sejak aktivasi: laporkan lewat WhatsApp bila aplikasi tidak bisa dibuka atau dipakai pada perangkat dan browser yang disepakati saat aktivasi. Penjual membantu di jam layanan Senin–Sabtu 08.00–20.00 WIB, maks 3 hari kerja sejak laporan lengkap. Tetap tidak bisa dibuka sesudah dibantu, uang kembali penuh ke asal pembayaran maks 7 hari kerja. Garansi ini bukan untuk berubah pikiran, kecocokan cara kerja, format SPJ daerah, atau hasil akreditasi.</p></details>
+<details><span class="no-arsip">08</span><summary>Sumber dana apa yang diterima?</summary><p>Komite, yayasan, atau pribadi. Sumber dana dipilih di form beli dan dicatat di invoice.</p></details>
+<details><span class="no-arsip">09</span><summary>Bagaimana jatah perangkat bagi pembeli paket lama?</summary><p>Jatah lisensi lama tetap berlaku: Paket Guru lama sampai 2 perangkat terdaftar, Paket Sekolah dan Akreditasi lama sampai 5 perangkat terdaftar. Tidak diturunkan dan tidak ditagih selisih harga lama. Upgrade membayar selisih harga paket dan mempertahankan jatah itu.</p></details>
+</div>
+</div></section>
 
+<section class="blue-band final-cta"><div class="wrap">
+<h2 class="sec">Contoh BKU dan SPJ</h2>
+<p class="lead">Unduh contoh dokumen, periksa isinya, lalu pilih paket sesuai pekerjaan Anda.</p>
+<div class="cta-row">
+<a class="btn" href="#contoh-kerja">Contoh</a>
+<a class="btn ghost-light" href="harga.html#paket">Harga</a>
+</div>
+</div></section>
 </main>
-<footer><div class="in">
-<span><b>DewantoroLABS</b> versi 2026.12.17. Paket Guru berisi 4 alat kelas. Paket Sekolah berisi 11 alat. Paket Akreditasi berisi 11 alat ditambah modul akreditasi. Pembeli menerima aplikasi Windows dan versi browser sebagai cadangan. Aplikasi dipakai tanpa internet sesudah aktif.</span>
-<span data-slot-identitas-penjual="Siswa Telatan">Penjual: <b>Siswa Telatan</b>, WhatsApp <a href="https://wa.me/6287787255806?text=Halo%20Siswa%20Telatan%2C%20saya%20mau%20bertanya%20soal%20DewantoroLABS.%20Paket%20yang%20saya%20pertimbangkan%3A%20...%20Pertanyaan%20saya%3A%20..." target="_blank" rel="noopener">+62 877-8725-5806</a></span>
-<a href="tools-sekolah-all-in-one.html">Coba demo gratis</a>
-<a href="#paket">Lihat paket dan harga</a>
-<a href="https://youtu.be/JGYTzuc8fHg">Tonton video cara pakai</a>
+<footer><div class="wrap footer-grid">
+<div>
+<a class="brand" href="index.html">Dewantoro<span>LABS</span></a>
+<p>Untuk guru dan bendahara sekolah kecil. Data aplikasi disimpan di perangkat Anda.</p>
+<p><a href="harga.html#paket">Harga</a>, <a href="index.html#contoh-kerja">Contoh</a>, <a href="https://app.dewantoro.vvpp.cc/">Buka aplikasi</a></p>
+<p class="footer-identitas">Penjual: DewantoroLABS. Nama legal, bentuk usaha, kota domisili, dan email usaha dicantumkan pada invoice dan sertifikat lisensi sebelum pembayaran. Identitas tersebut dilengkapi penjual sebelum penjualan dibuka. Nomor WhatsApp penjualan dan bantuan aktivasi: 0877-8725-5806. Rekening hanya dikirim sesudah pilihan sumber dana, tidak tampil di halaman ini.</p>
+</div>
+<nav aria-label="Cara kerja"><h3>Cara kerja</h3><a href="cara-kerja.html#harian">Catat kwitansi ke BKU</a><a href="cara-kerja.html#akhir-bulan">SPJ akhir bulan</a><a href="cara-kerja.html#kelas">Absensi Guru dan Siswa</a><a href="cara-kerja.html#akreditasi">Akreditasi</a><a href="contoh-dokumen.html">Contoh BKU, SPJ, rekap, dan bukti</a><a href="cara-kerja.html#batas">Batas aplikasi</a></nav>
+<nav aria-label="Harga"><h3>Harga</h3><a href="harga.html#paket">Isi paket dan harga</a><a href="harga.html#beli">Cara beli</a><a href="harga.html#ringkasan">Ringkasan untuk kepsek, komite, dan yayasan</a><a href="contoh-dokumen.html#contoh-invoice">Contoh invoice dan sertifikat lisensi</a><a href="panduan-mulai.html">Panduan mulai</a></nav>
+<nav aria-label="Bantuan"><h3>Bantuan</h3><a href="bantuan.html#aktivasi">Cara aktivasi</a><a href="bantuan.html#backup">Salinan cadangan dan pindah perangkat</a><a href="bantuan.html#harian">Catat, finalkan, koreksi</a><a href="bantuan.html#garansi">Garansi, dukungan, dan ganti perangkat</a><a href="bantuan.html#batas">Batas aplikasi</a></nav>
 </div></footer>
-<dialog class="pratinjau" id="pratinjauDokumen" aria-label="Contoh dokumen utuh">
-<div class="pratinjau-kepala"><b id="pratinjauJudul">Contoh dokumen</b><span>Data contoh, ada tulisan DEMO di dokumennya. Sesudah membeli, dokumen dicetak dengan data sekolah Anda dan tanpa tulisan DEMO.</span><button type="button" id="pratinjauTutup">Tutup pratinjau</button></div>
-<div class="pratinjau-isi"><img id="pratinjauGambar" src="galeri/absensi.png" alt=""></div>
-</dialog>
-<script>
-(function(){
- var dlg=document.getElementById("pratinjauDokumen"),
-     img=document.getElementById("pratinjauGambar"),
-     judul=document.getElementById("pratinjauJudul");
- document.querySelectorAll("[data-doc]").forEach(function(b){
-  b.addEventListener("click",function(){
-   judul.textContent=b.getAttribute("data-judul")||"Contoh dokumen";
-   img.src=b.getAttribute("data-doc");
-   img.alt=judul.textContent+" dari data contoh, ada tulisan DEMO";
-   if(typeof dlg.showModal==="function")dlg.showModal();else dlg.setAttribute("open","");
-  });
- });
- document.getElementById("pratinjauTutup").addEventListener("click",function(){dlg.close()});
- dlg.addEventListener("click",function(e){if(e.target===dlg)dlg.close()});
-})();
-/* Menu HP: tombol Menu membuka/menutup nav, Escape menutup dan fokus
-   kembali ke tombol, klik tautan menutup panel dan memindah fokus ke
-   bagian tujuan supaya fokus tidak hilang di tautan yang disembunyikan. */
-(function(){
- var btn=document.getElementById("menuBtn"),nav=document.getElementById("navUtama");
- if(!btn||!nav)return;
- function tutup(kembalikanFokus){
-  nav.classList.remove("terbuka");
-  btn.setAttribute("aria-expanded","false");
-  if(kembalikanFokus)btn.focus();
- }
- btn.addEventListener("click",function(){
-  var buka=nav.classList.toggle("terbuka");
-  btn.setAttribute("aria-expanded",buka?"true":"false");
- });
- document.addEventListener("keydown",function(e){
-  if(e.key==="Escape"&&nav.classList.contains("terbuka"))tutup(true);
- });
- nav.querySelectorAll("a").forEach(function(a){
-  a.addEventListener("click",function(){
-   var tujuan=document.querySelector(a.getAttribute("href"));
-   tutup(false);
-   if(tujuan){tujuan.setAttribute("tabindex","-1");tujuan.focus({preventScroll:true});}
-  });
- });
- window.matchMedia("(min-width:761px)").addEventListener("change",function(e){
-  if(e.matches)tutup(false);
- });
-})();
-/* Tab adegan per peran: klik atau Enter/Space memilih, panah kiri/kanan
-   dan Home/End berpindah antar peran (pola tab WAI-ARIA). */
-(function(){
- var tabs=[].slice.call(document.querySelectorAll(".adegan-pilih [role=tab]"));
- if(!tabs.length)return;
- function pilih(tab,fokus){
-  tabs.forEach(function(t){
-   var aktif=t===tab;
-   t.setAttribute("aria-selected",aktif?"true":"false");
-   t.tabIndex=aktif?0:-1;
-   document.getElementById(t.getAttribute("data-adegan")).hidden=!aktif;
-  });
-  if(fokus)tab.focus();
- }
- tabs.forEach(function(tab,i){
-  tab.addEventListener("click",function(){pilih(tab,false)});
-  tab.addEventListener("keydown",function(e){
-   var j=null;
-   if(e.key==="ArrowRight")j=(i+1)%tabs.length;
-   else if(e.key==="ArrowLeft")j=(i-1+tabs.length)%tabs.length;
-   else if(e.key==="Home")j=0;
-   else if(e.key==="End")j=tabs.length-1;
-   if(j!==null){e.preventDefault();pilih(tabs[j],true);}
-  });
- });
-})();
-
-/* Toggle harga promo/normal: mengganti angka kartu, kepala tabel, dan
-   label+isi pesan WA beli supaya yang dibayar sesuai yang terlihat. */
-(function(){
- var tombol=[].slice.call(document.querySelectorAll(".toggle-harga button"));
- if(!tombol.length)return;
- var pasangan=[["Rp300.000","Rp399.000"],["Rp600.000","Rp799.000"],["Rp699.000","Rp949.000"]];
- function terapkan(mode){
-  tombol.forEach(function(b){b.setAttribute("aria-pressed",b.getAttribute("data-harga-mode")===mode?"true":"false")});
-  document.querySelectorAll("[data-harga-promo]").forEach(function(el){
-   el.textContent=el.getAttribute(mode==="promo"?"data-harga-promo":"data-harga-normal")});
-  document.querySelectorAll("[data-sekali-promo]").forEach(function(el){
-   el.textContent=el.getAttribute(mode==="promo"?"data-sekali-promo":"data-sekali-normal")});
-  document.querySelectorAll("[data-coret]").forEach(function(el){el.style.display=mode==="promo"?"":"none"});
-  document.querySelectorAll(".pilih .btn").forEach(function(a){
-   pasangan.forEach(function(pr){
-    var dari=mode==="promo"?pr[1]:pr[0], ke=mode==="promo"?pr[0]:pr[1];
-    a.textContent=a.textContent.replace(dari,ke);
-    a.href=a.href.replace(dari,ke);
-   });
-  });
- }
- tombol.forEach(function(b){b.addEventListener("click",function(){terapkan(b.getAttribute("data-harga-mode"))})});
-})();
-</script>
-</body></html>
+</div>
+<nav class="tabbar-hp" aria-label="Utama"><a href="index.html" aria-current="page">Beranda</a><a href="index.html#contoh-kerja">Contoh</a><a href="harga.html#paket">Harga</a><a href="bantuan.html">Bantuan</a></nav>
+<script src="paket-hierarki.js"></script>
+<script src="nav.js"></script>
+<script src="contoh-kerja.js"></script>
+</body>
+</html>
