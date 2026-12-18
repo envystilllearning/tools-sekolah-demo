@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>DewantoroLABS: absensi, BKU, dan SPJ untuk sekolah</title>
-<meta name="description" content="Guru dan bendahara sekolah kecil: absensi dan rekap, BKU satu kali tulis, saldo terhitung, SPJ periode dibuat dari transaksi final. Contoh sebelum bayar.">
+<title>DewantoroLABS: 19 tool pekerjaan guru dan sekolah</title>
+<meta name="description" content="Paket Guru 4 tool, Paket Sekolah total 11 tool, Paket Akreditasi total 19 tool. Pekerjaan dicatat satu kali di tool-nya, dokumen dan laporan tersusun dari catatan itu. Contoh sebelum bayar.">
 <link rel="stylesheet" href="style.css">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <meta name="theme-color" content="#16265C">
-<meta property="og:title" content="DewantoroLABS: absensi, BKU, dan SPJ untuk sekolah">
+<meta property="og:title" content="DewantoroLABS: 19 tool pekerjaan guru dan sekolah">
 <meta property="og:description" content="Contoh, periksa contoh dokumen dan invoice, lalu pilih paket.">
 <meta property="og:type" content="website">
 </head>
@@ -23,8 +23,8 @@
 <main id="isi-utama" tabindex="-1">
 <div class="hero-blue"><div class="wrap">
 <p class="label-tempel">Bukan pengganti ARKAS. Data disimpan di perangkat Anda.</p>
-<h1>Absensi, BKU, dan SPJ<br>dalam satu aplikasi.</h1>
-<p class="hero-lead">Untuk <b>guru dan bendahara sekolah kecil</b>. Tandai absensi, lalu rekap bulan ini dihitung dari tanda itu. Catat pengeluaran di BKU, finalkan, lalu SPJ periode memakai transaksi final yang sama.</p>
+<h1>Pekerjaan guru dan sekolah selesai<br>tanpa menyalin ulang.</h1>
+<p class="hero-lead">Untuk <b>guru, bendahara, dan tata usaha sekolah kecil</b>. Masalahnya sama tiap akhir bulan: menyalin ulang catatan yang sudah ada. Paket Guru berisi 4 tool kelas, Paket Sekolah total 11 tool, Paket Akreditasi total 19 tool. Tandai absensi sekali, rekap terhitung sendiri. Catat transaksi Dana BOS sekali atau impor BKU ARKAS, laporan periode memakai transaksi yang sama. Bukti akreditasi dikumpulkan sambil jalan, bukan menjelang visitasi.</p>
 <div class="cta-row hero-cta">
 <a class="btn" href="#contoh-kerja">Contoh</a>
 <a class="btn ghost-light" href="harga.html#paket">Harga</a>
@@ -40,7 +40,7 @@
 <div class="map-page kiri">
 <span class="tab-label">Catat pengeluaran</span>
 <h2 id="contoh-title">Catat pengeluaran</h2>
-<p class="note">Isian contoh ini dapat diubah. Jangan masukkan data siswa atau transaksi asli. Pada aplikasi, transaksi dicatat sebagai draf, difinalkan, dan dapat dikoreksi dengan dua langkah. Aplikasi juga menyediakan impor CSV dan salinan cadangan.</p>
+<p class="note">Isian contoh ini dapat diubah. Jangan masukkan data siswa atau transaksi asli. Ini contoh hitungan sederhana. Pada aplikasi, transaksi Dana BOS dicatat di tool Laporan Dana BOS atau diimpor dari BKU ARKAS, lalu laporan periode tersusun dari transaksi itu.</p>
 <form id="contoh-form">
 <div class="field"><label for="contoh-bukti-input">Nomor kwitansi</label>
 <input id="contoh-bukti-input" value="KW-004" autocomplete="off"></div>
@@ -52,21 +52,21 @@
 <div class="field"><label for="contoh-sumber">Sumber dana transaksi</label>
 <select id="contoh-sumber"><option>Komite</option><option>Yayasan</option><option>Pribadi</option></select></div>
 </div>
-<button class="btn" type="submit" style="width:100%">Catat dan finalkan pengeluaran</button>
+<button class="btn" type="submit" style="width:100%">Catat pengeluaran contoh</button>
 <p class="note" id="contoh-msg" role="status" aria-live="polite"></p>
 </form>
 </div>
 <div class="spine" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
 <div class="map-page kanan">
-<span class="tab-label stabilo">SPJ periode</span>
+<span class="tab-label stabilo">Laporan periode</span>
 <p class="saldo-label">Saldo BKU</p>
 <p class="saldo-besar" id="contoh-saldo">Rp12.350.000</p>
 <div class="contoh-meta">
-<span>Sudah masuk SPJ<b id="contoh-spj">2 baris final</b></span>
-<span>Bukti akreditasi<b id="contoh-bukti">2 dari 3 butir</b></span>
-<span>Draf<b id="contoh-draf">1 baris draf, belum masuk saldo dan SPJ</b></span>
+<span>Sudah tercatat<b id="contoh-spj">2 baris tercatat</b></span>
+<span>Bukti akreditasi<b id="contoh-bukti">2 dari 14 butir ada buktinya</b></span>
+<span>Belum tercatat<b id="contoh-draf">1 baris belum tercatat, belum masuk saldo dan laporan</b></span>
 </div>
-<p class="saldo-label">Baris SPJ bulan ini</p>
+<p class="saldo-label">Baris laporan bulan ini</p>
 <ul class="contoh-rows" id="contoh-rows"></ul>
 <div class="cta-row" style="margin-top:14px">
 <button class="btn biru small" id="contoh-unduh-spj" type="button">Unduh contoh SPJ</button>
@@ -85,22 +85,22 @@
 <div class="table-wrap tabel-cara"><table aria-label="Cara lama dibanding DewantoroLABS">
 <thead><tr><th>Pekerjaan</th><th>Cara lama</th><th>Dengan DewantoroLABS</th></tr></thead>
 <tbody>
-<tr><td>Catat pengeluaran</td><td>Ditulis di buku atau berkas terpisah, lalu disalin lagi pada akhir bulan</td><td>Dicatat sebagai draf, diperiksa, lalu difinalkan dan terkunci</td></tr>
-<tr><td>Saldo</td><td>Dihitung ulang, selisih dicari manual</td><td>Dihitung dari transaksi final saja. Draf tidak mengubah saldo.</td></tr>
-<tr><td>SPJ akhir bulan</td><td>BKU disalin ke format SPJ, nomor bukti dicek satu-satu</td><td>SPJ dibuat dari transaksi final pada periode yang dipilih, siap cetak dengan kop sekolah dan ruang tanda tangan</td></tr>
-<tr><td>Salah sesudah final</td><td>Baris dicoret atau dihapus tanpa catatan perubahan</td><td>Koreksi dua langkah dengan petunjuk, baris lama tetap terlihat</td></tr>
+<tr><td>Catat pengeluaran</td><td>Ditulis di buku atau berkas terpisah, lalu disalin lagi pada akhir bulan</td><td>Dicatat di Laporan Dana BOS atau diimpor dari BKU ARKAS</td></tr>
+<tr><td>Saldo</td><td>Dihitung ulang, selisih dicari manual</td><td>Dihitung dari saldo awal dan transaksi yang tercatat.</td></tr>
+<tr><td>Laporan akhir periode</td><td>BKU disalin ke format laporan, nomor bukti dicek satu-satu</td><td>Laporan dibuat dari transaksi pada periode yang dipilih, siap cetak dengan kop sekolah dan ruang tanda tangan</td></tr>
+<tr><td>Transaksi salah</td><td>Baris dicoret atau dokumen dibuat ulang dari awal</td><td>Perbaiki transaksi di Laporan Dana BOS, laporan periode tersusun ulang dari data yang sama</td></tr>
 <tr><td>Absensi Guru dan Siswa</td><td>Tanda di kertas, rekap dihitung ulang akhir bulan</td><td>Tanda absensi dicatat satu kali dan rekap bulan ini terhitung dari tanda tersebut</td></tr>
 <tr><td>Akreditasi</td><td>Bukti dikumpulkan menjelang visitasi dari berkas yang tersebar</td><td>Ditautkan sedikit demi sedikit, yang kurang kelihatan lebih awal</td></tr>
 <tr><td>Data dan backup</td><td>Berkas tersebar, tidak jelas mana yang terakhir</td><td>Data aplikasi di perangkat sendiri, backup satu berkas berkode pemeriksa, pulih dengan konfirmasi isi</td></tr>
 <tr><td>Internet mati</td><td>Berkas online tidak bisa dibuka</td><td>Sesudah dibuka sekali saat online, jalan offline di browser yang sama</td></tr>
 </tbody></table></div>
-<p class="bridge">Transaksi final di BKU langsung menjadi baris SPJ. Anda tidak menyalinnya lagi.</p>
+<p class="bridge">Transaksi yang tercatat di Laporan Dana BOS langsung menjadi baris laporan periode. Anda tidak menyalinnya lagi.</p>
 </div></section>
 
 <section class="kertas" id="paket" aria-labelledby="paket-title"><div class="wrap">
 <p class="eyebrow">Paket dan isinya</p>
 <h2 class="sec" id="paket-title">Isi tiap paket.</h2>
-<p class="lead">Pilih paket untuk melihat isinya. Menu di luar paket tetap terlihat dengan tanda terkunci.</p>
+<p class="lead">Paket Guru 4 tool, Paket Sekolah total 11 tool, Paket Akreditasi total 19 tool, ditambah Data dan perangkat sebagai pendukung di semua paket. Pilih paket untuk melihat tiap tool: masalahnya, pekerjaan yang diselesaikan, dokumen hasilnya, dan item di dalamnya. Menu di luar paket tetap terlihat dengan tanda terkunci.</p>
 <div data-paket-tabs-root data-prefix="isi"></div>
 <p class="note" style="margin-top:18px">Perangkat tambahan Rp149.000 per perangkat. Naik paket membayar selisih harga paket. Pembeli lama tetap memakai jatah perangkat pada lisensi lamanya.</p>
 </div></section>
@@ -109,7 +109,7 @@
 <p class="eyebrow">Periksa sebelum bayar</p>
 <h2 class="sec" id="periksa-title">Periksa contoh dokumen sebelum membeli</h2>
 <ol class="coba-labels">
-<li><span class="no">LANGKAH 1</span><b>Catat pengeluaran</b>Gunakan formulir contoh di bagian atas halaman ini. Periksa baris final yang masuk SPJ dan baris draf yang belum mengubah saldo.</li>
+<li><span class="no">LANGKAH 1</span><b>Catat pengeluaran</b>Gunakan formulir contoh di bagian atas halaman ini. Periksa baris yang sudah tercatat masuk laporan periode dan baris yang belum tercatat belum mengubah saldo.</li>
 <li><span class="no">LANGKAH 2</span><b>Unduh contoh dokumen</b><a href="contoh-dokumen.html">Contoh BKU, SPJ, rekap, dan bukti</a> dengan kop nama sekolah Anda, serta contoh invoice dan sertifikat lisensi.</li>
 <li><span class="no">LANGKAH 3</span><b>Pilih paket dan sumber dana</b>Formulir pembelian menanyakan sumber dana lebih dulu. Sesudah sumber dana dipilih, tombol WhatsApp aktif dan pesan berisi paket serta harga.</li>
 </ol>
@@ -125,7 +125,7 @@
 <h3>Cocok kalau</h3>
 <ul class="check">
 <li>Guru yang masih menghitung rekap absensi secara manual pada akhir bulan.</li>
-<li>Bendahara sekolah kecil yang masih menyalin baris BKU ke SPJ setiap akhir bulan.</li>
+<li>Bendahara sekolah kecil yang masih menyalin baris BKU ke laporan periode setiap akhir bulan.</li>
 <li>Sekolah yang akan visitasi yang buktinya mau dikumpulkan sedikit demi sedikit.</li>
 <li>Pembelian dibayar dari dana komite, yayasan, atau pribadi, dan salinan cadangan dibuat berkala.</li>
 </ul></div>
@@ -145,20 +145,20 @@
 <p class="eyebrow">Pertanyaan umum</p>
 <h2 class="sec" id="faq-title">Yang paling sering ditanyakan</h2>
 <div class="faq-arsip">
-<details><span class="no-arsip">01</span><summary>Apakah aplikasi dapat dipakai bila internet sekolah sering terputus?</summary><p>Bisa, asal aplikasinya pernah dibuka sekali saat ada internet, di browser yang sama. Sesudah itu mencatat, membuka SPJ, dan mencetak tidak butuh jaringan. Ganti browser atau hapus data situs bisa menghilangkan data dan ID instalasi, jadi backup berkala wajib.</p></details>
+<details><span class="no-arsip">01</span><summary>Apakah aplikasi dapat dipakai bila internet sekolah sering terputus?</summary><p>Bisa, asal aplikasinya pernah dibuka sekali saat ada internet, di browser yang sama. Sesudah itu mencatat, membuka laporan, dan mencetak tidak butuh jaringan. Ganti browser atau hapus data situs bisa menghilangkan data dan ID instalasi, jadi backup berkala wajib.</p></details>
 <details><span class="no-arsip">02</span><summary>Di mana data aplikasi disimpan?</summary><p>Data aplikasi disimpan di perangkat Anda sendiri, bukan di server penjual. Membuka halaman ini menghubungi penyedia halaman web. Mengirim pesan menghubungi WhatsApp. Data transaksi, siswa, dan absensi tidak dikirim ke server penjual. Perangkat rusak atau data browser dihapus tanpa backup, data ikut hilang.</p></details>
-<details><span class="no-arsip">03</span><summary>Apakah aplikasi ini pengganti ARKAS atau aplikasi resmi?</summary><p>Bukan. ARKAS dan Dapodik tetap dipakai untuk keperluan resmi. DewantoroLABS membantu pekerjaan guru dan bendahara. Aplikasi ini tidak masuk ke akun resmi mana pun. Impornya memakai berkas CSV umum, bukan format resmi Dapodik atau ARKAS.</p></details>
-<details><span class="no-arsip">04</span><summary>Bagaimana bila jumlah transaksi yang sudah final ternyata salah?</summary><p>Baris final tidak diubah diam-diam. Koreksi dua langkah dengan petunjuk membuat baris pembalik dan transaksi pengganti; yang salah dan pembetulannya sama-sama kelihatan. Berhenti di tengah membuat saldo salah, jadi selesaikan kedua langkahnya.</p></details>
+<details><span class="no-arsip">03</span><summary>Apakah aplikasi ini pengganti ARKAS atau aplikasi resmi?</summary><p>Bukan. ARKAS dan Dapodik tetap dipakai untuk keperluan resmi. DewantoroLABS membantu pekerjaan guru dan bendahara. Aplikasi ini tidak masuk ke akun resmi mana pun. Impor BKU ARKAS ada di Laporan Dana BOS; impor daftar siswa dan register lain ada di tool masing-masing.</p></details>
+<details><span class="no-arsip">04</span><summary>Bagaimana bila jumlah transaksi ternyata salah?</summary><p>Perbaiki transaksinya di tool Laporan Dana BOS. BKU, buku pembantu, dan laporan periode tersusun ulang dari transaksi yang sama, jadi tidak ada salinan kedua yang tertinggal.</p></details>
 <details><span class="no-arsip">05</span><summary>Apakah harus memasang APK atau EXE?</summary><p>Tidak ada APK, tidak ada EXE. Dibuka dari browser dan bisa dipasang ke layar utama bila browser menawarkannya. Perangkat tambahan Rp149.000 per perangkat. Aktivasi sekali per perangkat/browser.</p></details>
-<details><span class="no-arsip">06</span><summary>Bagaimana bila format SPJ di daerah saya berbeda?</summary><p>SPJ di sini dibuat dari transaksi final periode dengan kop dan tanda tangan sekolah. Bila format dinas di daerah Anda memerlukan kolom tambahan, sesuaikan hasil cetaknya. Baris transaksinya tidak perlu diketik ulang, dan tidak ada janji format ini diterima dinas tertentu.</p></details>
-<details><span class="no-arsip">07</span><summary>Bagaimana bila aplikasi tidak dapat dibuka pada perangkat saya?</summary><p>Garansi teknis 7 hari sejak aktivasi: laporkan lewat WhatsApp bila aplikasi tidak bisa dibuka atau dipakai pada perangkat dan browser yang disepakati saat aktivasi. Penjual membantu di jam layanan Senin–Sabtu 08.00–20.00 WIB, maks 3 hari kerja sejak laporan lengkap. Tetap tidak bisa dibuka sesudah dibantu, uang kembali penuh ke asal pembayaran maks 7 hari kerja. Garansi ini bukan untuk berubah pikiran, kecocokan cara kerja, format SPJ daerah, atau hasil akreditasi.</p></details>
+<details><span class="no-arsip">06</span><summary>Bagaimana bila format laporan di daerah saya berbeda?</summary><p>Laporan di sini dibuat dari transaksi periode dengan kop dan tanda tangan sekolah. Bila format dinas di daerah Anda memerlukan kolom tambahan, sesuaikan hasil cetaknya. Baris transaksinya tidak perlu diketik ulang, dan tidak ada janji format ini diterima dinas tertentu.</p></details>
+<details><span class="no-arsip">07</span><summary>Bagaimana bila aplikasi tidak dapat dibuka pada perangkat saya?</summary><p>Garansi teknis 7 hari sejak aktivasi: laporkan lewat WhatsApp bila aplikasi tidak bisa dibuka atau dipakai pada perangkat dan browser yang disepakati saat aktivasi. Penjual membantu di jam layanan Senin–Sabtu 08.00–20.00 WIB, maks 3 hari kerja sejak laporan lengkap. Tetap tidak bisa dibuka sesudah dibantu, uang kembali penuh ke asal pembayaran maks 7 hari kerja. Garansi ini bukan untuk berubah pikiran, kecocokan cara kerja, format laporan daerah, atau hasil akreditasi.</p></details>
 <details><span class="no-arsip">08</span><summary>Sumber dana apa yang diterima?</summary><p>Komite, yayasan, atau pribadi. Sumber dana dipilih di form beli dan dicatat di invoice.</p></details>
 <details><span class="no-arsip">09</span><summary>Bagaimana jatah perangkat bagi pembeli paket lama?</summary><p>Jatah lisensi lama tetap berlaku: Paket Guru lama sampai 2 perangkat terdaftar, Paket Sekolah dan Akreditasi lama sampai 5 perangkat terdaftar. Tidak diturunkan dan tidak ditagih selisih harga lama. Upgrade membayar selisih harga paket dan mempertahankan jatah itu.</p></details>
 </div>
 </div></section>
 
 <section class="blue-band final-cta"><div class="wrap">
-<h2 class="sec">Contoh BKU dan SPJ</h2>
+<h2 class="sec">Contoh BKU dan laporan periode</h2>
 <p class="lead">Unduh contoh dokumen, periksa isinya, lalu pilih paket sesuai pekerjaan Anda.</p>
 <div class="cta-row">
 <a class="btn" href="#contoh-kerja">Contoh</a>
@@ -175,11 +175,11 @@
 </div>
 <nav aria-label="Cara kerja"><h3>Cara kerja</h3><a href="cara-kerja.html#harian">Catat kwitansi ke BKU</a><a href="cara-kerja.html#akhir-bulan">SPJ akhir bulan</a><a href="cara-kerja.html#kelas">Absensi Guru dan Siswa</a><a href="cara-kerja.html#akreditasi">Akreditasi</a><a href="contoh-dokumen.html">Contoh BKU, SPJ, rekap, dan bukti</a><a href="cara-kerja.html#batas">Batas aplikasi</a></nav>
 <nav aria-label="Harga"><h3>Harga</h3><a href="harga.html#paket">Isi paket dan harga</a><a href="harga.html#beli">Cara beli</a><a href="harga.html#ringkasan">Ringkasan untuk kepsek, komite, dan yayasan</a><a href="contoh-dokumen.html#contoh-invoice">Contoh invoice dan sertifikat lisensi</a><a href="panduan-mulai.html">Panduan mulai</a></nav>
-<nav aria-label="Bantuan"><h3>Bantuan</h3><a href="bantuan.html#aktivasi">Cara aktivasi</a><a href="bantuan.html#backup">Salinan cadangan dan pindah perangkat</a><a href="bantuan.html#harian">Catat, finalkan, koreksi</a><a href="bantuan.html#garansi">Garansi, dukungan, dan ganti perangkat</a><a href="bantuan.html#batas">Batas aplikasi</a></nav>
+<nav aria-label="Bantuan"><h3>Bantuan</h3><a href="bantuan.html#aktivasi">Cara aktivasi</a><a href="bantuan.html#backup">Salinan cadangan dan pindah perangkat</a><a href="bantuan.html#harian">Catat transaksi dan laporan</a><a href="bantuan.html#garansi">Garansi, dukungan, dan ganti perangkat</a><a href="bantuan.html#batas">Batas aplikasi</a></nav>
 </div></footer>
 </div>
 <nav class="tabbar-hp" aria-label="Utama"><a href="index.html" aria-current="page">Beranda</a><a href="index.html#contoh-kerja">Contoh</a><a href="harga.html#paket">Harga</a><a href="bantuan.html">Bantuan</a></nav>
-<script src="paket-hierarki.js"></script>
+<script src="registry-tool.js"></script>
 <script src="nav.js"></script>
 <script src="contoh-kerja.js"></script>
 </body>
