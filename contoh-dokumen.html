@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Contoh dokumen DewantoroLABS: BKU, laporan periode, rekap, bukti, invoice, sertifikat</title>
 <meta name="description" content="Periksa contoh BKU, laporan periode dan BKP, rekap absensi, bukti akreditasi, invoice, dan sertifikat lisensi DewantoroLABS sebelum bayar, dengan kop nama sekolah Anda.">
-<link rel="stylesheet" href="style.css?v=20261219-r19">
+<link rel="stylesheet" href="style.css?v=20261219-r20">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <meta name="theme-color" content="#16265C">
@@ -22,7 +22,7 @@
 <p class="label-tempel">Contoh dokumen dapat diunduh dan dicetak</p>
 <p class="crumb" style="margin-top:22px"><a href="index.html">Beranda</a> / Contoh dokumen</p>
 <h1>Contoh dokumen yang dihasilkan aplikasi</h1>
-<p class="lead">Contoh berikut menunjukkan bentuk dokumen hasil pekerjaan selesai: BKU dan laporan periode dari Laporan Dana BOS, rekap absensi dari Absensi Guru dan Siswa, daftar bukti dari Pemetaan Bukti ke 14 Butir, invoice, dan sertifikat lisensi. Kop contoh bertuliskan Nama sekolah Anda. Pada aplikasi, nama sekolah dan nama pejabat diisi pada menu Kop sekolah. Identitas legal penjual dilengkapi pada invoice sebelum penjualan dibuka.</p>
+<p class="lead">Contoh berikut menunjukkan bentuk dokumen hasil pekerjaan selesai: BKU dan laporan periode dari Laporan Dana BOS, rekap absensi dari Absensi Guru dan Siswa, daftar bukti dari Pemetaan Bukti ke 14 Butir, invoice, dan sertifikat lisensi. Kop contoh bertuliskan Nama sekolah Anda. Pada aplikasi, nama sekolah dan nama pejabat diisi pada menu Kop sekolah. Identitas legal penjual adalah field kosong pada invoice, kwitansi, dan sertifikat yang diisi pemilik dari dokumen resminya; contoh menampilkannya sebagai garis kosong. Kertas contoh sama dengan keluaran tool: Dana BOS Legal 8,5 x 14 inci termasuk BKP, tool lain F4.</p>
 <nav class="chips" aria-label="Contoh dokumen di halaman ini">
 <a href="#contoh-bku">Contoh BKU</a><a href="#contoh-spj">Contoh laporan periode</a><a href="#contoh-rekap">Contoh rekap</a><a href="#contoh-bukti">Contoh bukti</a><a href="#contoh-invoice">Contoh invoice</a><a href="#contoh-sertifikat">Contoh sertifikat</a>
 </nav>
@@ -31,7 +31,8 @@
 <div class="alur">
 <article class="lembar contoh-dok" id="contoh-bku"><span class="tab-label stabilo">Contoh BKU</span>
 <h2>Contoh BKU Laporan Dana BOS</h2>
-<p class="note">Masalahnya baris BKU disalin lagi ke laporan. Di tool Laporan Dana BOS, transaksi dicatat atau diimpor dari BKU ARKAS satu kali, lalu BKU dan laporan periode tersusun dari transaksi yang sama. Contoh ini memakai bentuk BKU tool itu: kop nama sekolah, alamat, kecamatan, kabupaten, provinsi, NPSN, sumber dana, dan tahun anggaran; delapan kolom TANGGAL, KODE KEGIATAN, KODE REKENING, NO. BUKTI, URAIAN, PENERIMAAN, PENGELUARAN, SALDO. Cetak kertas Legal 8,5 x 14 inci skala 100%.</p>
+<p class="note">Masalahnya baris BKU disalin lagi ke laporan. Di tool Laporan Dana BOS, transaksi dicatat atau diimpor dari BKU ARKAS satu kali, lalu BKU dan laporan periode tersusun dari transaksi yang sama. Contoh ini memakai bentuk BKU tool itu: kop nama sekolah, alamat, kecamatan, kabupaten, provinsi, NPSN, sumber dana, dan tahun anggaran; delapan kolom TANGGAL, KODE KEGIATAN, KODE REKENING, NO. BUKTI, URAIAN, PENERIMAAN, PENGELUARAN, SALDO. Cetak dan unduhan DOC memakai kertas Legal 8,5 x 14 inci skala 100%, sama dengan keluaran tool Laporan Dana BOS.</p>
+<div class="dok-lembar" data-kertas="legal" data-kertas-label="Legal 8,5 x 14 inci">
 <div class="kop"><strong>Nama sekolah Anda</strong><br>Alamat sekolah Anda, Kecamatan Anda, Kabupaten Anda, Provinsi Anda<br>NPSN .................... · Sumber Dana: BOSP · Tahun Anggaran 2026</div><p><strong>BUKU KAS UMUM</strong><br>Bulan Desember 2026</p>
 <div class="table-wrap"><table aria-label="Contoh BKU">
 <thead><tr><th>TANGGAL</th><th>KODE KEGIATAN</th><th>KODE REKENING</th><th>NO. BUKTI</th><th>URAIAN</th><th class="num">PENERIMAAN</th><th class="num">PENGELUARAN</th><th class="num">SALDO</th></tr></thead>
@@ -40,15 +41,17 @@
 <tr><td class="nowrap">02-12-2026</td><td class="nowrap">02.01</td><td class="nowrap">5.1.02.01</td><td class="nowrap">KW-001</td><td>ATK dan kertas</td><td class="num">-</td><td class="num">Rp150.000</td><td class="num">Rp10.625.000</td></tr>
 <tr><td class="nowrap">05-12-2026</td><td class="nowrap">-</td><td class="nowrap">4.1.01</td><td class="nowrap">KW-002</td><td>Penerimaan Dana BOS</td><td class="num">Rp2.000.000</td><td class="num">-</td><td class="num">Rp12.625.000</td></tr>
 <tr><td class="nowrap">10-12-2026</td><td class="nowrap">05.02</td><td class="nowrap">5.1.02.02</td><td class="nowrap">KW-004</td><td>Perbaikan keran</td><td class="num">-</td><td class="num">Rp250.000</td><td class="num">Rp12.375.000</td></tr>
-<tr class="proof-total"><td colspan="5">Jumlah bulan ini</td><td class="num">Rp12.775.000</td><td class="num">Rp400.000</td><td class="num">Rp12.375.000</td></tr>
+<tr class="proof-total"><td colspan="5">Jumlah bulan ini (saldo awal tidak dihitung penerimaan)</td><td class="num">Rp2.000.000</td><td class="num">Rp400.000</td><td class="num">Rp12.375.000</td></tr>
 </tbody></table></div>
-<p>Saldo terhitung dari saldo awal dan transaksi yang tercatat. Transaksi salah diperbaiki di Transaksi Laporan Dana BOS; BKU dan laporan periode tersusun ulang dari data yang sama.</p>
+<p>Saldo terhitung dari saldo awal Rp10.775.000 ditambah penerimaan bulan ini Rp2.000.000 dikurangi pengeluaran Rp400.000. Transaksi salah diperbaiki di Transaksi Laporan Dana BOS; BKU dan laporan periode tersusun ulang dari data yang sama.</p>
 <div class="ttd"><div>Mengetahui,<br>Kepala Sekolah<br><br><br><strong>........................</strong><br>NIP ........................</div><div>Kota Anda, 31 Desember 2026<br>Bendahara BOSP<br><br><br><strong>........................</strong><br>NIP ........................</div></div>
+</div>
 <p class="no-print cta-row"><button class="btn biru small" type="button" data-unduh-contoh="contoh-bku">Unduh contoh BKU (.doc)</button>
 <button class="btn secondary small" type="button" data-cetak-contoh="contoh-bku">Cetak contoh BKU</button></p>
 </article><article class="lembar contoh-dok" id="contoh-spj"><span class="tab-label stabilo">Contoh SPJ</span>
 <h2>Contoh laporan periode dan Bukti Kas Pengeluaran</h2>
-<p class="note">Laporan periode di tool Laporan Dana BOS tersusun dari transaksi yang sama dengan BKU, untuk bulan, triwulan/tahap, semester, atau tahun yang dipilih. Di bawah ini bentuk rekapitulasi pengeluaran periode dan satu Bukti Kas Pengeluaran (BKP) per transaksi. Cetak laporan kertas Legal 8,5 x 14 inci; BKP kertas F4.</p>
+<p class="note">Laporan periode di tool Laporan Dana BOS tersusun dari transaksi yang sama dengan BKU, untuk bulan, triwulan/tahap, semester, atau tahun yang dipilih. Di bawah ini dua lembar terpisah seperti keluaran tool: rekapitulasi pengeluaran periode, lalu satu Bukti Kas Pengeluaran (BKP) per transaksi dengan kotak pungutan pajak dan tiga tanda tangan. Cetak dan unduhan DOC memakai kertas Legal 8,5 x 14 inci untuk kedua lembar, termasuk BKP, skala 100%.</p>
+<div class="dok-lembar" data-kertas="legal" data-kertas-label="Legal 8,5 x 14 inci">
 <div class="kop"><strong>Nama sekolah Anda</strong><br>Alamat sekolah Anda, Kecamatan Anda, Kabupaten Anda, Provinsi Anda<br>NPSN .................... · Sumber Dana: BOSP · Tahun Anggaran 2026</div><p><strong>REKAPITULASI REALISASI PENGGUNAAN DANA BOSP</strong><br>Periode Desember 2026</p>
 <div class="table-wrap"><table aria-label="Contoh laporan periode">
 <thead><tr><th>Tanggal</th><th>No BKU</th><th>Uraian</th><th class="num">Realisasi</th></tr></thead>
@@ -58,22 +61,31 @@
 <tr class="proof-total"><td colspan="3">Total pengeluaran periode</td><td class="num">Rp400.000</td></tr>
 </tbody></table></div>
 <p>Saldo awal periode: Rp10.775.000. Penerimaan periode: Rp2.000.000. <strong>Total pengeluaran periode: Rp400.000</strong> dari 2 baris. Saldo akhir periode: Rp12.375.000.</p>
-<div class="table-wrap"><table aria-label="Contoh Bukti Kas Pengeluaran">
-<tbody>
-<tr><td colspan="2">Lembar : I/II/III/IV</td></tr>
-<tr><td colspan="2" style="text-align:center"><strong><u>BUKTI KAS PENGELUARAN</u></strong></td></tr>
-<tr><td>Sudah terima dari</td><td>Bendahara BOSP Nama sekolah Anda</td></tr>
-<tr><td>Uang sebesar</td><td>Rp250.000</td></tr>
-<tr><td>Untuk pembayaran</td><td>Perbaikan keran, nomor bukti KW-004, tanggal 10-12-2026</td></tr>
-<tr><td>TERBILANG</td><td>Dua ratus lima puluh ribu rupiah</td></tr>
-</tbody></table></div>
-<p>BKP di atas tanpa kop sekolah, sesuai bentuknya di tool. Kotak pungutan pajak tetap titik-titik bila data pungutan per transaksi tidak dicatat; aplikasi tidak mengarangnya.</p>
 <div class="ttd"><div>Mengetahui,<br>Kepala Sekolah<br><br><br><strong>........................</strong><br>NIP ........................</div><div>Kota Anda, 31 Desember 2026<br>Bendahara BOSP<br><br><br><strong>........................</strong><br>NIP ........................</div></div>
+</div>
+<div class="dok-lembar dok-lembar-baru" data-kertas="legal" data-kertas-label="Legal 8,5 x 14 inci">
+<div class="bkp-contoh-head"><span>Lembar : I/II/III/IV</span><span class="bkp-contoh-judul"><strong><u>BUKTI KAS PENGELUARAN</u></strong></span><span>Model : Bend.</span></div>
+<table class="bkp-contoh-fields" aria-label="Contoh Bukti Kas Pengeluaran"><tbody>
+<tr><td>Terima dari Bendahara</td><td>: Nama sekolah Anda</td></tr>
+<tr><td>Uang Sebesar</td><td>: <i>------------ Dua ratus lima puluh ribu Rupiah ---------</i></td></tr>
+<tr><td>Untuk Pembayaran</td><td>: <i>Perbaikan keran, nomor bukti KW-004, tanggal 10-12-2026</i></td></tr>
+</tbody></table>
+<table class="bkp-contoh-terbilang"><tbody><tr><td>TERBILANG Rp.</td><td class="num"><strong><i>250.000</i></strong></td></tr></tbody></table>
+<div class="bkp-contoh-approve"><span>Mengetahui dan Menyetujui :</span><span>Lunas dibayar : 10-12-2026</span></div>
+<div class="ttd bkp-contoh-sign"><div>Kepala Sekolah,<br><br><br><strong>........................</strong><br>NIP ........................</div><div>Bendahara,<br><br><br><strong>........................</strong><br>NIP ........................</div><div>Yang menerima,<br><br><br><strong>........................</strong><br>........................</div></div>
+<table class="bkp-contoh-foot" aria-label="Kotak kaki BKP"><tbody><tr>
+<td>Barang tersebut telah diterima dengan cukup dan baik,<br><br>........................</td>
+<td>Telah dipungut :<br>PPn = Rp ........................<br>PPh = Rp ........................<br>Rp ........................<br><br>........................</td>
+<td>Telah dibukukan:<br>BK tgl, 10-12-2026<br>No: KW-004<br>Kode Rek 5.1.02.02<br>Tahun Anggaran 2026<br><br>........................</td>
+</tr></tbody></table>
+<p>BKP tanpa kop sekolah, sesuai bentuknya di tool. Kotak pungutan pajak tetap titik-titik bila data pungutan per transaksi tidak dicatat; aplikasi tidak mengarangnya.</p>
+</div>
 <p class="no-print cta-row"><button class="btn biru small" type="button" data-unduh-contoh="contoh-spj">Unduh contoh laporan periode (.doc)</button>
 <button class="btn secondary small" type="button" data-cetak-contoh="contoh-spj">Cetak contoh laporan periode</button></p>
 </article><article class="lembar contoh-dok" id="contoh-rekap"><span class="tab-label stabilo">Contoh rekap</span>
 <h2>Contoh rekap absensi</h2>
-<p class="note">Masalahnya tanda hadir di kertas dihitung ulang akhir bulan. Di tool Absensi Guru dan Siswa, tanda Hadir, Sakit, Izin, atau Alpa dicatat satu kali dan rekap terhitung dari tanda itu. Contoh ini memakai bentuk rekap tool itu dengan kop sekolah dan NPSN; daftar hadir hariannya berupa grid tanggal 1 sampai 31 per siswa. Cetak kertas F4 mendatar skala 100%.</p>
+<p class="note">Masalahnya tanda hadir di kertas dihitung ulang akhir bulan. Di tool Absensi Guru dan Siswa, tanda Hadir, Sakit, Izin, atau Alpa dicatat satu kali dan rekap terhitung dari tanda itu. Contoh ini memakai bentuk rekap tool itu dengan kop sekolah dan NPSN; daftar hadir hariannya berupa grid tanggal 1 sampai 31 per siswa. Cetak dan unduhan DOC memakai kertas F4 mendatar 330 x 215 mm skala 100%, sama dengan keluaran tool Absensi.</p>
+<div class="dok-lembar" data-kertas="f4-land" data-kertas-label="F4 mendatar 330 x 215 mm">
 <div class="kop"><strong>Nama sekolah Anda</strong><br>Alamat sekolah Anda, Kecamatan Anda, Kabupaten Anda, Provinsi Anda<br>NPSN ....................</div><p><strong>Rekap Kehadiran Siswa</strong><br>Kelas/Rombel: 4A · Bulan Desember 2026</p>
 <div class="table-wrap"><table aria-label="Contoh rekap absensi">
 <thead><tr><th>No</th><th>Nama Siswa</th><th class="num">H</th><th class="num">S</th><th class="num">I</th><th class="num">A</th><th class="num">Hari Efektif</th><th class="num">% Hadir</th></tr></thead>
@@ -84,67 +96,106 @@
 <tr><td>4</td><td>Siswa 04</td><td class="num">18</td><td class="num">2</td><td class="num">0</td><td class="num">1</td><td class="num">21</td><td class="num">86%</td></tr>
 <tr class="proof-total"><td colspan="2">Total tanda contoh</td><td class="num">78</td><td class="num">3</td><td class="num">2</td><td class="num">1</td><td class="num">84</td><td class="num">93%</td></tr>
 </tbody></table></div>
-<p>Rekap dihitung dari tanda Hadir, Sakit, Izin, dan Alpa pada setiap tanggal.</p><p class="note">Keterangan: H Hadir, S Sakit, I Izin, A Alpa.</p>
+<p>Rekap dihitung dari tanda Hadir, Sakit, Izin, dan Alpa pada setiap tanggal.</p><p>Keterangan: H Hadir, S Sakit, I Izin, A Alpa.</p>
 <div class="ttd"><div>Mengetahui,<br>Kepala Sekolah<br><br><br><strong>........................</strong><br>NIP ........................</div><div>Kota Anda, 31 Desember 2026<br>Wali Kelas<br><br><br><strong>........................</strong><br>NIP ........................</div></div>
+</div>
 <p class="no-print cta-row"><button class="btn biru small" type="button" data-unduh-contoh="contoh-rekap">Unduh contoh rekap (.doc)</button>
 <button class="btn secondary small" type="button" data-cetak-contoh="contoh-rekap">Cetak contoh rekap</button></p>
 </article><article class="lembar contoh-dok" id="contoh-bukti"><span class="tab-label stabilo">Contoh bukti</span>
-<h2>Contoh Bukti akreditasi</h2>
-<p class="note">Nama sekolah Anda, contoh daftar bukti per butir dari Pemetaan Bukti ke 14 Butir. <strong>Contoh tampilan, bukan dokumen resmi. Hasil akreditasi keputusan asesor.</strong></p>
-<div class="kop"><strong>Nama sekolah Anda</strong><br>Alamat sekolah Anda</div><p><strong>Contoh daftar bukti akreditasi per butir</strong></p>
-<div class="table-wrap"><table aria-label="Contoh Bukti akreditasi">
-<thead><tr><th>Butir</th><th>Bukti tertaut contoh</th><th>Keadaan</th></tr></thead>
+<h2>Contoh indeks bukti akreditasi</h2>
+<p class="note">Bentuk di bawah sama dengan keluaran tool akreditasi: indeks bukti per butir 1 sampai 14 berlabel DRAFT INTERNAL, bisa dicetak F4 dari Indeks Bukti dan ikut paket ZIP sebagai berkas teks bernomor urut. Contoh ini hanya 2 dari 14 butir yang ada buktinya; butir lain tampil sebagai celah terbuka, bukan disembunyikan. <strong>Contoh tampilan, bukan dokumen resmi. Hasil akreditasi keputusan asesor.</strong> Cetak dan unduhan DOC memakai kertas F4 215 x 330 mm skala 100%.</p>
+<div class="dok-lembar" data-kertas="f4" data-kertas-label="F4 215 x 330 mm">
+<div class="kop"><strong>Nama sekolah Anda</strong><br>Alamat sekolah Anda</div>
+<p><span class="stempel-inline">DRAFT INTERNAL</span></p>
+<p><strong>Indeks Bukti per Butir</strong><br>Instrumen IA2024 / Panduan Asesi 2025. Redaksi indikator belum terkunci dari Panduan Penjelasan resmi. Contoh: 2 dari 14 butir ada buktinya.</p>
+<div class="table-wrap"><table aria-label="Contoh indeks bukti akreditasi">
+<thead><tr><th>No</th><th>Butir</th><th>Keadaan</th><th>Bukti tertaut</th><th>Penanggung jawab</th><th>Tempat simpan</th></tr></thead>
 <tbody>
-<tr><td>Butir 7: Anggaran transparan-akuntabel berbasis data</td><td>BKU/SPJ Dana BOS contoh (ditarik dari Laporan Dana BOS)</td><td>Ada buktinya</td></tr>
-<tr><td>Butir 3: Pembelajaran efektif dan bermakna</td><td>Modul ajar contoh (ditarik dari Perangkat Pembelajaran)</td><td>Ada buktinya</td></tr>
-<tr><td>Butir 12: Iklim aman secara psikis</td><td>Checklist iklim belum lengkap</td><td>Belum ada buktinya</td></tr>
-<tr class="proof-total"><td colspan="2">Butir yang sudah ada buktinya (contoh)</td><td>2 dari 14 butir</td></tr>
+<tr><td>1</td><td>Butir 1: Dukungan sosial-emosional untuk murid</td><td>Belum ada buktinya</td><td>Belum ada bukti tertaut. Celah ini terbuka.</td><td>belum diisi</td><td>-</td></tr>
+<tr><td>2</td><td>Butir 2: Pengelolaan kelas yang aman dan nyaman</td><td>Belum ada buktinya</td><td>Belum ada bukti tertaut. Celah ini terbuka.</td><td>belum diisi</td><td>-</td></tr>
+<tr><td>3</td><td>Butir 3: Pembelajaran efektif dan bermakna</td><td>Ada buktinya</td><td>Bukti 2: Modul ajar contoh, 20 November 2026, kaitan langsung, bagian tujuan dan kegiatan pembelajaran</td><td>Guru kelas contoh</td><td>Map butir 3, lemari arsip</td></tr>
+<tr><td>4</td><td>Butir 4: Keimanan, kebangsaan, nalar, dan karakter</td><td>Belum ada buktinya</td><td>Belum ada bukti tertaut. Celah ini terbuka.</td><td>belum diisi</td><td>-</td></tr>
+<tr><td>5</td><td>Butir 5: Budaya refleksi, evaluasi kinerja, dan pengembangan profesional</td><td>Belum ada buktinya</td><td>Belum ada bukti tertaut. Celah ini terbuka.</td><td>belum diisi</td><td>-</td></tr>
+<tr><td>6</td><td>Butir 6: Layanan partisipatif-kolaboratif dan visi-misi sekolah</td><td>Belum ada buktinya</td><td>Belum ada bukti tertaut. Celah ini terbuka.</td><td>belum diisi</td><td>-</td></tr>
+<tr><td>7</td><td>Butir 7: Anggaran transparan-akuntabel berbasis data</td><td>Ada buktinya</td><td>Bukti 1: BKU/SPJ Dana BOS contoh, 10 Desember 2026, kaitan langsung, bagian BKU Desember 2026</td><td>Bendahara contoh</td><td>Map butir 7, lemari arsip</td></tr>
+<tr><td>8</td><td>Butir 8: Pengelolaan sarana dan prasarana</td><td>Belum ada buktinya</td><td>Belum ada bukti tertaut. Celah ini terbuka.</td><td>belum diisi</td><td>-</td></tr>
+<tr><td>9</td><td>Butir 9: Pengembangan kurikulum satuan pendidikan (KSP)</td><td>Belum ada buktinya</td><td>Belum ada bukti tertaut. Celah ini terbuka.</td><td>belum diisi</td><td>-</td></tr>
+<tr><td>10</td><td>Butir 10: Iklim kebinekaan</td><td>Belum ada buktinya</td><td>Belum ada bukti tertaut. Celah ini terbuka.</td><td>belum diisi</td><td>-</td></tr>
+<tr><td>11</td><td>Butir 11: Lingkungan inklusif bagi kebutuhan belajar beragam</td><td>Belum ada buktinya</td><td>Belum ada bukti tertaut. Celah ini terbuka.</td><td>belum diisi</td><td>-</td></tr>
+<tr><td>12</td><td>Butir 12: Iklim aman secara psikis</td><td>Belum ada buktinya</td><td>Checklist iklim belum lengkap; belum ada bukti tertaut</td><td>belum diisi</td><td>-</td></tr>
+<tr><td>13</td><td>Butir 13: Keselamatan peserta didik, pendidik, dan tenaga kependidikan</td><td>Belum ada buktinya</td><td>Belum ada bukti tertaut. Celah ini terbuka.</td><td>belum diisi</td><td>-</td></tr>
+<tr><td>14</td><td>Butir 14: Lingkungan sehat dan program kesehatan fisik-mental</td><td>Belum ada buktinya</td><td>Belum ada bukti tertaut. Celah ini terbuka.</td><td>belum diisi</td><td>-</td></tr>
+<tr class="proof-total"><td colspan="2">Butir yang sudah ada buktinya (contoh)</td><td colspan="4">2 dari 14 butir</td></tr>
 </tbody></table></div>
-<p>Isi berkas bukti tidak disimpan aplikasi; yang dicatat nama, tanggal, penanggung jawab, tempat simpan, dan kode pemeriksa berkas bila dipilih. Berkas aslinya disimpan sendiri. Bukti bisa ditarik dari Dana BOS, Kepala Sekolah, Perangkat Pembelajaran, Waka Kurikulum, dan Sarpras; bukti dari tool lain dicatat sendiri di Indeks Bukti. DKA berstatus draf dan salin finalnya terkunci menunggu redaksi indikator resmi. Paket ekspor akreditasi berlabel DRAFT INTERNAL. Bukan janji lolos; hasil visitasi ditentukan asesor dan aplikasi tidak mengisi Sispena.</p>
+<p>Isi berkas bukti tidak disimpan aplikasi; yang dicatat nama, tanggal, penanggung jawab, tempat simpan, dan kode pemeriksa berkas bila dipilih. Berkas aslinya disimpan sendiri. Bukti bisa ditarik dari Dana BOS, Kepala Sekolah, Perangkat Pembelajaran, Waka Kurikulum, dan Sarpras; bukti dari tool lain dicatat sendiri di Indeks Bukti. DKA berstatus draf dan salin finalnya terkunci menunggu redaksi indikator resmi; ekspor gabungan DKA tidak ikut paket ZIP selama terkunci. Paket ekspor akreditasi berlabel DRAFT INTERNAL. Bukan janji lolos; hasil visitasi ditentukan asesor dan aplikasi tidak mengisi Sispena.</p>
+<div class="ttd"><div>Mengetahui,<br>Kepala Sekolah<br><br><br><strong>........................</strong></div><div>Kota Anda, 31 Desember 2026<br>Ketua tim akreditasi<br><br><br><strong>........................</strong></div></div>
+</div>
 <p class="no-print cta-row"><button class="btn biru small" type="button" data-unduh-contoh="contoh-bukti">Unduh contoh bukti (.doc)</button>
 <button class="btn secondary small" type="button" data-cetak-contoh="contoh-bukti">Cetak contoh bukti</button></p>
 </article><article class="lembar contoh-dok" id="contoh-invoice"><span class="tab-label stabilo">Contoh invoice</span>
 <h2>Contoh invoice dan kwitansi</h2>
-<p class="note">Nama pembeli, sekolah, dan tanggal di lembar ini bidang isian. Identitas legal penjual diisi dari dokumen resmi sebelum invoice diterbitkan; rekening tidak tampil di halaman publik dan hanya dikirim sesudah pilihan sumber dana.</p>
-<div class="kop"><strong>DewantoroLABS</strong><br>[Nama legal penjual, dilengkapi sebelum penjualan dibuka], [Bentuk usaha], [Kota domisili]<br>[Email usaha], WhatsApp 0877-8725-5806</div>
-<div class="table-wrap"><table aria-label="Contoh invoice">
-<tbody>
+<p class="note">Dua lembar terpisah seperti keluaran aplikasi di Data dan perangkat: invoice, lalu kwitansi sesudah pembayaran cocok. Nama pembeli, sekolah, dan tanggal di lembar ini contoh. Identitas legal penjual adalah field kosong yang diisi pemilik dari dokumen resminya pada konfigurasi invoice aplikasi; contoh ini menampilkannya sebagai garis kosong, bukan nama karangan. Rekening tidak tampil di halaman publik. Cetak dan unduhan DOC memakai kertas F4 215 x 330 mm.</p>
+<div class="dok-lembar" data-kertas="f4" data-kertas-label="F4 215 x 330 mm">
+<div class="kop"><strong>DewantoroLABS</strong><br>........................<br>........................<br>WhatsApp 0877-8725-5806</div>
+<p><strong>INVOICE</strong> (contoh)</p>
+<div class="table-wrap"><table aria-label="Contoh invoice"><tbody>
 <tr><td>Nomor invoice contoh</td><td>INV-CONTOH-001</td></tr>
 <tr><td>Tanggal contoh</td><td>18 Desember 2026</td></tr>
 <tr><td>Pembeli contoh</td><td>Komite sekolah Anda</td></tr>
 <tr><td>Sekolah pemakai lisensi</td><td>Nama sekolah Anda</td></tr>
-<tr><td>Paket</td><td>Paket Sekolah, ID instalasi contoh: CONTOH-1234</td></tr>
-<tr><td>Harga</td><td class="num">Rp999.000</td></tr>
-<tr><td>Pendampingan awal termasuk</td><td>Sesi pendampingan terjadwal 30 menit</td></tr>
-<tr><td>Masa dukungan dan update</td><td>12 bulan sejak pembelian contoh</td></tr>
-<tr><td>Garansi teknis</td><td>7 hari sejak aktivasi contoh; refund penuh ke asal pembayaran bila aplikasi tidak bisa dibuka pada perangkat dan browser yang disepakati sesudah dibantu maks 3 hari kerja, maks 7 hari kerja sejak dinyatakan gagal</td></tr>
+<tr><td>Paket</td><td>Paket Sekolah (Rp999.000)</td></tr>
+<tr><td>ID instalasi contoh</td><td>CONTOH-1234</td></tr>
+<tr><td>Jatah perangkat</td><td>1 perangkat terdaftar</td></tr>
+<tr><td>Jumlah dibayar</td><td><strong>Rp999.000</strong> (Sembilan ratus sembilan puluh sembilan ribu rupiah)</td></tr>
 <tr><td>Sumber dana dinyatakan</td><td>Komite</td></tr>
-<tr><td>Versi syarat</td><td>[Versi syarat yang berlaku saat pembelian]</td></tr>
-<tr><td>Pajak</td><td>[Baris pajak hanya sesuai status PKP yang terverifikasi]</td></tr>
-<tr><td>Pembayaran</td><td>[Bank/e-wallet, nomor rekening, dan nama pemilik dikirim sesudah pilihan sumber dana diperiksa; tidak tampil publik]</td></tr>
+<tr><td>Layanan termasuk</td><td>Sesi pendampingan 30 menit; dukungan dan update 12 bulan pertama; garansi teknis 7 hari sejak aktivasi; invoice, sertifikat lisensi, ringkasan kepsek/komite/yayasan</td></tr>
+<tr><td>Garansi teknis</td><td>7 hari sejak aktivasi; refund penuh ke asal pembayaran bila aplikasi tidak bisa dibuka pada perangkat dan browser yang disepakati sesudah dibantu maks 3 hari kerja, maks 7 hari kerja sejak dinyatakan gagal</td></tr>
+<tr><td>Dukungan dan update</td><td>12 bulan pertama sejak pembelian</td></tr>
+<tr><td>Versi syarat</td><td>........................</td></tr>
+<tr><td>Pajak</td><td>........................</td></tr>
+<tr><td>Pembayaran</td><td>........................</td></tr>
 </tbody></table></div>
-<p>Kwitansi diterbitkan bersama invoice ini sesudah pembayaran cocok. Bukan aplikasi resmi pemerintah dan bukan pengganti Dapodik/ARKAS.</p>
-<div class="ttd"><div>Penjual,<br><br><br><strong>[Penandatangan dan peran]</strong></div><div>Pembeli,<br><br><br><strong>........................</strong></div></div>
+<p>Bukan aplikasi resmi pemerintah dan bukan pengganti Dapodik/ARKAS. Data aplikasi tersimpan di perangkat pembeli; salinan cadangan berkala wajib dibuat pembeli.</p>
+<div class="ttd"><div>Penjual,<br><br><br><strong>........................</strong></div><div>Pembeli,<br><br><br><strong>........................</strong></div></div>
+</div>
+<div class="dok-lembar dok-lembar-baru" data-kertas="f4" data-kertas-label="F4 215 x 330 mm">
+<div class="kop"><strong>DewantoroLABS</strong><br>........................<br>........................<br>WhatsApp 0877-8725-5806</div>
+<p><strong>KWITANSI</strong> (contoh)</p>
+<div class="table-wrap"><table aria-label="Contoh kwitansi"><tbody>
+<tr><td>Nomor kwitansi contoh</td><td>KW-CONTOH-001</td></tr>
+<tr><td>Tanggal contoh</td><td>18 Desember 2026</td></tr>
+<tr><td>Sudah terima dari</td><td>Komite sekolah Anda (Nama sekolah Anda)</td></tr>
+<tr><td>Uang sebesar</td><td><strong>Rp999.000</strong></td></tr>
+<tr><td>Terbilang</td><td>Sembilan ratus sembilan puluh sembilan ribu rupiah</td></tr>
+<tr><td>Untuk pembayaran</td><td>Lisensi Paket Sekolah DewantoroLABS, invoice INV-CONTOH-001, ID instalasi CONTOH-1234</td></tr>
+<tr><td>Sumber dana dinyatakan</td><td>Komite</td></tr>
+</tbody></table></div>
+<p>Kwitansi ini diterbitkan bersama invoice lisensi sesudah pembayaran cocok.</p>
+<div class="ttd"><div>Penjual,<br><br><br><strong>........................</strong></div><div>Pembayar,<br><br><br><strong>........................</strong></div></div>
+</div>
 <p class="no-print cta-row"><button class="btn biru small" type="button" data-unduh-contoh="contoh-invoice">Unduh contoh invoice (.doc)</button>
 <button class="btn secondary small" type="button" data-cetak-contoh="contoh-invoice">Cetak contoh invoice</button></p>
 </article><article class="lembar contoh-dok" id="contoh-sertifikat"><span class="tab-label stabilo">Contoh sertifikat</span>
 <h2>Contoh sertifikat lisensi</h2>
-<p class="note">Sertifikat lisensi adalah bukti pembelian lisensi untuk arsip pembeli. Sertifikat ini bukan dokumen resmi pemerintah.</p>
-<div class="kop"><strong>Sertifikat Lisensi DewantoroLABS</strong><br>[Nama legal penjual, dilengkapi sebelum penjualan dibuka]</div>
-<div class="table-wrap"><table aria-label="Contoh sertifikat lisensi">
-<tbody>
+<p class="note">Bentuk dan isi sama dengan sertifikat yang dicetak aplikasi dari Data dan perangkat: nomor, nama lisensi, paket dan harga, sekolah, ID instalasi, perangkat, tanggal kode diterbitkan, garansi, dukungan, layanan, dan tanda tangan penjual serta penerima. Identitas legal penjual field kosong diisi pemilik; contoh menampilkannya garis kosong. Sertifikat ini bukan dokumen resmi pemerintah. Cetak dan unduhan DOC memakai kertas F4 215 x 330 mm.</p>
+<div class="dok-lembar" data-kertas="f4" data-kertas-label="F4 215 x 330 mm">
+<div class="kop"><strong>Sertifikat Lisensi DewantoroLABS</strong><br>........................</div>
+<div class="table-wrap"><table aria-label="Contoh sertifikat lisensi"><tbody>
 <tr><td>Nomor sertifikat contoh</td><td>SRT-CONTOH-001, merujuk invoice INV-CONTOH-001</td></tr>
+<tr><td>Nama lisensi contoh</td><td>Bendahara contoh</td></tr>
 <tr><td>Paket</td><td>Paket Sekolah, Rp999.000</td></tr>
 <tr><td>Sekolah pemakai lisensi</td><td>Nama sekolah Anda</td></tr>
-<tr><td>Pengguna utama</td><td>Bendahara contoh</td></tr>
-<tr><td>ID instalasi</td><td>CONTOH-1234</td></tr>
-<tr><td>Tanggal aktivasi contoh</td><td>18 Desember 2026</td></tr>
+<tr><td>ID instalasi contoh</td><td>CONTOH-1234</td></tr>
+<tr><td>Perangkat</td><td>perangkat ke-1 dari jatah 1</td></tr>
+<tr><td>Kode diterbitkan contoh</td><td>18 Desember 2026</td></tr>
 <tr><td>Garansi teknis</td><td>7 hari sejak aktivasi</td></tr>
-<tr><td>Dukungan dan update</td><td>12 bulan sejak pembelian</td></tr>
-<tr><td>Versi syarat</td><td>[Versi syarat yang berlaku saat pembelian]</td></tr>
+<tr><td>Dukungan dan update</td><td>12 bulan pertama sejak pembelian</td></tr>
+<tr><td>Layanan termasuk</td><td>Sesi pendampingan 30 menit; dukungan dan update 12 bulan pertama; garansi teknis 7 hari sejak aktivasi; invoice, sertifikat lisensi, ringkasan kepsek/komite/yayasan</td></tr>
+<tr><td>Versi syarat</td><td>........................</td></tr>
 </tbody></table></div>
-<p>Batas aplikasi: bukan aplikasi resmi dan bukan pengganti Dapodik atau ARKAS. Data tersimpan di perangkat pembeli. Pembeli wajib membuat salinan cadangan berkala. Lisensi Paket Sekolah berlaku untuk sekolah pemakai yang tercantum pada invoice. Perangkat tambahan bukan lisensi untuk sekolah kedua.</p>
-<div class="ttd"><div>Penjual,<br><br><br><strong>[Penandatangan dan peran]</strong></div><div>Penerima lisensi,<br><br><br><strong>........................</strong></div></div>
+<p>Bukti lisensi untuk arsip pembeli. Bukan dokumen resmi pemerintah dan bukan pengganti Dapodik atau ARKAS. Lisensi berlaku untuk sekolah pemakai yang tercantum; perangkat tambahan bukan lisensi untuk sekolah kedua. Data tersimpan di perangkat pembeli dan salinan cadangan berkala wajib dibuat pembeli.</p>
+<div class="ttd"><div>Penjual,<br><br><br><strong>........................</strong></div><div>Penerima lisensi,<br><br><br><strong>........................</strong></div></div>
+</div>
 <p class="no-print cta-row"><button class="btn biru small" type="button" data-unduh-contoh="contoh-sertifikat">Unduh contoh sertifikat (.doc)</button>
 <button class="btn secondary small" type="button" data-cetak-contoh="contoh-sertifikat">Cetak contoh sertifikat</button></p>
 </article>
@@ -162,7 +213,7 @@
 <a class="brand" href="index.html">Dewantoro<span>LABS</span></a>
 <p>Untuk guru dan bendahara sekolah kecil. Data aplikasi disimpan di perangkat Anda.</p>
 <p><a href="harga.html#paket">Harga</a>, <a href="index.html#contoh-kerja">Contoh</a>, <a href="https://app.dewantoro.vvpp.cc/">Buka aplikasi</a></p>
-<p class="footer-identitas">Penjual: DewantoroLABS. Nama legal, bentuk usaha, kota domisili, dan email usaha dicantumkan pada invoice dan sertifikat lisensi sebelum pembayaran; slot identitasnya dilengkapi penjual sebelum penjualan dibuka. Nomor WhatsApp penjualan dan bantuan aktivasi: 0877-8725-5806. Rekening hanya dikirim sesudah pilihan sumber dana, tidak tampil di halaman ini.</p>
+<p class="footer-identitas">Penjual: DewantoroLABS. Nama legal, alamat atau kota domisili, dan email usaha adalah field kosong pada invoice, kwitansi, dan sertifikat lisensi yang diisi pemilik dari dokumen resminya pada konfigurasi invoice aplikasi. Nomor WhatsApp penjualan dan bantuan aktivasi: 0877-8725-5806. Rekening hanya dikirim sesudah pilihan sumber dana, tidak tampil di halaman ini.</p>
 </div>
 <nav aria-label="Cara kerja"><h3>Cara kerja</h3><a href="cara-kerja.html#harian">Catat kwitansi ke BKU</a><a href="cara-kerja.html#akhir-bulan">SPJ akhir bulan</a><a href="cara-kerja.html#kelas">Absensi Guru dan Siswa</a><a href="cara-kerja.html#akreditasi">Akreditasi</a><a href="contoh-dokumen.html">Contoh BKU, SPJ, rekap, dan bukti</a><a href="cara-kerja.html#batas">Yang aplikasi ini tidak bisa</a></nav>
 <nav aria-label="Harga"><h3>Harga</h3><a href="harga.html#paket">Isi paket dan harga</a><a href="harga.html#beli">Cara beli</a><a href="harga.html#ringkasan">Ringkasan untuk kepsek, komite, dan yayasan</a><a href="contoh-dokumen.html#contoh-invoice">Contoh invoice dan sertifikat lisensi</a><a href="panduan-mulai.html">Panduan mulai</a></nav>
@@ -170,7 +221,7 @@
 </div></footer>
 </div>
 <nav class="tabbar-hp" aria-label="Utama"><a href="index.html">Beranda</a><a href="index.html#contoh-kerja" aria-current="page">Contoh</a><a href="harga.html#paket">Harga</a><a href="bantuan.html">Bantuan</a></nav>
-<script src="nav.js?v=20261219-r19"></script>
-<script src="contoh-kerja.js?v=20261219-r19"></script>
+<script src="nav.js?v=20261219-r20"></script>
+<script src="contoh-kerja.js?v=20261219-r20"></script>
 </body>
 </html>

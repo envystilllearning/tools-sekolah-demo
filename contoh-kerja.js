@@ -76,19 +76,46 @@ if(unduhSpj)unduhSpj.addEventListener('click',()=>{
   const finalRows=contohRows.filter(r=>r.status==='tercatat');
   const total=finalRows.reduce((a,r)=>a+r.jumlah,0);
   const rows=finalRows.map((r,i)=>'<tr><td>'+(i+1)+'</td><td>'+esc(r.bukti)+'</td><td>'+esc(r.uraian)+'</td><td style="text-align:right">'+rp(r.jumlah)+'</td></tr>').join('');
-  const html='<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word"><head><meta charset="utf-8"><title>Laporan pengeluaran periode</title></head><body style="font-family:Calibri,Arial,sans-serif"><p style="text-align:center"><b>Nama sekolah Anda</b><br>Alamat sekolah Anda</p><h2 style="text-align:center">Laporan pengeluaran periode Desember 2026</h2><table border="1" cellspacing="0" cellpadding="6" width="100%"><tr><th>No</th><th>No. bukti</th><th>Uraian pengeluaran</th><th>Jumlah</th></tr>'+rows+'<tr><td colspan="3"><b>Total pengeluaran tercatat</b></td><td style="text-align:right"><b>'+rp(total)+'</b></td></tr><tr><td colspan="3">Saldo sesudah catatan ini</td><td style="text-align:right">'+rp(contoh.saldo)+'</td></tr></table><p>Baris yang belum tercatat tidak masuk laporan. Di aplikasi aslinya laporan periode dibuat dari transaksi Laporan Dana BOS, lengkap kop sekolah, saldo awal, penerimaan, pengeluaran, saldo akhir, dan tanda tangan.</p></body></html>';
+  const html='<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word"><head><meta charset="utf-8"><title>Laporan pengeluaran periode</title><style>@page{size:8.5in 14in;margin:14mm 12mm}@page Section1{size:8.5in 14in;margin:14mm 12mm}div.Section1{page:Section1}</style></head><body style="font-family:Calibri,Arial,sans-serif"><div class="Section1"><p style="font-size:9pt;color:#444">Kertas: Legal 8,5 x 14 inci, skala 100%.</p><p style="text-align:center"><b>Nama sekolah Anda</b><br>Alamat sekolah Anda</p><h2 style="text-align:center">Laporan pengeluaran periode Desember 2026</h2><table border="1" cellspacing="0" cellpadding="6" width="100%"><tr><th>No</th><th>No. bukti</th><th>Uraian pengeluaran</th><th>Jumlah</th></tr>'+rows+'<tr><td colspan="3"><b>Total pengeluaran tercatat</b></td><td style="text-align:right"><b>'+rp(total)+'</b></td></tr><tr><td colspan="3">Saldo sesudah catatan ini</td><td style="text-align:right">'+rp(contoh.saldo)+'</td></tr></table><p>Baris yang belum tercatat tidak masuk laporan. Di aplikasi aslinya laporan periode dibuat dari transaksi Laporan Dana BOS, lengkap kop sekolah, saldo awal, penerimaan, pengeluaran, saldo akhir, dan tanda tangan.</p></div></body></html>';
   const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+html],{type:'application/msword'}));a.download='laporan-periode-contoh-DewantoroLABS.doc';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000);
   $('contoh-msg').textContent='Contoh laporan periode terunduh. Isinya baris tercatat yang tampil di contoh pekerjaan ini.';
 });
 
 /* Unduh / cetak contoh dokumen, invoice, sertifikat dari halamannya sendiri. */
+const KERTAS_DOC={
+  legal:{size:'8.5in 14in',margin:'14mm 12mm',label:'Legal 8,5 x 14 inci'},
+  f4:{size:'215mm 330mm',margin:'14mm 12mm',label:'F4 215 x 330 mm'},
+  'f4-land':{size:'330mm 215mm',margin:'12mm 10mm',label:'F4 mendatar 330 x 215 mm',landscape:true}
+};
 document.querySelectorAll('[data-unduh-contoh]').forEach(btn=>{
   btn.addEventListener('click',()=>{
     const sec=$(btn.dataset.unduhContoh);if(!sec)return;
-    const klon=sec.cloneNode(true);
-    klon.querySelectorAll('button,.no-print,.tab-label,h2,.note').forEach(el=>el.remove());
     const judul=(sec.querySelector('h2')||{}).textContent||'Contoh DewantoroLABS';
-    const html='<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word"><head><meta charset="utf-8"><title>'+judul+'</title><style>body{font-family:Calibri,Arial,sans-serif}table{border-collapse:collapse;width:100%}th,td{border:1px solid #888;padding:6px;text-align:left}td.num,th.num{text-align:right}</style></head><body>'+klon.innerHTML+'</body></html>';
+    /* r20: DOC membawa ukuran kertas tiap lembar sebagai section Word
+       terpisah (laporan vs BKP, invoice vs kwitansi tidak digabung
+       tanpa page break) plus baris instruksi kertas di awal lembar. */
+    let lembar=[...sec.querySelectorAll('.dok-lembar')];
+    if(!lembar.length){
+      const klon=sec.cloneNode(true);
+      klon.querySelectorAll('button,.no-print,.tab-label,h2,.note').forEach(el=>el.remove());
+      lembar=[klon];
+    }
+    const kertasAwal=KERTAS_DOC[lembar[0].dataset&&lembar[0].dataset.kertas]||KERTAS_DOC.f4;
+    let gaya='@page{size:'+kertasAwal.size+';margin:'+kertasAwal.margin+'}'+
+      'body{font-family:Calibri,Arial,sans-serif}table{border-collapse:collapse;width:100%}th,td{border:1px solid #888;padding:6px;text-align:left;vertical-align:top}td.num,th.num{text-align:right}.ttd{display:flex;gap:40px}.ttd>div{flex:1}.kop{text-align:center;margin-bottom:14px}.kertas-instruksi{font-size:9pt;color:#444;border:1px dashed #888;padding:4px 8px}';
+    const isi=lembar.map((el,i)=>{
+      const k=KERTAS_DOC[el.dataset&&el.dataset.kertas]||KERTAS_DOC.f4;
+      const label=(el.dataset&&el.dataset.kertasLabel)||k.label;
+      gaya+='@page Section'+(i+1)+'{size:'+k.size+';margin:'+k.margin+
+        (k.landscape?';mso-page-orientation:landscape':'')+'}'+
+        'div.Section'+(i+1)+'{page:Section'+(i+1)+'}';
+      const klon=el.cloneNode(true);
+      klon.querySelectorAll('button,.no-print').forEach(x=>x.remove());
+      return '<div class="Section'+(i+1)+'">'+
+        '<p class="kertas-instruksi">Kertas: '+label+', skala 100%. Baris instruksi ini hanya di berkas DOC contoh.</p>'+
+        klon.innerHTML+'</div>';
+    }).join('<br clear="all" style="page-break-before:always">');
+    const html='<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word"><head><meta charset="utf-8"><title>'+judul+'</title><style>'+gaya+'</style></head><body>'+isi+'</body></html>';
     const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+html],{type:'application/msword'}));
     a.download=btn.dataset.unduhContoh+'-DewantoroLABS.doc';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000);
   });
