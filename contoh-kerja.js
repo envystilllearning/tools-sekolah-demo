@@ -3,9 +3,9 @@
 const rp=n=>'Rp'+Math.round(n).toLocaleString('id-ID');
 const $=id=>document.getElementById(id);
 const PAKET_FORM={
-  guru:{nama:'Paket Guru',harga:'Rp499.000',isi:'4 tool kelas: Perangkat Pembelajaran, Absensi Guru dan Siswa, Wali Kelas, Tabungan, ditambah Data dan perangkat. Tool Paket Sekolah dan Paket Akreditasi terkunci.',layanan:'Aktivasi terbimbing lewat WhatsApp, dukungan dan update 12 bulan pertama, garansi teknis 7 hari sejak aktivasi, invoice dan sertifikat lisensi.'},
-  sekolah:{nama:'Paket Sekolah',harga:'Rp999.000',isi:'Termasuk Paket Guru, ditambah Administrasi TU, Laporan Dana BOS, Kepala Sekolah, Waka Kurikulum, Perpustakaan, Laboratorium, dan Sarpras. Total 11 tool. Tool akreditasi terkunci.',layanan:'Sesi pendampingan terjadwal 30 menit, dukungan dan update 12 bulan pertama, garansi teknis 7 hari sejak aktivasi, invoice, sertifikat lisensi, dan ringkasan untuk kepsek/komite/yayasan.'},
-  akreditasi:{nama:'Paket Akreditasi',harga:'Rp1.499.000',isi:'Termasuk Paket Sekolah, ditambah delapan tool akreditasi, total 19 tool: Kesiapan Akreditasi, Indeks Bukti, Pemetaan Bukti ke 14 Butir, Penyusun DKA, Dokumen Utama dan Iklim, Persiapan Visitasi, Ekspor Paket Akreditasi, serta SPMI dan Tindak Lanjut. DKA berstatus draf, paket ekspor DRAFT INTERNAL, bukan jaminan lolos, tidak mengisi Sispena.',layanan:'Sesi tim terjadwal 60 menit, dukungan dan update 12 bulan pertama, garansi teknis 7 hari sejak aktivasi, invoice, sertifikat lisensi, dan ringkasan untuk kepsek/komite/yayasan.'}
+  guru:{nama:'Paket Guru',harga:'Rp499.000',isi:'4 tool kelas: Perangkat Pembelajaran, Absensi Guru dan Siswa, Wali Kelas, Tabungan, ditambah Data dan perangkat. Tool Paket Sekolah dan Paket Akreditasi terkunci.',layanan:'Aktivasi terbimbing lewat WhatsApp, dukungan, garansi, dan update 12 bulan, refund 14 hari sesuai syarat, invoice dan sertifikat lisensi.'},
+  sekolah:{nama:'Paket Sekolah',harga:'Rp999.000',isi:'Termasuk Paket Guru, ditambah Administrasi TU, Laporan Dana BOS, Kepala Sekolah, Waka Kurikulum, Perpustakaan, Laboratorium, dan Sarpras. Total 11 tool. Tool akreditasi terkunci.',layanan:'Sesi pendampingan terjadwal 30 menit, dukungan, garansi, dan update 12 bulan, refund 14 hari sesuai syarat, invoice, sertifikat lisensi, dan ringkasan untuk kepsek/komite/yayasan.'},
+  akreditasi:{nama:'Paket Akreditasi',harga:'Rp1.499.000',isi:'Termasuk Paket Sekolah, ditambah delapan tool akreditasi, total 19 tool: Kesiapan Akreditasi, Indeks Bukti, Pemetaan Bukti ke 14 Butir, Penyusun DKA, Dokumen Utama dan Iklim, Persiapan Visitasi, Ekspor Paket Akreditasi, serta SPMI dan Tindak Lanjut. DKA berstatus draf, paket ekspor DRAFT INTERNAL, bukan jaminan lolos, tidak mengisi Sispena.',layanan:'Sesi tim terjadwal 60 menit, dukungan, garansi, dan update 12 bulan, refund 14 hari sesuai syarat, invoice, sertifikat lisensi, dan ringkasan untuk kepsek/komite/yayasan.'}
 };
 const SELISIH={guru:{sekolah:'Rp500.000',akreditasi:'Rp1.000.000'},sekolah:{akreditasi:'Rp500.000'}};
 
@@ -155,9 +155,9 @@ function perbaruiRingkasanForm(){
   const key=paketTerpilih(),p=PAKET_FORM[key];
   const selisih=asalUpgrade&&SELISIH[asalUpgrade]&&SELISIH[asalUpgrade][key];
   box.innerHTML='<b>'+p.nama+' '+p.harga+'.</b> '
-    +(selisih?('Naik paket dari '+PAKET_FORM[asalUpgrade].nama+': membayar selisih '+selisih+'. Aktivasi dan perangkat tambahan yang sudah dibeli tetap berlaku. '):'')
+    +(selisih?('Naik paket dari '+PAKET_FORM[asalUpgrade].nama+': membayar selisih '+selisih+'. Aktivasi yang sudah dibeli tetap berlaku. '):'')
     +p.isi+' '+p.layanan
-    +' Perangkat tambahan Rp149.000 per perangkat.';
+    +' ';
 }
 function perbaruiWa(){
   perbaruiRingkasanForm();
