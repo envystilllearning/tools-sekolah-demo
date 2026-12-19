@@ -10,14 +10,27 @@ const PAKET_FORM={
 const SELISIH={guru:{sekolah:'Rp500.000',akreditasi:'Rp1.000.000'},sekolah:{akreditasi:'Rp500.000'}};
 
 /* Contoh pekerjaan: kwitansi contoh dicatat, saldo dan laporan periode berubah.
-   Satu baris belum tercatat terlihat belum masuk saldo/laporan. Nomor bukti dobel ditolak. */
-const contohAwal={saldo:12350000,spj:2,bukti:2};
+   Satu baris belum tercatat terlihat belum masuk saldo/laporan. Nomor bukti dobel ditolak.
+   r21 ETL-13: satu dataset etalase. Angka yang sama tampil di beranda,
+   contoh BKU, dan contoh laporan periode di contoh-dokumen.html:
+   saldo awal Rp10.775.000, KW-001 ATK Rp150.000, KW-002 penerimaan
+   Dana BOS Rp2.000.000, KW-004 perbaikan keran Rp250.000, saldo akhir
+   Rp12.375.000. KW-003 konsumsi rapat Rp275.000 belum tercatat. */
+const CONTOH_DATASET={
+  saldoAwal:10775000,penerimaan:2000000,
+  pengeluaran:[
+    {bukti:'KW-001',tanggal:'02-12-2026',uraian:'ATK dan kertas',jumlah:150000,status:'tercatat'},
+    {bukti:'KW-004',tanggal:'10-12-2026',uraian:'Perbaikan keran',jumlah:250000,status:'tercatat'}
+  ],
+  belum:{bukti:'KW-003',uraian:'Konsumsi rapat guru',jumlah:275000,status:'belum'}
+};
+function contohSaldoAwalHitung(){
+  return CONTOH_DATASET.saldoAwal+CONTOH_DATASET.penerimaan-
+    CONTOH_DATASET.pengeluaran.reduce((a,r)=>a+r.jumlah,0);
+}
+const contohAwal={saldo:contohSaldoAwalHitung(),spj:2,bukti:2};
 let contoh={...contohAwal};
-let contohRows=[
-  {bukti:'KW-001',uraian:'ATK dan kertas',jumlah:150000,status:'tercatat'},
-  {bukti:'KW-002',uraian:'Perbaikan keran',jumlah:275000,status:'tercatat'},
-  {bukti:'KW-003',uraian:'Konsumsi rapat guru',jumlah:275000,status:'belum'}
-];
+let contohRows=[...CONTOH_DATASET.pengeluaran.map(r=>({...r})),{...CONTOH_DATASET.belum}];
 function renderContoh(){
   if(!$('contoh-saldo'))return;
   $('contoh-saldo').textContent=rp(contoh.saldo);
@@ -59,10 +72,7 @@ if($('contoh-form'))$('contoh-form').addEventListener('submit',e=>{
 });
 if($('contoh-reset'))$('contoh-reset').addEventListener('click',()=>{
   contoh={...contohAwal};
-  contohRows=[
-    {bukti:'KW-001',uraian:'ATK dan kertas',jumlah:150000,status:'tercatat'},
-    {bukti:'KW-002',uraian:'Perbaikan keran',jumlah:275000,status:'tercatat'},
-    {bukti:'KW-003',uraian:'Konsumsi rapat guru',jumlah:275000,status:'belum'}];
+  contohRows=[...CONTOH_DATASET.pengeluaran.map(r=>({...r})),{...CONTOH_DATASET.belum}];
   gambarBarisContoh();
   $('contoh-msg').textContent='Contoh dikembalikan ke catatan awal. Jangan masukkan data siswa atau transaksi asli ke contoh ini.';
   renderContoh();
@@ -75,8 +85,8 @@ if(unduhSpj)unduhSpj.addEventListener('click',()=>{
   const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
   const finalRows=contohRows.filter(r=>r.status==='tercatat');
   const total=finalRows.reduce((a,r)=>a+r.jumlah,0);
-  const rows=finalRows.map((r,i)=>'<tr><td>'+(i+1)+'</td><td>'+esc(r.bukti)+'</td><td>'+esc(r.uraian)+'</td><td style="text-align:right">'+rp(r.jumlah)+'</td></tr>').join('');
-  const html='<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word"><head><meta charset="utf-8"><title>Laporan pengeluaran periode</title><style>@page{size:8.5in 14in;margin:14mm 12mm}@page Section1{size:8.5in 14in;margin:14mm 12mm}div.Section1{page:Section1}</style></head><body style="font-family:Calibri,Arial,sans-serif"><div class="Section1"><p style="font-size:9pt;color:#444">Kertas: Legal 8,5 x 14 inci, skala 100%.</p><p style="text-align:center"><b>Nama sekolah Anda</b><br>Alamat sekolah Anda</p><h2 style="text-align:center">Laporan pengeluaran periode Desember 2026</h2><table border="1" cellspacing="0" cellpadding="6" width="100%"><tr><th>No</th><th>No. bukti</th><th>Uraian pengeluaran</th><th>Jumlah</th></tr>'+rows+'<tr><td colspan="3"><b>Total pengeluaran tercatat</b></td><td style="text-align:right"><b>'+rp(total)+'</b></td></tr><tr><td colspan="3">Saldo sesudah catatan ini</td><td style="text-align:right">'+rp(contoh.saldo)+'</td></tr></table><p>Baris yang belum tercatat tidak masuk laporan. Di aplikasi aslinya laporan periode dibuat dari transaksi Laporan Dana BOS, lengkap kop sekolah, saldo awal, penerimaan, pengeluaran, saldo akhir, dan tanda tangan.</p></div></body></html>';
+  const rows=finalRows.map((r,i)=>'<tr><td>'+(i+1)+'</td><td>'+esc(r.tanggal||'-')+'</td><td>'+esc(r.bukti)+'</td><td>'+esc(r.uraian)+'</td><td style="text-align:right">'+rp(r.jumlah)+'</td></tr>').join('');
+  const html='<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word"><head><meta charset="utf-8"><title>Laporan pengeluaran periode</title><style>@page{size:8.5in 14in;margin:14mm 12mm}@page Section1{size:8.5in 14in;margin:14mm 12mm}div.Section1{page:Section1}table{border-collapse:collapse;width:100%}th,td{border:1px solid #888;padding:6px;text-align:left;vertical-align:top}.ttd{display:flex;gap:40px}.ttd>div{flex:1}</style></head><body style="font-family:Calibri,Arial,sans-serif"><div class="Section1"><p style="font-size:9pt;color:#444">Kertas: Legal 8,5 x 14 inci, skala 100%. Baris instruksi ini hanya di berkas DOC contoh.</p><p style="text-align:center"><b>Nama sekolah Anda</b><br>Alamat sekolah Anda<br>NPSN ....................</p><h2 style="text-align:center">Laporan pengeluaran periode Desember 2026</h2><p>Contoh dari dataset etalase yang sama dengan contoh BKU: saldo awal '+rp(CONTOH_DATASET.saldoAwal)+', penerimaan Dana BOS KW-002 '+rp(CONTOH_DATASET.penerimaan)+'.</p><table border="1" cellspacing="0" cellpadding="6" width="100%"><tr><th>No</th><th>Tanggal</th><th>No. bukti</th><th>Uraian pengeluaran</th><th>Jumlah</th></tr>'+rows+'<tr><td colspan="4"><b>Total pengeluaran tercatat</b></td><td style="text-align:right"><b>'+rp(total)+'</b></td></tr><tr><td colspan="4">Saldo sesudah catatan ini</td><td style="text-align:right">'+rp(contoh.saldo)+'</td></tr></table><p>Baris KW-003 yang belum tercatat tidak masuk laporan. Di aplikasi aslinya laporan periode dibuat dari transaksi Laporan Dana BOS, lengkap kop sekolah, saldo awal, penerimaan, pengeluaran, saldo akhir, dan tanda tangan.</p><div class="ttd"><div>Mengetahui,<br>Kepala Sekolah<br><br><br><strong>........................</strong><br>NIP ........................</div><div>Kota Anda, 31 Desember 2026<br>Bendahara<br><br><br><strong>........................</strong><br>NIP ........................</div></div></div></body></html>';
   const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+html],{type:'application/msword'}));a.download='laporan-periode-contoh-DewantoroLABS.doc';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000);
   $('contoh-msg').textContent='Contoh laporan periode terunduh. Isinya baris tercatat yang tampil di contoh pekerjaan ini.';
 });
@@ -123,7 +133,7 @@ document.querySelectorAll('[data-unduh-contoh]').forEach(btn=>{
 document.querySelectorAll('[data-cetak-contoh]').forEach(btn=>{
   btn.addEventListener('click',()=>{
     document.body.dataset.printContoh=btn.dataset.cetakContoh;
-    const bersihkan=()=>{delete document.body.dataset.printContoh;window.removeEventListener('afterprint',bersihkan);};
+    const bersihkan=()=>{if(document.body.dataset.printContoh===btn.dataset.cetakContoh)delete document.body.dataset.printContoh;window.removeEventListener('afterprint',bersihkan);};
     window.addEventListener('afterprint',bersihkan);
     window.print();setTimeout(bersihkan,1000);
   });
@@ -203,6 +213,17 @@ if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.
 /* Salin ringkasan kepsek/komite/yayasan. */
 const salin=$('salin-ringkasan');
 if(salin)salin.addEventListener('click',async()=>{const t=$('ringkasan-teks').textContent.trim();try{await navigator.clipboard.writeText(t);$('salin-msg').textContent='Ringkasan tersalin. Tempel ringkasan itu ke WhatsApp atau dokumen rapat.';}catch(e){$('salin-msg').textContent='Browser menolak menyalin otomatis. Blok teks ringkasannya lalu salin manual.';}});
+
+/* r21 ETL-14: ringkasan harga cetak untuk arsip bertanda tangan. */
+const cetakRingkasan=$('cetak-ringkasan-arsip');
+if(cetakRingkasan)cetakRingkasan.addEventListener('click',()=>{
+  const tgl=$('ringkasan-arsip-tanggal');
+  if(tgl)tgl.textContent=new Date().toLocaleDateString('id-ID',{day:'numeric',month:'long',year:'numeric'});
+  document.body.dataset.printHarga='arsip';
+  const bersihkan=()=>{if(document.body.dataset.printHarga==='arsip')delete document.body.dataset.printHarga;window.removeEventListener('afterprint',bersihkan);};
+  window.addEventListener('afterprint',bersihkan);
+  window.print();setTimeout(bersihkan,1000);
+});
 
 /* Tab isi aplikasi: tautan tab map membuka panelnya. */
 function bukaTabDariHash(){const id=location.hash.slice(1);const el=id&&document.getElementById(id);if(el&&el.tagName==='DETAILS')el.open=true;}
